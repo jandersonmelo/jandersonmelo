@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contabilidade para MEI, ME e EPP | Janderson Melo Contador</title>
-  <meta name="description" content="Contabilidade para MEI, ME e EPP do Simples Nacional, com atendimento pelo WhatsApp, regularização de CNPJ e acompanhamento em todo o Brasil.">
+  <title>Contabilidade e Reforma Tributária 2027 | Janderson Melo</title>
+  <meta name="description" content="Contabilidade para MEI, ME e EPP no Simples Nacional. Conheça nossos serviços e a adequação à Reforma Tributária de 2027 para ME e EPP.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Janderson Melo">
   <link rel="canonical" href="https://www.jandersonmelo.com.br/">
@@ -13,14 +13,14 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Janderson Melo | Contador">
   <meta property="og:url" content="https://www.jandersonmelo.com.br/">
-  <meta property="og:title" content="Contabilidade para MEI, ME e EPP | Janderson Melo Contador">
-  <meta property="og:description" content="Atendimento contábil para MEI, ME e EPP do Simples Nacional, com suporte pelo WhatsApp em todo o Brasil.">
+  <meta property="og:title" content="Contabilidade e Reforma Tributária 2027 | Janderson Melo">
+  <meta property="og:description" content="Contabilidade para MEI, ME e EPP no Simples Nacional e adequação à Reforma Tributária de 2027 para ME e EPP.">
   <meta property="og:image" content="https://www.jandersonmelo.com.br/imgs/share.webp">
   <meta property="og:image:type" content="image/webp">
   <meta property="og:image:alt" content="Janderson Melo | Contador">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contabilidade para MEI, ME e EPP | Janderson Melo Contador">
-  <meta name="twitter:description" content="Atendimento contábil para MEI, ME e EPP do Simples Nacional, com suporte pelo WhatsApp em todo o Brasil.">
+  <meta name="twitter:title" content="Contabilidade e Reforma Tributária 2027 | Janderson Melo">
+  <meta name="twitter:description" content="Contabilidade para MEI, ME e EPP no Simples Nacional e adequação à Reforma Tributária de 2027 para ME e EPP.">
   <meta name="twitter:image" content="https://www.jandersonmelo.com.br/imgs/share.webp">
   <meta name="twitter:image:alt" content="Janderson Melo | Contador">
   <script type="text/javascript">
@@ -46,8 +46,8 @@
         "@type": "WebPage",
         "@id": "https://www.jandersonmelo.com.br/#webpage",
         "url": "https://www.jandersonmelo.com.br/",
-        "name": "Contabilidade para MEI, ME e EPP | Janderson Melo Contador",
-        "description": "Contabilidade para MEI, ME e EPP do Simples Nacional, com atendimento pelo WhatsApp, regularização de CNPJ e acompanhamento em todo o Brasil.",
+        "name": "Contabilidade e Reforma Tributária 2027 | Janderson Melo",
+        "description": "Contabilidade para MEI, ME e EPP no Simples Nacional, com serviços de adequação à Reforma Tributária de 2027 para ME e EPP.",
         "inLanguage": "pt-BR",
         "isPartOf": { "@id": "https://www.jandersonmelo.com.br/#website" },
         "about": { "@id": "https://www.jandersonmelo.com.br/#contador" }
@@ -60,13 +60,13 @@
         "description": "Contador com atendimento para MEI, ME e EPP, especializado em Simples Nacional.",
         "url": "https://www.jandersonmelo.com.br/",
         "image": "https://www.jandersonmelo.com.br/imgs/perfil.webp",
-        "knowsAbout": ["Simples Nacional", "Contabilidade para MEI", "Contabilidade para ME e EPP", "Regularização de CNPJ"]
+        "knowsAbout": ["Simples Nacional", "Contabilidade para MEI", "Contabilidade para ME e EPP", "Regularização de CNPJ", "Reforma Tributária 2027", "Simples Híbrido", "Split Payment", "Classificação tributária"]
       },
       {
         "@type": "Service",
         "@id": "https://www.jandersonmelo.com.br/#servico-contabil",
         "name": "Serviços de contabilidade para MEI, ME e EPP",
-        "description": "Acompanhamento contábil, declarações, folha de pagamento, relatórios e regularização de CNPJ.",
+        "description": "Acompanhamento contábil, declarações, folha de pagamento, relatórios, regularização de CNPJ e adequação à Reforma Tributária de 2027 para ME e EPP.",
         "provider": { "@id": "https://www.jandersonmelo.com.br/#contador" },
         "areaServed": { "@type": "Country", "name": "Brasil" },
         "serviceType": "Serviços de contabilidade",
@@ -420,6 +420,13 @@
     .card h3 { font-size: 23px; line-height: 1.15; letter-spacing: -0.025em; }
 
     .card p { margin-top: 14px; color: var(--muted); font-size: 17px; }
+
+    .reform { background: var(--white); }
+    .reform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .reform .card { background: var(--soft); }
+    .reform .card h3 { color: var(--green-dark); }
+    .reform-note { margin-top: 28px; padding: 20px 24px; border-radius: 14px; background: #effaf6; color: #064e3b; font-weight: 600; }
+    @media (max-width: 900px) { .reform-grid { grid-template-columns: 1fr; } }
 
     .plans { background: var(--white); }
 
@@ -861,22 +868,22 @@
             const lastWord = document.getElementById("headline-last-word");
             const phrases = [
               "te faz pagar menos impostos",
-              "ajuda com a reforma tributária",
-              "blinda suas finanças",
-              "te faz ter mais dinheiro",
-              "te traz segurança"
+              "da Reforma de 2027",
+              "não te deixa quebrar"
             ];
 
-            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              return;
-            }
-
             let phraseIndex = 0;
-            let currentText = "não desaparece";
+            let currentText = "";
+            text.closest("h1").setAttribute("aria-label", "Contabilidade para ME e EPP e o contador não te deixa quebrar.");
             function render() {
               const lastSpace = currentText.lastIndexOf(" ");
               text.textContent = currentText.slice(0, lastSpace + 1);
               lastWord.textContent = currentText.slice(lastSpace + 1);
+            }
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              currentText = phrases[phrases.length - 1];
+              render();
+              return;
             }
             function erase() {
               if (currentText.length) {
@@ -895,10 +902,15 @@
                 window.setTimeout(type, 70);
               } else if (phraseIndex < phrases.length - 1) {
                 phraseIndex += 1;
-                window.setTimeout(erase, 1500);
+                window.setTimeout(erase, 3000);
               }
             }
-            window.setTimeout(erase, 4000);
+            render();
+            if (document.readyState === "complete") {
+              window.setTimeout(type, 2000);
+            } else {
+              window.addEventListener("load", () => window.setTimeout(type, 2000), { once: true });
+            }
           })();
         </script>
         <div class="hero-visual">
@@ -945,6 +957,29 @@
       </div>
     </aside>
 
+    <section class="reform" aria-labelledby="reform-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="reform-title">O que muda pra sua empresa em 2027 com a Reforma Tributária?</h2>
+        </div>
+        <div class="reform-grid">
+          <article class="card">
+            <h3>Split Payment</h3>
+            <p>O imposto poderá ser separado no pagamento da venda, conforme as regras e o cronograma de implementação.</p>
+          </article>
+          <article class="card">
+            <h3>Simples Híbrido</h3>
+            <p>Sua empresa poderá avaliar se compensa recolher IBS e CBS fora do Simples Nacional.</p>
+          </article>
+          <article class="card">
+            <h3>C-ClassTrib</h3>
+            <p>Seu sistema de emissão de notas precisa estar preparado para a classificação tributária e os prazos aplicáveis.</p>
+          </article>
+        </div>
+        <p class="reform-note">Nossos planos já incluem adequação pra Reforma 2027.</p>
+      </div>
+    </section>
+
     <section id="servicos" class="services">
       <div class="container">
         <div class="section-heading">
@@ -981,7 +1016,7 @@
         <div class="plans-grid">
           <article class="plan">
             <h3>Plano MEI</h3>
-            <p class="plan-price">R$ 149,00 <small>por mês</small></p>
+            <p class="plan-price">R$ 197,00 <small>por mês</small></p>
             <ul class="plan-list">
               <li>Abertura Gratuita do MEI</li>
               <li>Acompanhamento mensal</li>
@@ -996,7 +1031,7 @@
           <article class="plan plan--emphasis">
             <span class="plan-badge">Mais escolhido</span>
             <h3>Plano Básico ME/EPP</h3>
-            <p class="plan-price">R$ 349,00 <small>por mês</small></p>
+            <p class="plan-price">R$ 397,00 <small>por mês</small></p>
             <ul class="plan-list">
               <li>Faturamento até R$ 35.000/mês</li>
               <li>Acompanhamento mensal</li>
@@ -1210,6 +1245,12 @@
                 <li>Quanto custa pra deixar tudo em dia.</li>
               </ol>
               <p>Você só decide se quer regularizar depois de ver os números claros no WhatsApp.</p>
+            </div>
+          </details>
+          <details>
+            <summary>E a Reforma Tributária, vocês já estão preparados?</summary>
+            <div class="faq-answer">
+              <p>Sim. Todo cliente ME/EPP já recebe o Raio-X de quanto vai pagar em 2027 e a adequação do sistema pra emitir nota.</p>
             </div>
           </details>
         </div>
