@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador CNPJ Técnico e Simples Nacional | Janderson Melo</title>
+  <meta name="description" content="Compare cenários de CNPJ de pessoa física e Simples Nacional, conheça situações que exigem análise e estime custos mensais com suas próprias premissas.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Janderson Melo | Contador">
+  <meta name="theme-color" content="#059669">
+  <link rel="canonical" href="https://www.jandersonmelo.com.br/tools/simulador-cnpj-tec/">
+  <link rel="icon" type="image/webp" href="https://www.jandersonmelo.com.br/imgs/icon.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Janderson Melo | Contador">
+  <meta property="og:title" content="Simulador CNPJ Técnico e Simples Nacional">
+  <meta property="og:description" content="Compare cenários de pessoa física e Simples Nacional com premissas ajustáveis.">
+  <meta property="og:url" content="https://www.jandersonmelo.com.br/tools/simulador-cnpj-tec/">
+  <meta property="og:image" content="https://www.jandersonmelo.com.br/imgs/share.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Simulador CNPJ Técnico e Simples Nacional","url":"https://www.jandersonmelo.com.br/tools/simulador-cnpj-tec/","description":"Comparação educativa de cenários tributários informados pelo usuário.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}
+  </script>
+  <style>
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Book-400.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Regular-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Medium-600.woff2") format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Bold-700.woff2") format("woff2");font-weight:700;font-display:swap}
+    :root{--ink:#0f172a;--muted:#526174;--line:#e3e8ee;--soft:#f6f8fa;--green:#10b981;--green-dark:#059669;--deep:#064e3b;--pale:#effaf6;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:18px/1.55 Stolzl,Arial,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3,p,figure{margin:0}button,input,select{font:inherit}a{color:inherit}button{cursor:pointer}[hidden]{display:none!important}.container{width:min(1160px,calc(100% - 48px));margin:auto}
+    .hero{padding:70px 0 42px;background:linear-gradient(135deg,#f8fafc,var(--pale));text-align:center}.hero h1{max-width:950px;margin:auto;font-size:clamp(40px,5vw,66px);letter-spacing:-.055em;line-height:1.02}.hero h1 strong,.section-title strong{color:var(--green-dark)}.hero p{max-width:760px;margin:19px auto 0;color:var(--muted);font-size:19px}
+    .calculator-section{padding:10px 0 72px;background:linear-gradient(135deg,#f8fafc,var(--pale))}.calculator{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:24px;padding:26px;border:1px solid #047857;border-radius:25px;background:linear-gradient(135deg,var(--deep),var(--green-dark) 52%,#0f766e);box-shadow:0 26px 60px rgba(5,150,105,.25)}.form-card,.result-card{padding:28px;border-radius:18px;background:#fff}.form-card h2,.result-card h2{font-size:24px;line-height:1.15;letter-spacing:-.035em}.intro{margin-top:8px;color:var(--muted);font-size:14px}.fields{display:grid;gap:16px;margin-top:22px}.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:600}.field input,.field select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);font-size:16px}.field input:focus,.field select:focus{outline:3px solid #a7f3d0;border-color:var(--green-dark)}.hint{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.4}.group{padding:17px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.group h3{margin-bottom:14px;font-size:16px}.group .fields{margin-top:0}.button{display:inline-flex;align-items:center;justify-content:center;min-height:51px;padding:13px 22px;border:0;border-radius:10px;background:var(--green);color:#fff;font-size:16px;font-weight:600;text-decoration:none}.button:hover{background:var(--green-dark)}.form-card .button{width:100%;margin-top:20px}.alert{margin-top:16px;padding:13px;border:1px solid #f8d48d;border-radius:10px;background:#fffbeb;color:#7c4a03;font-size:13px}.error{min-height:18px;margin-top:10px;color:#b42318;font-size:14px}.result-card{background:linear-gradient(145deg,#fff,#f1fcf6)}.empty{display:grid;min-height:350px;place-content:center;color:var(--muted);text-align:center;font-size:15px}.empty b{display:block;color:var(--green-dark);font-size:36px}.result-summary{margin-top:8px;color:var(--muted);font-size:14px}.result-box{margin-top:16px;padding:17px;border:1px solid var(--line);border-radius:12px;background:#fff}.result-box h3{font-size:16px}.amount{margin-top:4px;color:var(--green-dark);font-size:30px;font-weight:700;letter-spacing:-.04em}.result-box p:not(.amount){margin-top:7px;color:var(--muted);font-size:13px}.recommendation{margin-top:16px;padding:16px;border-radius:12px;background:#dff8ec;color:#064e3b;font-size:14px;line-height:1.5}.fine-print{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
+    .result-box.is-lowest{border:2px solid #059669;background:#ecfdf5;box-shadow:0 5px 18px rgba(5,150,105,.13)}.lowest-badge{display:inline-block;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:#047857;color:#fff;font-size:12px;font-weight:700;line-height:1.4}.lowest-badge[hidden]{display:none}
+    .article{padding:80px 0;background:var(--soft)}.article-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}.eyebrow{color:var(--green-dark);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.section-title{margin-top:10px;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.05em}.article-copy p:not(.eyebrow){margin-top:18px;color:var(--muted);font-size:16px}.cards{display:grid;gap:12px}.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}.card h3{font-size:18px}.card p{margin-top:7px;color:var(--muted);font-size:14px}.source-list{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.7}.source-list a{color:var(--green-dark);text-decoration:underline;text-underline-offset:3px}
+    .main-hero-footer{overflow:hidden;padding:86px 0 70px;background:linear-gradient(135deg,#f8fafc,var(--pale))}.footer-hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(360px,1.08fr);gap:52px;align-items:center}.footer-hero-copy h2{max-width:650px;font-size:clamp(38px,4.8vw,64px);font-weight:700;letter-spacing:-.055em;line-height:.98}.footer-hero-copy h2 strong{color:var(--green-dark);font-weight:inherit}.footer-hero-copy .button{margin-top:32px}.footer-hero-visual{position:relative;display:flex;min-height:470px;align-items:end;justify-content:center;isolation:isolate}.footer-hero-visual:before{position:absolute;z-index:-1;bottom:6%;width:86%;height:20%;border-radius:50%;background:rgba(16,185,129,.18);content:"";filter:blur(30px)}.footer-hero-visual:after{position:absolute;z-index:1;right:0;bottom:-1px;left:0;height:22%;background:linear-gradient(to bottom,rgba(239,250,246,0),#effaf6 85%);content:"";pointer-events:none}.footer-mockup{position:relative;display:block;width:min(100%,620px);height:auto;margin:auto}.footer-credential{position:absolute;z-index:2;right:4%;bottom:12%;padding:14px 18px;border-radius:14px;background:var(--green-dark);color:#fff;box-shadow:0 14px 28px rgba(5,150,105,.28);line-height:1.2}.footer-credential strong,.footer-credential span{display:block}.footer-credential strong{font-size:17px}.footer-credential span{margin-top:4px;color:#d1fae5;font-size:13px}.footer-review{position:absolute;z-index:2;bottom:8%;left:-4%;width:min(190px,42%);padding:10px 12px;border:1px solid rgba(15,23,42,.08);border-radius:12px;background:#fff;box-shadow:0 8px 18px rgba(15,23,42,.1)}.footer-review .stars{color:#f59e0b;font-size:22px}.footer-review p{margin-top:5px;color:#334155;font-size:12px;line-height:1.35}.footer-review cite{display:block;margin-top:6px;font-size:11px;font-style:normal;font-weight:700;text-transform:uppercase}footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .container{display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:900px){.calculator,.article-grid,.footer-hero-grid{grid-template-columns:1fr}.article-grid{gap:32px}.footer-hero-grid{gap:12px;text-align:center}.footer-hero-copy h2{margin:auto}.footer-hero-visual{min-height:auto;margin-top:18px}.footer-mockup{width:min(100%,520px)}.footer-credential{right:4%;bottom:10%;text-align:left}.footer-review{bottom:7%;left:1%;width:min(180px,48%);text-align:left}}
+    @media(max-width:600px){body{font-size:17px}.container{width:min(100% - 32px,1160px)}.hero{padding:56px 0 34px}.hero p{font-size:17px}.calculator{padding:15px}.form-card,.result-card{padding:20px}.grid-two{grid-template-columns:1fr}.article{padding:58px 0}.main-hero-footer{padding:64px 0 48px}footer .container{align-items:center;flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero"><div class="container"><h1>Compare <strong>CNPJ técnico e Simples Nacional</strong> com mais clareza.</h1><p>Entenda situações que exigem análise e monte uma comparação mensal com as premissas do seu negócio.</p></div></section>
+    <section class="calculator-section" aria-labelledby="form-title"><div class="container"><div class="calculator">
+      <form id="form" class="form-card" novalidate>
+        <h2 id="form-title">Simule seus cenários</h2>
+        <p class="intro">Escolha sua atividade e informe a média mensal recebida para comparar os cenários.</p>
+        <div class="fields">
+          <div class="field"><label for="profession">Profissão ou atividade</label><select id="profession" required><option value="">Selecione sua atividade</option><option value="advogado">Advogado(a)</option><option value="contador">Contador(a)</option><option value="medico">Médico(a)</option><option value="dentista">Dentista</option><option value="fisioterapeuta">Fisioterapeuta</option><option value="nutricionista">Nutricionista</option><option value="psicologo">Psicólogo(a)</option><option value="veterinario">Veterinário(a)</option><option value="arquiteto">Arquiteto(a) — projetos</option><option value="engenheiro">Engenheiro(a) — projetos</option><option value="consultor">Consultor(a)</option><option value="software">Desenvolvedor(a) de software</option><option value="comerciante">Comerciante</option><option value="designer">Designer</option><option value="motorista">Motorista de aplicativo</option><option value="entregador">Entregador(a)</option><option value="rural">Produtor(a) rural</option><option value="locador">Locador(a) de imóveis</option><option value="cartorio">Titular de cartório</option><option value="outra">Outra atividade</option></select><span class="hint">A atividade específica e o CNAE precisam ser confirmados para definir o enquadramento.</span></div>
+          <div class="field"><label for="monthly">Média mensal de recebimento</label><input id="monthly" class="money" inputmode="numeric" placeholder="R$ 0,00" required><span class="hint">Estimamos o RBT12 multiplicando a média mensal por 12.</span></div>
+        </div>
+        <button class="button" type="submit">Comparar cenários</button><p id="error" class="error" role="alert"></p>
+        <p class="alert"><strong>Simulação simplificada:</strong> compara o IBS/CBS bruto estimado em 2027 com o DAS. A alíquota de referência é provisória e podem existir reduções, isenções e créditos não considerados.</p>
+      </form>
+      <section class="result-card" aria-live="polite"><div id="empty" class="empty"><b aria-hidden="true">⌁</b><span>Preencha os dados para comparar os cenários.</span></div><div id="result" hidden><h2>Comparação mensal</h2><p id="result-context" class="result-summary"></p><div id="pf-box" class="result-box"><span id="pf-badge" class="lowest-badge" hidden></span><h3>Pessoa física · CNPJ técnico</h3><p id="pf-total" class="amount"></p><p id="pf-detail"></p></div><div id="simples-results"></div><div id="recommendation" class="recommendation"></div><p class="fine-print">Comparação parcial: não inclui IRPF, INSS nem valores fora do DAS; no Anexo IV, por exemplo, a contribuição patronal pode ser recolhida à parte. Também não considera créditos, reduções ou isenções. O resultado não define o melhor regime ou a obrigatoriedade de inscrição. Confirme o CNAE, a elegibilidade e a tributação com um contador.</p></div></section>
+    </div></div></section>
+    <article class="article"><div class="container article-grid"><div class="article-copy"><p class="eyebrow">Entenda antes de decidir</p><h2 class="section-title">O que é o <strong>CNPJ técnico?</strong></h2><p>É o nome informal dado à inscrição da pessoa física no CNPJ para identificação relacionada ao IBS e à CBS. A inscrição não cria, por si só, uma empresa nem substitui as demais regras de tributação da pessoa física.</p><p>A obrigatoriedade depende da atividade, da habitualidade, da receita, da condição de contribuinte ou responsável e das dispensas e regras específicas. Não é possível definir todos os casos apenas pelo nome da profissão.</p><div class="source-list"><strong>Fontes oficiais:</strong> <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.0.pdf" target="_blank" rel="noopener noreferrer">Guia da Receita Federal</a> · <a href="https://www.gov.br/memp/pt-br/assuntos/noticias/mei-podera-usar-declaracao-anual-no-lugar-da-nota-fiscal-para-pessoas-fisicas" target="_blank" rel="noopener noreferrer">Nanoempreendedor</a> · <a href="https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278" target="_blank" rel="noopener noreferrer">Resolução CGSN nº 140</a> · <a href="https://portal.tcu.gov.br/imprensa/noticias/presidente-do-tcu-entrega-ao-senado-acordao-sobre-aliquota-de-referencia-da-cbs" target="_blank" rel="noopener noreferrer">Alíquota de referência da CBS</a>.</div></div>
+      <div class="cards">
+        <section class="card"><h3>Atividades e limites</h3><p>O guia da Receita contempla profissionais liberais ou autônomos, contribuintes em operações com imóveis, titulares de cartório e outras pessoas físicas sujeitas ao IBS/CBS. As categorias podem abranger várias ocupações e condições.</p></section>
+        <section class="card"><h3>Nanoempreendedor</h3><p>Para 2027, o limite geral informado pelo governo é de R$ 55 mil anuais, sujeito aos demais requisitos legais. Outros casos, como transporte por aplicativo, e atividades incompatíveis exigem análise própria.</p></section>
+        <section class="card"><h3>Alíquotas e apuração</h3><p>O TCU calculou uma referência de 11,3% para a CBS; sua fixação cabe ao Senado. Para 2027, esta simulação usa CBS de 11,2% e IBS de 0,1%, sem benefícios ou créditos. As regras específicas da atividade podem alterar o valor efetivo. <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda" target="_blank" rel="noopener noreferrer">Entenda a transição na Receita Federal</a>.</p></section>
+        <section class="card"><h3>Simples Nacional</h3><p>O RBT12 é estimado pela média mensal multiplicada por 12. A ferramenta considera faixas até R$ 3,6 milhões e receita integralmente sujeita ao DAS. Em atividades sujeitas ao fator R, apresenta os anexos III e V. Sublimites, segregações, retenções, início de atividade e Simples híbrido não são calculados.</p></section>
+      </div>
+    </div></article>
+    <section class="main-hero-footer"><div class="container footer-hero-grid"><div class="footer-hero-copy"><h2>Contabilidade para ME e EPP e <strong>o contador não some.</strong></h2><a class="button" href="https://www.jandersonmelo.com.br/">Falar agora</a></div><div class="footer-hero-visual"><img class="footer-mockup" src="https://www.jandersonmelo.com.br/imgs/mockup-principal.webp" alt="Janderson Melo e relatório contábil para empresas" loading="lazy"><div class="footer-credential"><strong>Janderson Melo</strong><span>CRC/PA 023305</span></div><figure class="footer-review"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><p>“Sem dúvidas o melhor. Sempre atencioso com seus clientes, nas explicações e direções a serem tomadas.”</p><cite>Vicente Dias</cite></figure></div></div></section>
+  </main>
+  <footer><div class="container"><p>© Janderson Melo | Contador</p><p>CRC/PA 023305</p></div></footer>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+      const percent = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+      const brackets = {
+        I: [[.04,0],[.073,5940],[.095,13860],[.107,22500],[.143,87300]],
+        II: [[.045,0],[.078,5940],[.10,13860],[.112,22500],[.147,85500]],
+        III: [[.06,0],[.112,9360],[.135,17640],[.16,35640],[.21,125640]],
+        IV: [[.045,0],[.09,8100],[.102,12420],[.14,39780],[.22,183780]],
+        V: [[.155,0],[.18,4500],[.195,9900],[.205,17100],[.23,62100]]
+      };
+      const limits = [180000,360000,720000,1800000,3600000];
+      const occupations = {
+        advogado: ["IV"], contador: ["III"], medico: ["III", "V"], dentista: ["III", "V"],
+        fisioterapeuta: ["III", "V"], nutricionista: ["III", "V"], psicologo: ["III", "V"],
+        veterinario: ["III", "V"], arquiteto: ["III", "V"], engenheiro: ["III", "V"],
+        consultor: ["III", "V"], software: ["III", "V"], comerciante: ["I"]
+      };
+      const moneyValue = (value) => Number(String(value).replace(/\D/g, "")) / 100;
+      $("monthly").addEventListener("input", (event) => {
+        const digits = event.target.value.replace(/\D/g, "");
+        event.target.value = digits ? currency.format(Number(digits) / 100) : "";
+      });
+      $("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const fail = (message) => { $("error").textContent = message; $("result").hidden = true; $("empty").hidden = false; };
+        const profession = $("profession");
+        if (!profession.value || !$("monthly").value.trim()) return fail("Selecione sua atividade e informe a média mensal de recebimento.");
+        const monthly = moneyValue($("monthly").value), rbt = monthly * 12;
+        if (!Number.isFinite(monthly) || monthly <= 0 || !Number.isSafeInteger(Math.round(monthly * 100)) || !Number.isSafeInteger(Math.round(rbt * 100))) return fail("Informe uma média mensal válida e maior que zero.");
+        const pf = monthly * .113;
+        $("result-context").textContent = profession.options[profession.selectedIndex].text + " · Média mensal: " + currency.format(monthly) + " · RBT12 estimado: " + currency.format(rbt) + ".";
+        $("pf-total").textContent = currency.format(pf);
+        $("pf-detail").textContent = "IBS/CBS bruto estimado: 11,3% (CBS de 11,2% + IBS de 0,1%). Referência do TCU para CBS sujeita à fixação pelo Senado; sem reduções, isenções ou créditos. Verifique se a atividade é tributável e se há dispensa para nanoempreendedor.";
+        const results = $("simples-results");
+        results.replaceChildren();
+        $("pf-box").classList.remove("is-lowest");
+        $("pf-badge").hidden = true;
+        $("pf-badge").textContent = "";
+        const annexes = occupations[profession.value] || [];
+        if (rbt > 3600000) {
+          $("recommendation").textContent = "O RBT12 estimado ultrapassa R$ 3,6 milhões. A apuração do Simples pode exigir tratamento de sublimites e não é calculada aqui; não é possível comparar os cenários.";
+        } else if (!annexes.length) {
+          $("recommendation").textContent = "Esta atividade exige análise específica para determinar a possibilidade de opção pelo Simples e o anexo aplicável. Não é possível comparar os cenários apenas com a profissão e o faturamento.";
+        } else {
+          const pfWins = [];
+          const comparisons = annexes.map((annex) => {
+            const bracket = limits.findIndex((limit) => rbt <= limit);
+            const [nominal, deduction] = brackets[annex][bracket];
+            const effective = (rbt * nominal - deduction) / rbt;
+            const das = monthly * effective;
+            const pfCents = Math.round(pf * 100), dasCents = Math.round(das * 100);
+            const box = document.createElement("div");
+            box.className = "result-box";
+            if (dasCents <= pfCents) {
+              box.classList.add("is-lowest");
+              const badge = document.createElement("span");
+              badge.className = "lowest-badge";
+              badge.textContent = (dasCents === pfCents ? "Empate" : "Menor valor simulado") + (annexes.length > 1 ? " se o Anexo " + annex + " se aplicar" : "");
+              box.append(badge);
+            }
+            if (pfCents <= dasCents) pfWins.push({ annex, tied: pfCents === dasCents });
+            const title = document.createElement("h3");
+            title.textContent = "Simples Nacional · Anexo " + annex;
+            const amount = document.createElement("p");
+            amount.className = "amount";
+            amount.textContent = currency.format(das);
+            const detail = document.createElement("p");
+            detail.textContent = "DAS estimado: alíquota efetiva de " + percent.format(effective * 100) + "%" + (annexes.length > 1 ? (annex === "III" ? " · fator R igual ou superior a 28%." : " · fator R inferior a 28%.") : ".");
+            box.append(title, amount, detail);
+            results.append(box);
+            const difference = Math.abs(pf - das);
+            const label = pfCents === dasCents ? "empate" : (pfCents < dasCents ? "IBS/CBS bruto menor em " : "DAS menor em ") + currency.format(difference);
+            return "Anexo " + annex + ": " + label + ".";
+          });
+          if (pfWins.length) {
+            $("pf-box").classList.add("is-lowest");
+            $("pf-badge").hidden = false;
+            $("pf-badge").textContent = pfWins.length === 1 && pfWins[0].tied ? "Empate" + (annexes.length > 1 ? " se o Anexo " + pfWins[0].annex + " se aplicar" : "") : "Menor valor simulado" + (annexes.length > 1 && pfWins.length === 1 ? " se o Anexo " + pfWins[0].annex + " se aplicar" : "");
+          }
+          $("recommendation").textContent = "Comparação parcial: " + comparisons.join(" ") + (annexes.length > 1 ? " O fator R depende da folha de pagamento; confirme qual anexo se aplica. " : " ") + "A economia total não pode ser definida apenas com estes valores.";
+        }
+        $("error").textContent = "";
+        $("empty").hidden = true;
+        $("result").hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
