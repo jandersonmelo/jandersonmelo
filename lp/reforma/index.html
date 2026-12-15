@@ -44,6 +44,7 @@
     .video-sound.compact{inset:auto 12px 12px auto;width:44px;height:44px;justify-content:center;border-radius:50%;padding:0;animation:none}
     .video-sound.compact svg{width:22px;height:22px}
     .video-sound.compact span{display:none}
+    .video-sound[hidden]{display:none}
     @keyframes sound-pulse{50%{transform:scale(1.05);box-shadow:0 0 0 7px #ffffff30,0 6px 24px #0004}}
     @media(prefers-reduced-motion:reduce){.video-sound{animation:none}}
     </style>
@@ -167,7 +168,7 @@
           <div class="video-wrapper">
             <iframe
               id="demo-video"
-              src="https://www.youtube.com/embed/g1i6xJ5Usgo?enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=g1i6xJ5Usgo&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;disablekb=1"
+              src="https://www.youtube.com/embed/g1i6xJ5Usgo?enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;disablekb=1"
               title="Demonstração do Kit Adequação Tributária 2027"
               allow="autoplay; encrypted-media"
               tabindex="-1"
@@ -181,21 +182,45 @@
               </svg>
               <span>Clique para ouvir</span>
             </button>
+            <button class="video-sound video-replay" type="button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>
+              </svg>
+              Assistir novamente
+            </button>
           </div>
           <script>
             window.onYouTubeIframeAPIReady = function () {
               const button = document.querySelector('.video-sound');
               const icon = button.querySelector('.sound-state');
+              const replay = document.querySelector('.video-replay');
+              let preview = true;
               new YT.Player('demo-video', {
                 events: {
+                  onStateChange({target: player, data}) {
+                    if (data !== YT.PlayerState.ENDED) return;
+                    if (preview) {
+                      player.seekTo(0, true);
+                      player.playVideo();
+                    } else {
+                      button.hidden = true;
+                      replay.hidden = false;
+                    }
+                  },
                   onReady({target: player}) {
                     player.mute();
                     player.playVideo();
                     button.disabled = false;
+                    replay.addEventListener('click', () => {
+                      replay.hidden = true;
+                      button.hidden = false;
+                      player.seekTo(0, true);
+                      player.playVideo();
+                    });
                     button.addEventListener('click', () => {
-                      const preview = !button.classList.contains('compact');
                       const enable = preview || player.isMuted();
                       if (preview) {
+                        preview = false;
                         player.seekTo(0, true);
                         button.classList.add('compact');
                         button.setAttribute('aria-label', 'Som do vídeo');

@@ -57,8 +57,24 @@
     .hero h1{max-width:720px;font-size:clamp(30px,4vw,46px);line-height:1.1}
     .quiz-shell{padding:0;border:0;background:#fff;box-shadow:none}
     .quiz-card{border:0;background:#fff}
-    .finding{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
-    .finding__number{display:block;margin-bottom:8px;color:var(--green-dark);font-size:14px;font-weight:700}
+    .report-list{gap:10px}
+    .finding{padding:0;border:1px solid var(--line);box-shadow:0 3px 10px #0f172a08}
+    .finding:hover,.finding[open]{border-color:#fca5a5}
+    .finding summary{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;list-style:none;border-radius:inherit}
+    .finding summary::-webkit-details-marker{display:none}
+    .finding summary:focus-visible{outline:3px solid var(--green-dark);outline-offset:3px}
+    .finding h3{font-size:clamp(16px,2.3vw,19px);overflow-wrap:anywhere}
+    .finding svg{flex:none;width:42px;height:42px;padding:9px;border-radius:12px;background:#fee2e2;color:#b91c1c}
+    .finding summary::after{content:"";flex:none;width:9px;height:9px;margin:0 5px 4px auto;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+    .finding[open] summary{background:#fff5f5;border-radius:14px 14px 0 0}
+    .finding[open] svg{background:#b91c1c;color:white}
+    .finding[open] summary::after{transform:translateY(4px) rotate(225deg);border-color:#b91c1c}
+    .finding__body{padding:4px 20px 20px}
+    @media(max-width:600px){
+      .finding summary{gap:10px;padding:12px}
+      .finding svg{width:36px;height:36px;padding:7px}
+      .finding__body{padding:2px 14px 14px}
+    }
     .finding p strong,.conclusion p strong{color:var(--ink);font-weight:700}
     .finding p strong{color:#fff;background:#b91c1c;border-radius:4px;padding:.02em .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
     .impact-map{margin-top:20px;padding:18px;border-radius:12px;background:#f8fafc}
@@ -148,7 +164,7 @@
               </div>
             </div>
             <div id="loading-stage" class="loading-stage" role="status" aria-live="polite" hidden>
-              <h2>Estamos preparando seu relatório</h2>
+              <h2>Estamos preparando seu diagnóstico</h2>
               <div class="loading-track" aria-hidden="true"><span></span></div>
               <ul class="loading-checklist">
                 <li id="loading-step-1" class="loading-step"><span class="loading-step__icon" aria-hidden="true">✓</span><span>Analisando respostas</span></li>
@@ -172,9 +188,8 @@
           <div class="chart-inner"><strong id="chart-percent"></strong><span>das áreas</span></div>
         </div>
         <div class="chart-copy">
-          <h3>Áreas que precisam de atenção</h3>
+          <h3>Áreas que precisam de atenção 👇</h3>
           <p id="chart-description"></p>
-          <small>Percentual de perguntas respondidas com “não”; não representa uma multa ou perda financeira.</small>
         </div>
       </div>
       <div id="report-list" class="report-list"></div>
@@ -185,11 +200,10 @@
       <div id="conclusion" class="conclusion" hidden>
         <h3>Prepare sua empresa para a Reforma Tributária.</h3>
         <p>Os pontos identificados indicam processos que merecem revisão conforme as regras aplicáveis à sua empresa.</p>
-        <p>Confira o enquadramento, os sistemas e os documentos fiscais com seu contador.</p>
       </div>
       <div class="action-plan">
         <h3>Temos um plano de ação para começar colocar em prática hoje mesmo</h3>
-        <a class="button" href="http://jandersonmelo.com.br/lp/reforma" rel="noopener noreferrer">Começar agora mesmo 🚀</a>
+        <a class="button" href="http://jandersonmelo.com.br/lp/reforma" rel="noopener noreferrer">Conhecer agora mesmo 🚀</a>
       </div>
     </section>
   </main>
@@ -198,6 +212,7 @@
       const questions = [
         {
           question: "Você sabe se sua empresa recolherá IBS e CBS dentro do Simples ou pelo regime regular?",
+          icon: "M5 3h14v18H5z M8 7h8 M9 11h.1 M12 11h.1 M15 11h.1 M9 15h.1 M12 15h.1 M15 15v2 M9 18h.1 M12 18h.1",
           title: "Regime de apuração de IBS e CBS",
           lead: "A empresa pode apurar ou recolher esses tributos pelo regime errado e ficar sujeita a cobrança e multa.",
           impacts: ["Regime tributário", "Apuração", "Cobranças e multas"],
@@ -205,6 +220,7 @@
         },
         {
           question: "Seu sistema está preparado para emitir notas com os campos de IBS e CBS exigidos para suas operações?",
+          icon: "M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2z M9 9h6 M9 13h4",
           title: "Campos de IBS e CBS nas notas",
           lead: "Notas em desacordo podem gerar rejeições, necessidade de correção e inconsistências perante o Fisco.",
           impacts: ["Emissão de notas", "Correções", "Obrigações fiscais"],
@@ -212,6 +228,7 @@
         },
         {
           question: "Os produtos e serviços estão classificados com CST e cClassTrib adequados?",
+          icon: "M3 3h9l9 9-9 9-9-9z M8 8h.1",
           title: "Classificação tributária",
           lead: "A classificação incorreta pode resultar em tributação errada e questionamento fiscal.",
           impacts: ["CST", "cClassTrib", "Tributação"],
@@ -219,6 +236,7 @@
         },
         {
           question: "Você sabe quais alíquotas efetivas de IBS e CBS devem constar nas notas da empresa?",
+          icon: "M5 19L19 5 M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M20 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
           title: "Alíquotas nas notas fiscais",
           lead: "O destaque incorreto pode gerar divergência entre os documentos fiscais e a apuração dos tributos.",
           impacts: ["Alíquotas", "Documentos fiscais", "Apuração"],
@@ -226,6 +244,7 @@
         },
         {
           question: "Seu controle considera o momento de reconhecimento da receita conforme as regras aplicáveis em 2027?",
+          icon: "M3 4v16h18 M6 15l5-5 3 3 7-8 M15 5h6v6",
           title: "Reconhecimento da receita",
           lead: "A apuração pode ficar incorreta, levando a diferenças de imposto e cobrança pelo Fisco.",
           impacts: ["Receitas", "Apuração", "Diferenças de imposto"],
@@ -233,6 +252,7 @@
         },
         {
           question: "Se vende ou presta serviços para órgãos públicos, você identifica essas receitas separadamente nas declarações?",
+          icon: "M2 8l10-5 10 5H2z M5 11v7 M12 11v7 M19 11v7 M2 21h20",
           title: "Receitas de órgãos públicos",
           lead: "A receita pode ser declarada incorretamente, com risco de divergências na destinação e cobrança de IBS/CBS.",
           impacts: ["Receitas públicas", "Declarações", "IBS e CBS"],
@@ -240,6 +260,7 @@
         },
         {
           question: "Você verificou se sua atividade exige declaração específica da reforma, como a DeRE?",
+          icon: "M5 3h10l4 4v14H5z M14 3v5h5 M8 14l3 3 5-6",
           title: "Declarações específicas",
           lead: "A empresa pode deixar de entregar uma declaração obrigatória e ficar sujeita a penalidades.",
           impacts: ["DeRE", "Obrigações acessórias", "Prazos"],
@@ -247,6 +268,7 @@
         },
         {
           question: "Você tem uma rotina para conferir a apuração assistida de IBS/CBS e corrigir divergências?",
+          icon: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6 M7 10l2 2 4-4",
           title: "Conferência da apuração assistida",
           lead: "Erros ou omissões podem permanecer na apuração e resultar em cobrança de diferenças e penalidades.",
           impacts: ["Apuração assistida", "Divergências", "Penalidades"],
@@ -254,6 +276,7 @@
         },
         {
           question: "Você avaliou como o regime escolhido afeta os créditos de IBS/CBS nas operações com clientes e fornecedores?",
+          icon: "M3 5h18v14H3z M3 10h18 M7 15h4",
           title: "Créditos de IBS e CBS",
           lead: "A empresa pode conceder informações incorretas sobre créditos e enfrentar questionamentos fiscais ou comerciais.",
           impacts: ["Créditos tributários", "Clientes", "Fornecedores"],
@@ -261,6 +284,7 @@
         },
         {
           question: "Há responsáveis definidos por atualizar cadastros, revisar notas e acompanhar as regras da reforma?",
+          icon: "M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M2 20a7 6 0 0 1 14 0 M17 4a4 4 0 0 1 0 7 M18 15q4 1 4 5",
           title: "Responsáveis e acompanhamento",
           lead: "Falhas de parametrização ou de cumprimento podem se repetir e deixar a empresa exposta a autuações e multas.",
           impacts: ["Cadastros", "Revisão de notas", "Autuações e multas"],
@@ -336,18 +360,20 @@
         }
         element.appendChild(document.createTextNode(text.slice(previous)));
       }
-      function makeFinding(item, index) {
-        const article = document.createElement("article");
-        article.className = "finding";
-        const number = document.createElement("span");
-        number.className = "finding__number";
-        number.textContent = "Problema " + (index + 1);
+      function makeFinding(item) {
+        const details = document.createElement("details");
+        details.className = "finding";
+        const summary = document.createElement("summary");
+        summary.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${item.icon}"/></svg>`;
         const title = document.createElement("h3");
         title.textContent = item.title;
+        summary.appendChild(title);
+        const article = document.createElement("article");
+        article.className = "finding__body";
         const lead = document.createElement("p");
         lead.className = "lead";
         highlightPainPoints(lead, item.lead);
-        article.append(number, title, lead);
+        article.appendChild(lead);
         item.paragraphs.forEach((text) => {
           const paragraph = document.createElement("p");
           highlightPainPoints(paragraph, text);
@@ -368,7 +394,8 @@
         });
         impactMap.append(impactTitle, impactItems);
         article.appendChild(impactMap);
-        return article;
+        details.append(summary, article);
+        return details;
       }
       function showConfetti() {
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
