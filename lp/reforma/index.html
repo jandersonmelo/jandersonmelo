@@ -198,6 +198,10 @@
               new YT.Player('demo-video', {
                 events: {
                   onStateChange({target: player, data}) {
+                    if (!replay.hidden && data === YT.PlayerState.PLAYING) {
+                      player.pauseVideo();
+                      return;
+                    }
                     if (data !== YT.PlayerState.ENDED) return;
                     if (preview) {
                       player.seekTo(0, true);
