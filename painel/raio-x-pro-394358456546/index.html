@@ -374,11 +374,11 @@
         </section>
       <nav class="panel bonuses" aria-label="Bônus">
         <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20v5H2zM4 13v8h16v-8M12 8v13M12 8C0 8 6-4 12 8c12 0 6-12 0 0"/></svg>Seus bônus</h3>
-        <p>Acesso via WhatsApp</p>
+        <p>Acesso rápido</p>
         <div class="shortcuts">
           <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v6q0 4-7 4M4 11h4v6H4zM20 11h-4v6h4z"/></svg>Suporte com contador pelo WhatsApp</a>
           <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/></svg>Raio-X automático de Saúde Financeira 2027</a>
-          <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4"/></svg>Assistente inteligente de cadastro cClassTrib</a>
+          <a href="cclasstrib/index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4"/></svg>Assistente inteligente de cadastro cClassTrib</a>
           <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg>Todas as atualizações futuras</a>
         </div>
       </nav>
@@ -536,7 +536,7 @@
         updateTasks();
         savePanel(Array.from($("tasks").querySelectorAll("input"), box => box.checked));
       });
-      document.querySelectorAll(".shortcuts a").forEach(link => {
+      document.querySelectorAll(".shortcuts a:not([href])").forEach(link => {
         const bonus = link.lastChild.textContent;
         link.href = "https://wa.me/5591984938236?text=" + encodeURIComponent("Olá! Gostaria de acessar o bônus " + bonus + ".");
         link.target = "_blank";

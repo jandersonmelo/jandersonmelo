@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador cClassTrib | Raio-X</title>
+<style>
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Book-400.woff2") format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Regular-500.woff2") format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Medium-600.woff2") format("woff2");font-weight:600;font-display:swap}
+    @font-face{font-family:Stolzl;src:url("https://www.jandersonmelo.com.br/fonts/Stolzl-Bold-700.woff2") format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#f3f7f6;--card:white;--ink:#0f172a;--muted:#526174;--line:#dce8e4;--soft:#e6f8f0;--green:#047857;--hero:linear-gradient(115deg,#052e29,#047857)}
+.dark{color-scheme:dark;--bg:#0f0f0f;--card:#212121;--ink:#f1f1f1;--muted:#c3c3c3;--line:#444;--soft:#333;--green:#79e2b0;--hero:#212121}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Stolzl,Arial,sans-serif}
+main{width:min(1060px,94%);margin:auto;padding:18px 0 42px}
+button,select,input{font:inherit;color:inherit;min-width:0}
+a{color:var(--green);font-weight:600;text-underline-offset:3px}
+button,select{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 14px;font-weight:500}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #34d399;outline-offset:2px}
+nav,.bar,.tools,.search,.meta,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.bar,footer{justify-content:space-between}
+nav a{text-decoration:none}
+nav{margin-bottom:16px}
+header{background:var(--hero);color:white;padding:clamp(18px,3vw,32px);border-radius:22px}
+small{font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#a7f3d0}
+h1{margin:6px 0 20px;font-size:clamp(26px,5vw,42px);letter-spacing:-.045em;line-height:1.15}
+.search{padding:6px 10px 6px 18px;border-radius:15px;background:var(--card);color:var(--ink);flex-wrap:nowrap}
+.search:focus-within{box-shadow:0 0 0 3px #6ee7b7}
+input{flex:1;background:transparent;border:0;padding:12px 0;font-size:16px}
+input:focus-visible{outline:none}
+svg{width:23px;height:23px;stroke:var(--green);stroke-width:2;fill:none;flex:none}
+.tools{margin-top:14px;font-size:13px;gap:8px}
+.tools button{color:white;background:#ffffff15;border-color:#ffffff42;padding:5px 12px;border-radius:20px}
+.tools button:hover{background:#ffffff30}
+.bar{margin:20px 0 12px}
+select{max-width:100%;font-size:13px}
+article,#info,#empty{background:var(--card);padding:18px 22px;border:1px solid var(--line);border-radius:16px;margin:10px 0;box-shadow:0 4px 12px #064e3b06;overflow-wrap:anywhere}
+#info{border-left:4px solid #10b981}
+p,footer{color:var(--muted);margin:8px 0}
+.meta{font-size:13px;color:var(--muted);gap:8px}
+.code{color:var(--green);background:var(--soft);font-size:18px;border-radius:9px;padding:4px 10px;letter-spacing:.03em}
+.copy{margin-left:auto;color:var(--green);padding:7px 11px}
+h2{font-size:17px;line-height:1.4;margin:12px 0 6px;letter-spacing:-.02em}
+summary{cursor:pointer;color:var(--green);font-weight:600;margin-top:10px}
+details[open] summary{border-bottom:1px solid var(--line);padding-bottom:8px}
+#more{display:block;margin:18px auto}
+[hidden]{display:none!important}
+footer{font-size:12px;margin-top:24px}
+.products button{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px}
+@media(max-width:600px){.search{gap:6px;padding-left:10px}.search button{padding:8px;font-size:12px}article,#info{padding:14px}.meta{font-size:12px}.tools{font-size:12px}.bar select{width:100%}input{font-size:16px}.search svg{width:18px}.copy{margin-left:0}}
+.products button span,.products button b{display:block;margin-top:4px}
+.products button span{color:var(--muted)}
+.products button b,.products button strong{color:var(--green)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links button{color:var(--green);background:var(--soft);font-weight:600}
+article{scroll-margin:16px}
+table{width:100%;border-spacing:0;background:var(--card);font-size:13px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th{background:#073e34;color:white;font-size:12px}
+.dark th{background:#303030}
+td,th{padding:13px 7px;text-align:center}
+td{border-top:1px solid var(--line)}
+td:nth-child(6){text-align:left;width:34%}
+td:nth-child(2){max-width:160px;overflow-wrap:anywhere}
+td:first-child{font-weight:600}
+td:nth-child(3) div{background:var(--soft);border-radius:8px;color:var(--green);font-weight:600;padding:3px 6px}
+td a{display:block;margin:6px 0}
+td .copy{font-size:13px;font-weight:700;padding:6px}
+@media(max-width:980px){
+table,tbody,tr{display:block}
+table{background:transparent;border:0}
+thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+tr{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;padding:8px 15px}
+td,td:nth-child(6),td:nth-child(2){display:grid;grid-template-columns:32% minmax(0,1fr);width:100%;max-width:none;text-align:left;align-items:center;gap:10px;padding:9px 0}
+td:first-child{border:0}
+td:before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:600;overflow-wrap:anywhere}
+td:nth-child(3) div{justify-self:start}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">← Voltar ao Raio-X</a><button id="theme">Modo escuro</button></nav>
+<header>
+<small>Raio-X • IBS e CBS</small>
+<h1>Buscador cClassTrib</h1>
+<div class="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+<input id="q" type="search" placeholder="NCM, cClassTrib, CST ou descrição" aria-label="NCM, cClassTrib, CST ou descrição" autocomplete="off">
+<button id="clear">Limpar</button>
+</div>
+<div class="tools">Experimente <button>49019900</button><button>1006.30.21</button><button>Café</button><button>200003</button><button>Serviços de saúde</button></div>
+</header>
+<section id="info" hidden></section>
+<div class="bar"><strong id="count" role="status"></strong><select id="filter" aria-label="Filtrar por CST"><option value="">Todos os CSTs</option></select></div>
+<section id="list"></section>
+<button id="more" hidden>Mostrar mais</button>
+<footer><span>cClassTrib v1.71 • NCM de 16/12/2026</span><a href="https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json">Tabela NCM</a><a target="_blank" rel="noopener" href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.pdf">LC 214/2025 ↗</a></footer>
+</main>
+<script src="classes.js"></script>
+<script src="ncm.js"></script>
+<script src="anexos.js"></script>
+<script src="busca.js"></script>
+</body></html>
