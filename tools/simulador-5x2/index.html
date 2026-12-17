@@ -78,7 +78,9 @@
         <div class="full" id="individual" hidden><strong>Horários individuais</strong><p class="hint">Digite os nomes acima. Cada pessoa começa com o horário padrão e mantém o turno nos dias trabalhados. Alterar um nome cria um novo cadastro.</p>
         <button type="button" class="button" id="copy">Aplicar horário padrão a todos</button>
         <div class="hours-wrap"><table><thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>Pausa (min)</th><th>Início da pausa</th><th>Normal (hh:mm)</th></tr></thead><tbody id="shifts"></tbody></table></div></div>
-        <div class="field full"><label for="absences">Indisponibilidades (opcional)</label><textarea id="absences" maxlength="3000" placeholder="Uma por linha: Nome; DD-MM-AAAA; DD-MM-AAAA&#10;Exemplo: Ana Souza; 10-01-2027; 15-01-2027"></textarea><span class="hint">Informe nome e datas de início e fim, inclusive. A pessoa será marcada como indisponível e não contará na cobertura; a ferramenta não classifica a ausência nem garante reposição ou remuneração.</span><span class="law-note">Informar datas é uma opção de planejamento, não comprova a natureza da ausência. Para férias, verifique <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20134%20%2D%20As%20f%C3%A9rias" target="_blank" rel="noopener noreferrer">CLT, art. 134, § 3º</a>.</span></div>
+        <div class="field full"><label for="absences">Indisponibilidades (opcional)</label>
+          <textarea id="absences" maxlength="3000" placeholder="Um dia: Ana Souza; 10-01-2027&#10;Período: Ana Souza; 12-01-2027; 15-01-2027"></textarea>
+          <span class="hint">Use uma linha por ausência. Informe o nome e uma data (DD-MM-AAAA). Para um período, acrescente a data final, inclusive. A pessoa será marcada como indisponível e não contará na cobertura; a ferramenta não classifica a ausência nem garante reposição ou remuneração.</span><span class="law-note">Informar datas é uma opção de planejamento, não comprova a natureza da ausência. Para férias, verifique <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20134%20%2D%20As%20f%C3%A9rias" target="_blank" rel="noopener noreferrer">CLT, art. 134, § 3º</a>.</span></div>
         <div class="field"><label for="local-holidays">Feriados locais (opcional)</label><textarea id="local-holidays" maxlength="1000" placeholder="Uma data por linha: DD-MM-AAAA"></textarea><span class="hint">Acrescente datas estaduais e municipais; confirme a legislação local.</span><span class="law-note">Feriados locais dependem da norma do estado ou município: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9093.htm#:~:text=Art.%202%C2%BA%20S%C3%A3o%20feriados%20religiosos" target="_blank" rel="noopener noreferrer">Lei 9.093/1995, arts. 1º e 2º</a>. A inclusão é manual e não valida a data.</span></div>
         <div class="field"><label for="holiday-policy">Funcionamento em feriados sinalizados</label><select id="holiday-policy"><option value="closed">Fechado: ninguém trabalha</option><option value="open">Manter funcionamento regular</option></select><span class="hint">Trabalho em feriado exige conferência de autorização, convenção e compensação ou pagamento aplicáveis.</span><span class="law-note">Consulte <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2070%20%2D%20Salvo" target="_blank" rel="noopener noreferrer">CLT, art. 70</a> e <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, art. 5º</a>; a opção marcada não comprova autorização para trabalhar.</span></div>
         <div class="full"><h3>Funcionamento e cobertura por horário</h3>
@@ -419,8 +421,13 @@
     const absences=[];
     for(const line of $('absences').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
       const parts=line.split(';').map(x=>x.trim());
-      if(parts.length===3){parts[1]=toISO(parts[1]);parts[2]=toISO(parts[2]);}
-      if(parts.length!==3||!knownNames.has(normalized(parts[0]))||!validDate(parts[1])||!validDate(parts[2])||parts[1]>parts[2])return fail('Confira as indisponibilidades: use um nome da lista e datas válidas no formato Nome; DD-MM-AAAA; DD-MM-AAAA, com início anterior ou igual ao fim.');
+      if(parts.length===2)parts.push(parts[1]);
+      if(parts.length!==3)return fail('Indisponibilidades: use Nome; DD-MM-AAAA ou Nome; DD-MM-AAAA; DD-MM-AAAA.');
+      if(!knownNames.has(normalized(parts[0])))return fail('Confira o nome nas indisponibilidades. Funcionário fora da lista: '+parts[0]+'.');
+      parts[1]=toISO(parts[1]);
+      parts[2]=toISO(parts[2]);
+      if(!validDate(parts[1])||!validDate(parts[2]))return fail('Confira as datas de indisponibilidade de '+parts[0]+'. Use DD-MM-AAAA.');
+      if(parts[1]>parts[2])return fail('A data final da indisponibilidade de '+parts[0]+' deve ser igual ou posterior à inicial.');
       absences.push({name:normalized(parts[0]),start:parts[1],end:parts[2]});
     }
     const localDates=$('local-holidays').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(toISO);
@@ -534,6 +541,57 @@
   $('form').addEventListener('input',()=>{ $('result').hidden=true; });
   $('form').addEventListener('change',()=>{ $('result').hidden=true; });
   $('print').addEventListener('click',()=>window.print());
+})();
+</script>
+<style>
+  #tutorial{width:min(760px,94vw);max-height:92dvh;padding:0;border:0;border-radius:20px;color:#0f172a;box-shadow:0 24px 80px #001c1990}
+  #tutorial::backdrop{background:rgba(4,26,28,.76)}
+  body:has(#tutorial[open]){overflow:hidden}
+  .tutorial-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
+  #tutorial h2{font-size:clamp(20px,4vw,28px);line-height:1.2;margin:0;letter-spacing:-.03em}
+  #tutorial h2 strong{color:#047857}
+  #tutorial button{cursor:pointer;border:0;background:#ecfdf5;color:#065f46;border-radius:50%;font:28px/1 Arial;flex:0 0 42px;height:42px}
+  #tutorial button:hover{background:#d1fae5}
+  #tutorial iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+  #tutorial .tutorial-footer{flex-wrap:wrap;font-size:15px}
+  #tutorial label{display:flex;align-items:center;gap:9px;cursor:pointer}
+  #tutorial input{width:19px;height:19px;accent-color:#047857;cursor:pointer}
+  #tutorial a{color:#047857;text-decoration:underline}
+  @media(max-width:520px){.tutorial-row{padding:14px}.tutorial-footer{font-size:14px}}
+  @media print{#tutorial,#tutorial::backdrop{display:none!important}}
+</style>
+<dialog id="tutorial" aria-labelledby="tutorial-title">
+  <div class="tutorial-row">
+    <h2 id="tutorial-title">Aprenda a usar o <strong>simulador</strong></h2>
+    <button type="button" id="tutorial-close" autofocus aria-label="Fechar vídeo" title="Fechar">×</button>
+  </div>
+  <iframe id="tutorial-video" title="Como usar o simulador de escala 5x2" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="tutorial-row tutorial-footer">
+    <label><input id="tutorial-hide" type="checkbox"> Não mostrar mais</label>
+    <a href="https://www.youtube.com/watch?v=GQilwoodb3c" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
+  </div>
+</dialog>
+<script>
+(() => {
+  const popup=document.getElementById('tutorial');
+  const video=document.getElementById('tutorial-video');
+  const hide=document.getElementById('tutorial-hide');
+  const key='simulador-5x2:ocultar-tutorial';
+  if(!popup.showModal)return;
+  try{if(localStorage.getItem(key)==='1')return;}catch{}
+  hide.addEventListener('change',()=>{
+    try{
+      if(hide.checked)localStorage.setItem(key,'1');
+      else localStorage.removeItem(key);
+    }catch{
+      hide.checked=false;
+      hide.parentElement.textContent='O navegador bloqueou o salvamento da preferência.';
+    }
+  });
+  document.getElementById('tutorial-close').onclick=()=>popup.close();
+  popup.addEventListener('close',()=>video.removeAttribute('src'));
+  video.src='https://www.youtube-nocookie.com/embed/GQilwoodb3c';
+  popup.showModal();
 })();
 </script>
 </body>
