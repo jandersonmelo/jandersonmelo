@@ -26,6 +26,17 @@
   <section class="hero"><div class="container"><h1>Monte sua <strong>escala 5x2</strong> com mais facilidade.</h1><p>Informe sua equipe e a necessidade de cobertura para gerar uma sugestão de escala mensal.</p></div></section>
   <section class="tool"><div class="container"><div class="tool-shell">
     <style>
+    .opening,.band{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;align-items:end;margin:10px 0;padding:12px;background:#f2f8f6;border-radius:12px}
+    .opening input,.band input,.band select,#shifts input{border:1px solid #cbd5e1;border-radius:8px;padding:8px;min-width:0;width:100%;font:inherit;background:white}
+    .opening label,.band label{font-size:13px;font-weight:bold;min-width:0}
+    .band{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+    .band button,#add-band{cursor:pointer;color:#065f46;border:1px solid #83bfae;background:white;border-radius:8px;padding:10px;font-weight:bold}
+    .strip{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0}
+    .slot{font:600 12px/1.55 Arial;padding:6px 8px;border-radius:6px;margin:4px 0;overflow-wrap:anywhere}
+    .safe{background:#ccf4df;color:#075739}.tight{background:#fef3be;color:#754600}.lack{background:#ffe0de;color:#982122}
+    .strip>*{min-width:1px}.day-card{min-width:0}.hours-wrap td{white-space:normal}
+    @media(max-width:700px){.opening,.band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media print{.slot,.strip{print-color-adjust:exact}.slot{font-size:8pt}.strip{height:6px}}
     [hidden]{display:none!important}
     .hours-wrap{overflow:auto;max-width:100%;margin:12px 0}
     .hours-wrap table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
@@ -54,30 +65,36 @@
         <div class="field"><label for="month">Mês</label><select id="month"></select><span class="law-note">O mês define as datas do quadro e a fase aplicável: <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%206%C2%BA%20A%20redu%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 6º</a>; <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, arts. 3º e 4º</a>.</span></div>
         <div class="field full"><label for="mode">Como deseja simular as horas?</label><select id="mode"><option value="bulk">Em massa · mesmo horário para todos</option><option value="single">Individual · um horário por funcionário</option></select></div>
         <div class="field"><label for="start">Início do expediente</label><input id="start" type="time" value="09:00" required><span class="law-note">Usado para avaliar a jornada e o intervalo entre expedientes: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">CLT, art. 66</a> e <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=dura%C3%A7%C3%A3o%20do%20trabalho%20normal%20n%C3%A3o%20superior" target="_blank" rel="noopener noreferrer">Constituição, art. 7º, XIII</a>.</span></div>
-        <div class="field"><label for="end">Fim do expediente</label><input id="end" type="time" value="18:00" required><span class="law-note">Usado no mesmo cálculo de jornada e descanso: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">CLT, art. 66</a>. Turno diurno e mesmo dia são limites desta ferramenta, não exigências gerais da lei.</span></div>
+        <div class="field"><label for="end">Fim do expediente</label><input id="end" type="time" value="18:00" required><span class="law-note">Usado no mesmo cálculo de jornada e descanso: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">CLT, art. 66</a>. Saída anterior à entrada indica o dia seguinte.</span></div>
         <div class="field"><label for="break">Intervalo diário (minutos)</label><input id="break" type="number" min="0" max="180" step="1" value="60" required><span class="hint">O intervalo é descontado da jornada. Este horário vale para todos no modo em massa.</span><span class="law-note">Regra geral e exceções: <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2071%20%2D%20Em%20qualquer%20trabalho%20cont%C3%ADnuo" target="_blank" rel="noopener noreferrer">CLT, art. 71 e § 1º</a>.</span></div>
+        <div class="field"><label for="lunch">Início da pausa</label><input type="time" id="lunch"><span class="hint">Em branco, a pausa fica no meio do turno. Use zero minutos para trabalhar sem pausa quando permitido.</span></div>
+        <div class="field"><label for="normal">Jornada normal diária (hh:mm)</label><input type="time" id="normal" max="08:24"><span class="hint">Em branco, aplica-se o teto de 8h ou 8h24 na transição confirmada. Informe um valor menor para contratos reduzidos, como 06:00.</span></div>
         <div class="field"><label for="business">Empresa (opcional)</label><input id="business" maxlength="80" placeholder="Nome da empresa"><span class="law-note">Identificação opcional para o relatório; este campo não é uma exigência legal específica.</span></div>
-        <div class="full"><label class="check-row"><input type="checkbox" id="transition"> <span>Simular jornada acima de 8 horas até 8h24 na transição de 42 horas. Confirmo que verifiquei a autorização aplicável, a convenção coletiva e as condições da categoria.</span></label><span class="hint">De 16/12/2026 a 15/12/2027. Nos dois dezembros, a saída será antecipada para limitar a jornada a 8h nas datas fora dessa fase.</span><span class="law-note">Veja <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%207%C2%BA%20No%20prazo%20previsto" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 7º</a> e <a href="https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&amp;id=15393003012" target="_blank" rel="noopener noreferrer">voto do relator no STF nas ADIs 8.041 e 8.042</a>; verifique sua vigência e as condições nela previstas.</span></div>
+        <div class="full"><label class="check-row"><input type="checkbox" id="transition"> <span>Simular jornada acima de 8 horas até 8h24 na transição de 42 horas. Confirmo que verifiquei a autorização aplicável, a convenção coletiva e as condições da categoria.</span></label><span class="hint">De 16/12/2026 a 15/12/2027. A saída informada será mantida. O excedente ao limite diário aplicável será contado como extra.</span><span class="law-note">Veja <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%207%C2%BA%20No%20prazo%20previsto" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 7º</a> e <a href="https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&amp;id=15393003012" target="_blank" rel="noopener noreferrer">voto do relator no STF nas ADIs 8.041 e 8.042</a>; verifique sua vigência e as condições nela previstas.</span></div>
         <div class="field full"><label for="employees">Funcionários</label><textarea id="employees" maxlength="2000" placeholder="Digite um nome por linha&#10;Exemplo:&#10;Ana Souza&#10;Carlos Silva" required></textarea><span class="hint">Até 30 pessoas. Não inclua CPF nem informações sensíveis.</span><span class="law-note">Os nomes identificam o quadro de revezamento; o limite de 30 é operacional. Para domingos, consulte <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, art. 5º, § 2º</a>. O resultado não substitui registros obrigatórios.</span></div>
         <div class="full" id="individual" hidden><strong>Horários individuais</strong><p class="hint">Digite os nomes acima. Cada pessoa começa com o horário padrão e mantém o turno nos dias trabalhados. Alterar um nome cria um novo cadastro.</p>
         <button type="button" class="button" id="copy">Aplicar horário padrão a todos</button>
-        <div class="hours-wrap"><table><thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>Pausa (min)</th></tr></thead><tbody id="shifts"></tbody></table></div></div>
+        <div class="hours-wrap"><table><thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>Pausa (min)</th><th>Início da pausa</th><th>Normal (hh:mm)</th></tr></thead><tbody id="shifts"></tbody></table></div></div>
         <div class="field full"><label for="absences">Indisponibilidades (opcional)</label><textarea id="absences" maxlength="3000" placeholder="Uma por linha: Nome; AAAA-MM-DD; AAAA-MM-DD&#10;Exemplo: Ana Souza; 2027-01-10; 2027-01-15"></textarea><span class="hint">Informe nome e datas de início e fim, inclusive. A pessoa será marcada como indisponível e não contará na cobertura; a ferramenta não classifica a ausência nem garante reposição ou remuneração.</span><span class="law-note">Informar datas é uma opção de planejamento, não comprova a natureza da ausência. Para férias, verifique <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20134%20%2D%20As%20f%C3%A9rias" target="_blank" rel="noopener noreferrer">CLT, art. 134, § 3º</a>.</span></div>
         <div class="field"><label for="local-holidays">Feriados locais (opcional)</label><textarea id="local-holidays" maxlength="1000" placeholder="Uma data por linha: AAAA-MM-DD"></textarea><span class="hint">Acrescente datas estaduais e municipais; confirme a legislação local.</span><span class="law-note">Feriados locais dependem da norma do estado ou município: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9093.htm#:~:text=Art.%202%C2%BA%20S%C3%A3o%20feriados%20religiosos" target="_blank" rel="noopener noreferrer">Lei 9.093/1995, arts. 1º e 2º</a>. A inclusão é manual e não valida a data.</span></div>
         <div class="field"><label for="holiday-policy">Funcionamento em feriados sinalizados</label><select id="holiday-policy"><option value="closed">Fechado: ninguém trabalha</option><option value="open">Manter funcionamento regular</option></select><span class="hint">Trabalho em feriado exige conferência de autorização, convenção e compensação ou pagamento aplicáveis.</span><span class="law-note">Consulte <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2070%20%2D%20Salvo" target="_blank" rel="noopener noreferrer">CLT, art. 70</a> e <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, art. 5º</a>; a opção marcada não comprova autorização para trabalhar.</span></div>
-        <div class="full"><span class="label">Quantidade mínima de funcionários por dia da semana</span><div class="days" id="coverage"></div><span class="hint">Digite 0 para indicar que a empresa está fechada. O mínimo conta pessoas por dia, sem garantir presença simultânea ou cobertura das pausas.</span><span class="law-note">Este mínimo é definido pela operação, não pela regra 5x2; os limites legais e as normas específicas de segurança e categoria continuam aplicáveis. Veja <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, arts. 4º e 5º</a>.</span></div>
-        <div class="notice full"><strong>Antes de usar:</strong> esta é uma sugestão conservadora, não uma validação jurídica. Verifique o histórico anterior, folgas posteriores, contratos, convenção coletiva, feriados e autorização de trabalho aos domingos. Jornadas especiais, turnos noturnos e exceções não são calculados.</div>
+        <div class="full"><h3>Funcionamento e cobertura por horário</h3>
+        <p class="hint">Informe o mínimo de pessoas presentes ao mesmo tempo. Zero fecha o dia para novas aberturas e inícios de turno. Horários iguais indicam 24h. Se o fechamento for anterior à abertura, o atendimento continua no dia seguinte.</p>
+        <div id="coverage"></div>
+        <h3>Mínimos por faixa horária</h3><p class="hint">Adicione exceções dentro do expediente. Cada faixa substitui o mínimo do dia. Use zero para suspender a exigência durante uma pausa. Se o expediente atravessar a meia-noite, escolha o dia da abertura.</p>
+        <div id="bands"></div><button type="button" id="add-band">+ Adicionar faixa horária</button></div>
+        <div class="notice full"><strong>Antes de usar:</strong> esta é uma sugestão conservadora, não uma validação jurídica. Verifique o histórico anterior, folgas posteriores, contratos, convenção coletiva, feriados e autorização de trabalho aos domingos. Turnos fixos por pessoa. O calendário usa a data de entrada, inclusive para turnos noturnos. Não há ajuste automático das entradas e saídas ao expediente.</div>
       </div>
       <div class="actions"><button class="button" type="submit">Gerar escala automaticamente</button></div><p id="error" class="error" role="alert"></p>
     </form>
-    <section id="result" class="panel result" aria-live="polite" hidden><div class="result-head"><div><h2>Escala mensal da equipe</h2><p id="result-meta" class="intro"></p></div></div><div id="status" class="status"></div><div class="hours-wrap"><table><thead><tr><th>Funcionário</th><th>Turno</th><th>Pausa</th><th>Horas/dia</th><th>Semana padrão</th><th>Dias no mês</th><th>Horas no mês</th></tr></thead><tbody id="totals"></tbody></table></div><p class="legend">A semana padrão considera até cinco dias de abertura, sem feriados ou ausências. O total mensal soma apenas os turnos previstos. A cobertura conta pessoas por dia, mesmo em horários diferentes.</p><div class="map-key" aria-label="Legenda do mapa"><span class="key-item"><span class="key-dot" aria-hidden="true"></span>Trabalho</span><span class="key-item"><span class="key-dot rest" aria-hidden="true"></span>Folga</span><span class="key-item"><span class="key-dot absent" aria-hidden="true"></span>Indisponível</span><span class="key-item"><span class="key-dot holiday" aria-hidden="true"></span>Feriado para conferência</span><span class="key-item"><span class="key-dot short" aria-hidden="true"></span>Cobertura insuficiente</span></div><div id="calendar-map" class="calendar-map" aria-label="Escala por dia"></div><p class="legend">Os feriados nacionais, a Sexta-feira da Paixão e as datas locais informadas são sinalizados para conferência. O enquadramento da Sexta-feira da Paixão depende da legislação local. Confira os horários por pessoa no resumo. Outros feriados locais e regras especiais devem ser verificados.</p><p class="legend">Indisponibilidades não são automaticamente folgas nem abonadas. Confira o histórico anterior e a continuidade nos meses seguintes, férias, afastamentos, cobertura durante os intervalos, contratos e regras da categoria. Esta escala não substitui a conferência por profissional habilitado.</p><p class="legend">Referências do quadro: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, arts. 4º e 5º</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">CLT, art. 66</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2071%20%2D%20Em%20qualquer%20trabalho%20cont%C3%ADnuo" target="_blank" rel="noopener noreferrer">CLT, art. 71</a>.</p><div class="actions"><button id="print" class="button" type="button">Imprimir ou salvar em PDF</button></div></section>
+    <section id="result" class="panel result" aria-live="polite" hidden><div class="result-head"><div><h2>Escala mensal da equipe</h2><p id="result-meta" class="intro"></p></div></div><div id="status" class="status"></div><div class="hours-wrap"><table><thead><tr><th>Funcionário</th><th>Turno</th><th>Pausa</th><th>Horas/dia</th><th>Noturnas reais</th><th>Dias no mês</th><th>Presença líquida</th><th>Computadas</th><th>Extras</th></tr></thead><tbody id="totals"></tbody></table></div><p class="legend">Totais mensais por data de entrada. A presença líquida desconta a pausa. As horas computadas incluem a redução noturna urbana das 22h às 5h. As extras já estão incluídas nas computadas. Arredondamento ao minuto apenas na exibição.</p><h3>Mapa de cobertura por horário</h3><p id="staffing" class="intro"></p><p class="legend">Cada faixa mostra presentes / mínimo. Verde indica sobra, amarelo indica o mínimo exato e vermelho indica falta. A barra representa o dia civil, de 00h a 24h. Trechos em branco não exigem cobertura. O calendário lista os turnos iniciados no dia e a continuação da noite anterior. +1 indica o dia seguinte.</p><div class="map-key" aria-label="Legenda do mapa"><span class="key-item"><span class="key-dot" aria-hidden="true"></span>Trabalho</span><span class="key-item"><span class="key-dot rest" aria-hidden="true"></span>Folga</span><span class="key-item"><span class="key-dot absent" aria-hidden="true"></span>Indisponível</span><span class="key-item"><span class="key-dot holiday" aria-hidden="true"></span>Feriado para conferência</span><span class="key-item"><span class="key-dot short" aria-hidden="true"></span>Cobertura insuficiente</span></div><div id="calendar-map" class="calendar-map" aria-label="Escala por dia"></div><p class="legend">Os feriados nacionais, a Sexta-feira da Paixão e as datas locais informadas são sinalizados para conferência. O enquadramento da Sexta-feira da Paixão depende da legislação local. Confira os horários por pessoa no resumo. Outros feriados locais e regras especiais devem ser verificados.</p><p class="legend">Indisponibilidades não são automaticamente folgas nem abonadas. Confira o histórico anterior e a continuidade nos meses seguintes, férias, afastamentos, cobertura durante os intervalos, contratos e regras da categoria. Esta escala não substitui a conferência por profissional habilitado.</p><p class="legend">Referências do quadro: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, arts. 4º e 5º</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">CLT, art. 66</a>; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2071%20%2D%20Em%20qualquer%20trabalho%20cont%C3%ADnuo" target="_blank" rel="noopener noreferrer">CLT, art. 71</a>.</p><div class="actions"><button id="print" class="button" type="button">Imprimir ou salvar em PDF</button></div></section>
   </div></div></section>
   <article class="article"><div class="container"><h2>Entenda a <strong>escala 5x2</strong> e a legislação</h2><div class="article-grid">
     <section class="card"><h3>Dois dias de descanso</h3><p>A <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=XV%20%2D%20repouso%20semanal%20remunerado" target="_blank" rel="noopener noreferrer">Constituição, art. 7º, XV, com redação da EC 141/2026</a>, prevê dois repousos semanais remunerados; a <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%202%C2%BA%20A%20diminui%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 2º</a>, assegura irredutibilidade salarial. Conforme a <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=7" target="_blank" rel="noopener noreferrer">Portaria 2.041/2026, art. 16</a>, a etapa começa em 16/12/2026. O simulador adota dois dias sem trabalho por semana de segunda a domingo como critério próprio conservador.</p></section>
-    <section class="card"><h3>Transição de jornada</h3><p>Os limites de transição estão na <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%206%C2%BA%20A%20redu%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 6º</a>, e na <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=7" target="_blank" rel="noopener noreferrer">Portaria 2.041/2026, art. 16</a>: 42 horas desde 16/12/2026 e 40 horas desde 16/12/2027. A ferramenta adota até 8 horas diárias e 40 semanais, com opção condicionada de simulação de até 8h24 e 42 horas na fase intermediária, conforme <a href="https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&amp;id=15393003012" target="_blank" rel="noopener noreferrer">voto do relator no STF</a>. Na falta de acordo ou convenção até 15/12/2026, a distribuição das 42h em cinco dias pode chegar a 8h24. Respeite jornadas menores e condições coletivas aplicáveis. Não calculamos horas extras. Revisão em 17/12/2026.</p></section>
-    <section class="card"><h3>Intervalo e descanso entre jornadas</h3><p>A <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2071%20%2D%20Em%20qualquer%20trabalho%20cont%C3%ADnuo" target="_blank" rel="noopener noreferrer">CLT, art. 71 e § 1º</a>, prevê, na regra geral, intervalo mínimo de 1 hora para trabalho superior a 6 horas e, para jornada superior a 4 e até 6 horas, 15 minutos, observadas as exceções. O <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">art. 66 da CLT</a> prevê 11 horas consecutivas entre jornadas. A ferramenta aceita apenas turno diurno no mesmo dia e verifica essas regras gerais.</p></section>
+    <section class="card"><h3>Transição de jornada</h3><p>Os limites de transição estão na <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm#:~:text=Art.%206%C2%BA%20A%20redu%C3%A7%C3%A3o" target="_blank" rel="noopener noreferrer">EC 141/2026, art. 6º</a>, e na <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=7" target="_blank" rel="noopener noreferrer">Portaria 2.041/2026, art. 16</a>: 42 horas desde 16/12/2026 e 40 horas desde 16/12/2027. A ferramenta adota até 8 horas diárias e 40 semanais, com opção condicionada de simulação de até 8h24 e 42 horas na fase intermediária, conforme <a href="https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&amp;id=15393003012" target="_blank" rel="noopener noreferrer">voto do relator no STF</a>. Na falta de acordo ou convenção até 15/12/2026, a distribuição das 42h em cinco dias pode chegar a 8h24. Respeite jornadas menores e condições coletivas aplicáveis. O excedente diário é estimado sem banco de horas. Revisão em 17/12/2026.</p></section>
+    <section class="card"><h3>Intervalo e descanso entre jornadas</h3><p>A <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2071%20%2D%20Em%20qualquer%20trabalho%20cont%C3%ADnuo" target="_blank" rel="noopener noreferrer">CLT, art. 71 e § 1º</a>, prevê, na regra geral, intervalo mínimo de 1 hora para trabalho superior a 6 horas e, para jornada superior a 4 e até 6 horas, 15 minutos, observadas as exceções. O <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%2066%20%2D%20Entre%202" target="_blank" rel="noopener noreferrer">art. 66 da CLT</a> prevê 11 horas consecutivas entre jornadas. Pelos <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm">arts. 59 e 73 da CLT</a>, a simulação sinaliza extras acima de 2h por dia e considera 52min30s por hora noturna urbana entre 22h e 5h. Confira eventuais prorrogações após 5h, não convertidas aqui. O cálculo usa jornada diária uniforme em até cinco turnos por semana e não apura limites contratuais semanais independentes.</p></section>
     <section class="card"><h3>Domingos e feriados</h3><p>A <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">Portaria MTE 2.041/2026, art. 5º, §§ 2º a 5º</a>, trata do revezamento de domingos e prevê regras específicas. O repouso dominical das empregadas é tratado também pela <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm#:~:text=Art.%20386%20%2D%20Havendo%20trabalho%20aos%20domingos" target="_blank" rel="noopener noreferrer">CLT, art. 386</a>. Como critério conservador, o ciclo gerado oferece pelo menos um domingo de folga a cada duas semanas. Trabalho em domingos e feriados pode exigir autorização e compensação específicas.</p></section>
-    <section class="card"><h3>Regras especiais e remuneração</h3><p>O <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">art. 4º, §§ 3º a 7º, da Portaria MTE 2.041/2026</a> trata de compensação dos repousos, com alterações das <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/escala-5x2/escala-5x2#:~:text=A%20Portaria%20MTE%20n%C2%BA%202.141%2F2026%20estabelece" target="_blank" rel="noopener noreferrer">Portaria MTE 2.141/2026</a> e <a href="https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=11%2F12%2F2026&amp;jornal=600&amp;pagina=1&amp;totalArquivos=1" target="_blank" rel="noopener noreferrer">Portaria MTE 2.184/2026</a>. O <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=4" target="_blank" rel="noopener noreferrer">art. 11 da mesma portaria</a> trata da remuneração. A ferramenta não calcula regimes compensatórios negociados, 12x36, revezamento, horas extras, adicional noturno, remuneração ou regras por categoria.</p></section>
+    <section class="card"><h3>Regras especiais e remuneração</h3><p>O <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=2" target="_blank" rel="noopener noreferrer">art. 4º, §§ 3º a 7º, da Portaria MTE 2.041/2026</a> trata de compensação dos repousos, com alterações das <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/escala-5x2/escala-5x2#:~:text=A%20Portaria%20MTE%20n%C2%BA%202.141%2F2026%20estabelece" target="_blank" rel="noopener noreferrer">Portaria MTE 2.141/2026</a> e <a href="https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?data=11%2F12%2F2026&amp;jornal=600&amp;pagina=1&amp;totalArquivos=1" target="_blank" rel="noopener noreferrer">Portaria MTE 2.184/2026</a>. O <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf#page=4" target="_blank" rel="noopener noreferrer">art. 11 da mesma portaria</a> trata da remuneração. A ferramenta não calcula regimes compensatórios negociados, 12x36, turnos alternados, adicional noturno, remuneração ou regras por categoria.</p></section>
     <section class="card"><h3>Como salvar em PDF</h3><p>Depois de gerar a escala, clique em “Imprimir ou salvar em PDF” e escolha “Salvar como PDF” na janela de impressão do navegador. A equipe é processada no próprio navegador, sem envio pelo simulador.</p></section>
   </div><p class="sources"><strong>Fontes oficiais:</strong> <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm" target="_blank" rel="noopener noreferrer">Emenda Constitucional nº 141/2026</a> · <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener noreferrer">CLT, artigos 58, 66, 67, 71 e 386</a> · <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/escala-5x2/escala-5x2" target="_blank" rel="noopener noreferrer">Orientações do MTE e Portaria nº 2.141/2026</a> · <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026compiladaem11.12.26.pdf" target="_blank" rel="noopener noreferrer">Portaria nº 2.041/2026 compilada em 11/12/2026</a> · <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/escala-5x2-portaria-estende-compensacao-de-folgas-mais-categorias" target="_blank" rel="noopener noreferrer">Portaria nº 2.184/2026</a> · <a href="https://portal.stf.jus.br/processos/downloadPeca.asp?ext=.pdf&amp;id=15393003012" target="_blank" rel="noopener noreferrer">Decisão do STF reproduzida pela AGU (página 10)</a>. Consulte sempre a legislação atualizada e a convenção coletiva aplicável. Conteúdo consultado em 12 de dezembro de 2026; decisões judiciais podem mudar.</p></div></article>
   <section class="footer-hero"><div class="container footer-grid"><div class="footer-copy"><h2>Contabilidade para ME e EPP e <strong>o contador não some.</strong></h2><a class="button" href="https://www.jandersonmelo.com.br/">Falar agora</a></div><div class="visual"><img src="https://www.jandersonmelo.com.br/imgs/mockup-principal.webp" alt="Janderson Melo e relatório contábil para empresas" loading="lazy"><div class="credential"><strong>Janderson Melo</strong><span>CRC/PA 023305</span></div><figure class="review"><span class="stars" aria-label="5 de 5 estrelas">★★★★★</span><p>“Sem dúvidas o melhor. Sempre atencioso com seus clientes, nas explicações e direções a serem tomadas.”</p><cite>Vicente Dias</cite></figure></div></div></section>
@@ -89,7 +106,17 @@
   const weekdays = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
   const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   monthNames.forEach((name,i) => { const option=document.createElement('option'); option.value=i; option.textContent=name; $('month').append(option); });
-  weekdays.forEach((name,i) => { const item=document.createElement('div'); item.className='field'; const label=document.createElement('label'); label.htmlFor='need-'+i; label.textContent=name; const input=document.createElement('input'); input.id='need-'+i; input.type='number'; input.min='0'; input.max='30'; input.step='1'; input.value=i<5?'1':'0'; item.append(label,input); $('coverage').append(item); });
+  weekdays.forEach((name,i)=>{
+    const row=cell('div','','opening');
+    row.innerHTML='<strong>'+name+'</strong><label>Abre<input type="time" id="open-'+i+'" value="09:00"></label><label>Fecha<input type="time" id="close-'+i+'" value="18:00"></label><label>Mínimo<input type="number" min="0" max="30" id="need-'+i+'" value="'+(i<5?1:0)+'"></label>';
+    $('coverage').append(row);
+  });
+  $('add-band').onclick=()=>{
+    const row=cell('div','','band');
+    row.innerHTML='<label>Dia<select><option value="all">Dias abertos</option>'+weekdays.map((d,i)=>'<option value="'+i+'">'+d+'</option>').join('')+'</select></label><label>De<input type="time" value="12:00"></label><label>Até<input type="time" value="14:00"></label><label>Mínimo<input type="number" value="2" min="0" max="30"></label><button type="button">Remover</button>';
+    row.querySelector('button').onclick=()=>{row.remove();$('result').hidden=true};
+    $('bands').append(row);$('result').hidden=true;
+  };
   const today=new Date(); if(today.getFullYear()===2026 || today.getFullYear()===2027){$('year').value=String(today.getFullYear());$('month').value=String(today.getMonth());}
   const minutes = t => { const m=/^(\d{2}):(\d{2})$/.exec(t); return m ? +m[1]*60 + +m[2] : NaN; };
   const popcount = n => { let result=0; while(n){result+=n&1;n>>=1;} return result; };
@@ -102,6 +129,8 @@
     let closed=0; needs.forEach((n,i)=>{if(n===0)closed|=1<<i;});
     const offCount=Math.max(2,popcount(closed)); const weeks=[];
     for(let mask=0;mask<128;mask++) if((mask&closed)===closed && popcount(mask)===offCount) weeks.push(mask);
+    // Two or more fixed closures leave no free rest day to alternate Sundays.
+    if(popcount(closed)>=2&&!isOff(closed,6))weeks.push(closed|64);
     const pairs=[];
     for(const a of weeks) for(const b of weeks){
       if(!isOff(a,6)&&!isOff(b,6))continue;
@@ -111,24 +140,58 @@
     }
     return pairs;
   }
-  function generate(names,needs,choices){
-    let best=null,bestShort=Infinity;
-    // Bounded heuristic: failure means no solution was found, not proof of impossibility.
-    for(let attempt=0;attempt<1200;attempt++){
-      const counts=Array(14).fill(0), selected=[];
-      for(let person=0;person<names.length;person++){
-        let chosen=null,score=-Infinity;
-        for(const pair of choices){let s=0;for(let d=0;d<14;d++)if(!isOff(pair[d<7?0:1],d%7)){const missing=needs[d%7]-counts[d]; if(missing>0)s+=missing*100; s+=Math.random()*2;}if(s>score){score=s;chosen=pair;}}
-        selected.push(chosen);for(let d=0;d<14;d++)if(!isOff(chosen[d<7?0:1],d%7))counts[d]++;
+  // Select the cycle that covers the most unmet demand in person-minutes.
+  function allocate(days,shifts,choices){
+    shifts.forEach((s,i)=>{
+      const score=Array(14).fill(0),candidates=[];
+      for(let j=0;j<days.length-1;j++){
+        const d=days[j],next=days[j+1];
+        if(d.blocked[i]||(s.end>1440&&next.blocked[i]))continue;
+        const pieces=[];
+        for(const [a,b] of s.segments){
+          for(const k of [0,1]){
+            const target=days[j+k],start=Math.max(0,a-k*1440),end=Math.min(1440,b-k*1440);
+            if(start>=end||!target.inMonth)continue;
+            pieces.push({target,start,end});
+            for(const slot of target.slots){
+              score[d.index]+=overlap(start,end,slot.start,slot.end)*Math.max(0,slot.need-slot.count);
+            }
+          }
+        }
+        candidates.push({d,pieces});
       }
-      const short=counts.reduce((sum,n,d)=>sum+Math.max(0,needs[d%7]-n),0);
-      if(short<bestShort){bestShort=short;best=selected;}if(short===0)break;
-    }
-    return {selected:best,short:bestShort};
+      const works=(pair,index)=>!isOff(pair[index<7?0:1],index%7);
+      let best=-1,pick;
+      for(const pair of choices){
+        const value=score.reduce((sum,n,index)=>sum+(works(pair,index)?n:0),0);
+        const ranked=value*16-popcount(pair[0])-popcount(pair[1]);
+        if(!pick||ranked>best){best=ranked;pick=pair}
+      }
+      for(const {d,pieces} of candidates){
+        if(!works(pick,d.index))continue;
+        d.working[i]=true;
+        for(const {target,start,end} of pieces)target.pieces.push({start,end,i});
+      }
+      for(const d of days)d.slots=slotsForDay(d.ranges,d.pieces);
+    });
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function cell(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
   const namesList=()=>$('employees').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const defaults=()=>['start','end','break'].map(id=>$(id).value);
+  const defaults=()=>['start','end','break','lunch','normal'].map(id=>$(id).value);
   const rows=new Map();
   function labelRows(body){
     const labels=Array.from(body.closest('table').querySelectorAll('th'),th=>th.textContent);
@@ -145,7 +208,7 @@
         const inputs=defaults().map((value,i)=>{
           const input=document.createElement('input'),td=cell('td','');
           input.type=i===2?'number':'time';input.value=value;
-          input.setAttribute('aria-label',name+' · '+['Entrada','Saída','Pausa em minutos'][i]);
+          input.setAttribute('aria-label',name+' · '+['Entrada','Saída','Pausa em minutos','Início da pausa','Jornada normal'][i]);
           td.append(input);row.append(td);return input;
         });
         rows.set(name,{row,inputs});
@@ -163,8 +226,73 @@
   const duration=m=>Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');
   const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   const inPhase=date=>date>='2026-12-16'&&date<'2027-12-16';
-  const net=(shift,date)=>inPhase(date)?shift.work:Math.min(480,shift.work);
-  const range=(shift,m)=>clock(shift.start)+'–'+clock(shift.start+m+shift.pause);
+  const stamp=m=>m===1440?'24:00':clock(m%1440)+(m>=1440?' +1':'');
+  const range=s=>clock(s.start)+'–'+stamp(s.end);
+  const overlap=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
+  const night=(a,b)=>overlap(a,b,0,300)+overlap(a,b,1320,1740);
+  const display=ticks=>duration(Math.round(ticks/7));
+  const limit=(s,date)=>Math.min(s.normal,$('transition').checked&&inPhase(date)?504:480);
+  function readHours(needs){
+    const week=needs.map((need,i)=>{
+      if(!need)return null;
+      const start=minutes($('open-'+i).value);
+      let end=minutes($('close-'+i).value);
+      if(!Number.isFinite(start+end))throw Error(weekdays[i]+' — informe abertura e fechamento.');
+      if(end<=start)end+=1440;
+      return {start,end,need,bands:[]};
+    });
+    for(const row of $('bands').children){
+      const [day,from,to,min]=Array.from(row.querySelectorAll('select,input'),e=>e.value);
+      const need=Number(min);
+      if(!min||!Number.isInteger(need)||need<0||need>30)throw Error('Use um mínimo de 0 a 30 por faixa.');
+      if(day!=='all'&&!week[day])throw Error('Faixa em dia fechado. Revise '+weekdays[day]+'.');
+      week.forEach((w,i)=>{
+        if(!w||(day!=='all'&&i!==Number(day)))return;
+        let start=minutes(from),end=minutes(to);
+        if(start<w.start)start+=1440;
+        if(end<=start)end+=1440;
+        if(!Number.isFinite(start+end)||end<=start||end>w.end)throw Error(weekdays[i]+' — faixa fora do expediente.');
+        if(w.bands.some(b=>overlap(start,end,b.start,b.end)))throw Error(weekdays[i]+' — há faixas sobrepostas.');
+        w.bands.push({start,end,need});
+      });
+    }
+    week.forEach((w,i)=>{
+      const next=week[(i+1)%7];
+      if(w&&next&&w.end>1440+next.start)throw Error(weekdays[i]+' — o expediente se sobrepõe à abertura seguinte.');
+    });
+    return week;
+  }
+  // Work intervals and demand use half-open ranges in civil minutes.
+  function demand(previous,current,closed){
+    if(closed)return [];
+    const result=[];
+    for(const [w,offset] of [[previous,-1440],[current,0]]){
+      if(!w)continue;
+      const cuts=[w.start,w.end,...w.bands.flatMap(b=>[b.start,b.end])].sort((a,b)=>a-b);
+      for(let j=1;j<cuts.length;j++){
+        const a=cuts[j-1],b=cuts[j],start=Math.max(0,a+offset),end=Math.min(1440,b+offset);
+        const need=w.bands.find(r=>a>=r.start&&a<r.end)?.need??w.need;
+        if(start<end&&need)result.push({start,end,need});
+      }
+    }
+    return result;
+  }
+  function slotsForDay(ranges,pieces){
+    const result=[];
+    for(const r of ranges){
+      const cuts=[r.start,r.end,...pieces.flatMap(p=>[p.start,p.end]).filter(t=>t>r.start&&t<r.end)].sort((a,b)=>a-b);
+      for(let i=1;i<cuts.length;i++){
+        const start=cuts[i-1],end=cuts[i];
+        if(start===end)continue;
+        const count=pieces.filter(p=>p.start<=start&&start<p.end).length;
+        const last=result.at(-1);
+        if(last&&last.end===start&&last.count===count&&last.need===r.need)last.end=end;
+        else result.push({start,end,count,need:r.need});
+      }
+    }
+    return result;
+  }
+
   $('form').addEventListener('submit',event=>{
     event.preventDefault(); const fail=msg=>{$('error').textContent=msg;$('result').hidden=true;};
     const names=namesList();
@@ -173,21 +301,38 @@
     if(new Set(names.map(n=>n.toLocaleLowerCase('pt-BR'))).size!==names.length)return fail('Use nomes diferentes para identificar cada funcionário.');
     if(needs.some((n,i)=>$('need-'+i).value.trim()===''||!Number.isInteger(n)||n<0||n>30))return fail('Informe quantidades inteiras de 0 a 30 para todos os dias.');
     if(needs.every(n=>n===0))return fail('Informe pelo menos um dia de funcionamento.');
+    let week;
+    try{week=readHours(needs)}catch(e){return fail(e.message)}
     const year=Number($('year').value),month=Number($('month').value);
     if(![2026,2027].includes(year)||!Number.isInteger(month)||month<0||month>11)return fail('Escolha um mês de 2026 ou 2027.');
     const individual=$('mode').value==='single';
     if(individual)syncRows();
     const shifts=[];
     for(const name of names){
-      const [from,to,rest]=individual?rows.get(name).inputs.map(input=>input.value):defaults();
-      const start=minutes(from),end=minutes(to),pause=Number(rest),work=end-start-pause;
+      const [from,to,rest,meal,contract]=individual?rows.get(name).inputs.map(input=>input.value):defaults();
+      const start=minutes(from),pause=Number(rest),normal=contract?minutes(contract):504;
+      let end=minutes(to);
+      if(end<start)end+=1440;
+      const work=end-start-pause;
+
       const invalid=msg=>fail((individual?name:'Horário padrão')+' — '+msg);
-      if(!Number.isFinite(work)||start<300||end>1320||end<=start)return invalid('Informe um turno no mesmo dia entre 05:00 e 22:00.');
-      if(!rest.trim()||!Number.isInteger(pause)||pause<0||pause>180||work<=0||work>504)return invalid('Confira a pausa e a jornada líquida de até 8h24.');
-      if((work>360&&(pause<60||pause>120))||(work>240&&pause<15))return invalid('Acima de 4h até 6h, reserve ao menos 15 min. Acima de 6h, reserve de 60 a 120 min.');
-      if(1440-(end-start)<660)return invalid('Reserve 11h entre expedientes.');
-      if(work>480&&(!$('transition').checked||(year===2026&&month!==11)))return invalid('Acima de 8h, confirme as condições de transição e escolha um mês entre dezembro de 2026 e dezembro de 2027.');
-      shifts.push({start,pause,work,days:0,total:0});
+      if(!Number.isFinite(work)||work<=0||!rest.trim()||!Number.isInteger(pause)||pause<0||pause>180)return invalid('Confira entrada, saída e duração da pausa.');
+      if(!Number.isFinite(normal)||normal<=0||normal>504)return invalid('A jornada normal deve ser de 00:01 a 08:24.');
+      let lunch=meal?minutes(meal):start+Math.floor(work/2);
+      if(lunch<start)lunch+=1440;
+      if(pause&&(!Number.isFinite(lunch)||lunch<=start||lunch+pause>=end))return invalid('A pausa precisa começar e terminar dentro do turno.');
+      const segments=pause?[[start,lunch],[lunch+pause,end]]:[[start,end]];
+      const nocturnal=segments.reduce((n,[a,b])=>n+night(a,b),0);
+      // Store sevenths of a minute: a real night minute counts as 8/7.
+      const ticks=work*7+nocturnal;
+      if((ticks>360*7&&(pause<60||pause>120))||(ticks>240*7&&pause<15))return invalid('Na jornada computada, acima de 4h até 6h reserve ao menos 15 min. Acima de 6h reserve de 60 a 120 min.');
+      if(end-start>780)return invalid('Reserve pelo menos 11h entre expedientes.');
+      shifts.push({start,end,lunch,pause,work,normal,segments,nocturnal,ticks,days:0,extra:0});
+
+
+
+
+
     }
     const normalized = value => value.trim().toLocaleLowerCase('pt-BR');
     const knownNames=new Set(names.map(normalized));
@@ -200,42 +345,104 @@
     const localDates=$('local-holidays').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     if(localDates.some(d=>!validDate(d)))return fail('Confira os feriados locais: informe uma data válida por linha, no formato AAAA-MM-DD.');
     const choices=patterns(needs); if(!choices.length)return fail('Não foi encontrado um ciclo com essas condições de descanso.');
-    const output=generate(names,needs,choices), first=Date.UTC(year,month,1), days=new Date(Date.UTC(year,month+1,0)).getUTCDate(), reference=Date.UTC(2025,11,29), holidaysSet=holidays(year);
+    const first=Date.UTC(year,month,1), days=new Date(Date.UTC(year,month+1,0)).getUTCDate(), reference=Date.UTC(2025,11,29), holidaysSet=holidays(year);
     localDates.forEach(date=>holidaysSet.add(date));
-    const dateInfo=Array.from({length:days},(_,i)=>{const date=new Date(first+i*86400000), offset=Math.floor((date.getTime()-reference)/86400000), index=((offset%14)+14)%14;return {date,index,holiday:holidaysSet.has(iso(date))};});
+    holidaysSet.add((year+1)+'-01-01');holidaysSet.add((year-1)+'-12-25');
+    const closed=date=>holidaysSet.has(date)&&$('holiday-policy').value==='closed';
+    const calendar=Array.from({length:days+2},(_,j)=>{
+      const date=new Date(first+(j-1)*86400000),day=iso(date),index=((date-reference)/86400000%14+14)%14;
+      const yesterday=iso(new Date(+date-86400000));
+      const ranges=demand(closed(yesterday)?null:week[(index+6)%7],week[index%7],closed(day));
+      const absent=names.map(name=>absences.some(a=>a.name===normalized(name)&&day>=a.start&&day<=a.end));
+      return {date,day,index,holiday:holidaysSet.has(day),inMonth:j>0&&j<=days,ranges,absent,
+        blocked:absent.map(x=>x||closed(day)),working:names.map(()=>false),pieces:[],slots:slotsForDay(ranges,[])};
+    });
+    allocate(calendar,shifts,choices);
+    const dateInfo=calendar.slice(1,-1),warnings=new Set();
+    const weeklyGaps=new Map();
+    let peak=0,missing=0,uncovered=0;
     const map=$('calendar-map');map.replaceChildren();let gaps=[];
-    dateInfo.forEach(d=>{
-      const weekday=d.index%7,day=iso(d.date),closedHoliday=d.holiday&&$('holiday-policy').value==='closed';
-      const unavailable=name=>absences.some(a=>a.name===normalized(name)&&day>=a.start&&day<=a.end);
-      const states=names.map((name,i)=>unavailable(name)?'absent':closedHoliday||isOff(output.selected[i][d.index<7?0:1],weekday)?'off':'work');
-      const count=states.filter(state=>state==='work').length,need=closedHoliday?0:needs[weekday],short=count<need;
-      states.forEach((state,i)=>{if(state==='work'){shifts[i].days++;shifts[i].total+=net(shifts[i],day);}});
+    dateInfo.forEach((d,j)=>{
+      const weekday=d.index%7,day=d.day,previous=calendar[j];
+      const shortage=Math.max(0,...d.slots.map(t=>t.need-t.count)),short=shortage>0;
       if(short)gaps.push(d.date.getUTCDate()+'/'+(month+1));
+      peak=Math.max(peak,shortage);
+      const monday=+d.date-weekday*86400000;
+      for(const t of d.slots){
+        if(t.count>=t.need)continue;
+        const deficit=(t.need-t.count)*(t.end-t.start);
+        uncovered+=t.end-t.start;missing+=deficit;
+        weeklyGaps.set(monday,(weeklyGaps.get(monday)||0)+deficit);
+      }
+
+
+
+
+
+
       const card=document.createElement('section');card.className='day-card'+(short?' is-short':'')+(d.holiday?' is-holiday':'');
       const header=document.createElement('div');header.className='day-card-header';
       const dateBlock=document.createElement('div');dateBlock.className='day-date';
       dateBlock.append(cell('span',String(d.date.getUTCDate()).padStart(2,'0'),'day-number'));
       const title=cell('h3',weekdays[weekday]+' · '+monthNames[month],'day-title');
       if(d.holiday)title.append(cell('span','Feriado: conferir','holiday-label'));
-      dateBlock.append(title);header.append(dateBlock,cell('span',short?'Cobertura '+count+'/'+need+' · insuficiente':need===0?'Fechado · '+count+'/'+need:'Cobertura '+count+'/'+need,'coverage-badge'));card.append(header);
+      dateBlock.append(title);header.append(dateBlock,cell('span',short?'Déficit de até '+shortage:d.slots.length?'Atendido':'Sem demanda','coverage-badge'));card.append(header);
+      const strip=cell('div','','strip'),detail=cell('div','');
+      let cursor=0;
+      const part=(length,cls)=>{const bar=cell('span','',cls);bar.style.flex=String(length);strip.append(bar)};
+      for(const t of d.slots){
+        const cls=t.count<t.need?'lack':t.count===t.need?'tight':'safe';
+        if(cursor<t.start)part(t.start-cursor,'');
+        part(t.end-t.start,cls);cursor=t.end;
+        const label=clock(t.start)+'–'+stamp(t.end)+' · '+t.count+'/'+t.need;
+        detail.append(cell('div',label+(t.count<t.need?' · déficit de '+(t.need-t.count):t.count===t.need?' · mínimo':' · sobra de '+(t.count-t.need)),'slot '+cls));
+      }
+      if(cursor<1440)part(1440-cursor,'');
+      if(d.slots.length)card.append(strip,detail);
       const people=document.createElement('ul');people.className='employee-list';
-      names.forEach((name,i)=>{const state=states[i],item=document.createElement('li');item.className='employee-item';item.append(cell('span',name,'employee-name'),cell('span',state==='absent'?'Indisponível':state==='off'?'Folga':range(shifts[i],net(shifts[i],day)),'shift-badge'+(state==='absent'?' is-absent':state==='off'?' is-rest':'')));people.append(item);});
+      names.forEach((name,i)=>{
+        const s=shifts[i],item=cell('li','','employee-item'),carry=previous.working[i]&&s.end>1440;
+        let label=d.absent[i]?'Indisponível':'Folga',cls=d.absent[i]?' is-absent':' is-rest';
+        if(d.working[i]){
+          const extra=Math.max(0,s.ticks-limit(s,day)*7);
+          s.days++;s.extra+=extra;
+          if(extra>840)warnings.add(name+' ultrapassa 2h extras em pelo menos um turno.');
+          label=range(s);cls='';
+        }
+        if(carry){label='Até '+clock(s.end-1440)+(d.working[i]?' · '+label:'');cls=''}
+        item.append(cell('span',name,'employee-name'),cell('span',label,'shift-badge'+cls));people.append(item);
+      });
       card.append(people);map.append(card);
     });
-    const weekDays=Math.min(5,needs.filter(n=>n>0).length);
-    const extended=shifts.some(s=>s.work>480);
-    const periods=['Até 15/12','A partir de 16/12'];
     $('totals').replaceChildren();
+    let total=0,extras=0;
     shifts.forEach((s,i)=>{
-      const values=[...new Set(dateInfo.map(d=>net(s,iso(d.date))))];
-      const show=format=>values.map((m,j)=>(values.length>1?periods[j]+' · ':'')+format(m)).join(' / ');
-      const row=cell('tr','');
-      for(const value of [names[i],show(m=>range(s,m)),s.pause+' min',show(duration),show(m=>duration(m*weekDays)),s.days,duration(s.total)])row.append(cell('td',String(value)));
+      const row=cell('tr',''),real=s.work*s.days;
+      total+=real;extras+=s.extra;
+      const pause=s.pause?stamp(s.lunch)+' · '+s.pause+' min':'Sem pausa';
+      for(const value of [names[i],range(s),pause,duration(s.work),duration(s.nocturnal*s.days),s.days,duration(real),display(s.ticks*s.days),display(s.extra)])row.append(cell('td',String(value)));
       $('totals').append(row);
     });
     labelRows($('totals'));
-    $('result-meta').textContent=[$('business').value.trim(),monthNames[month]+' de '+year,names.length+' pessoa(s)','Total da equipe '+duration(shifts.reduce((sum,s)=>sum+s.total,0)),$('holiday-policy').value==='closed'?'Feriados fechados':'Feriados com funcionamento regular'].filter(Boolean).join(' · ');
-    $('status').className='status'+(gaps.length?' warning':'');$('status').textContent=(gaps.length?'Atenção: a cobertura ficou abaixo do mínimo nos dias '+gaps.join(', ')+'. Revise a equipe ou o mínimo solicitado. A busca é limitada e não prova que outra distribuição seja impossível.':'A cobertura mínima diária em número de pessoas foi atendida em todos os dias deste mês.')+' Indisponibilidades são descontadas após a geração e não há redistribuição automática para cobri-las. Confira as regras aplicáveis e os períodos adjacentes.'+(extended?' Jornada de transição condicionada à autorização aplicável; confirme a norma coletiva e eventuais decisões judiciais.':'');
+    $('result-meta').textContent=[$('business').value.trim(),monthNames[month]+' de '+year,names.length+' pessoa(s)','Presença líquida da equipe '+duration(total),'Extras '+display(extras),$('holiday-policy').value==='closed'?'Feriados fechados':'Feriados com funcionamento regular'].filter(Boolean).join(' · ');
+    const hires=Math.max(peak,Math.ceil(Math.max(0,...weeklyGaps.values())/2400));
+    $('staffing').textContent='Estimativa de contratação: '+hires+(hires===1?' pessoa adicional. ':' pessoas adicionais. ')+'Pico de falta: '+peak+'. Tempo com déficit: '+duration(uncovered)+'. Horas-pessoa descobertas: '+duration(missing)+'. '+(hires?'Referência mínima mantendo os turnos atuais. Usa o maior valor entre a falta simultânea e as horas-pessoa da pior semana de segunda a domingo divididas por 40h, arredondadas para cima. Pausas, folgas e horários incompatíveis podem exigir mais pessoas. Redistribuir turnos pode reduzir a necessidade.':'');
+    if(shifts.some(s=>s.end>1440))warnings.add('Turnos que atravessam a meia-noite contam integralmente na data de entrada. O mapa inclui a noite anterior pelo mesmo ciclo. Feriado fechado ou ausência em qualquer das duas datas cancela o turno inteiro. Confira os descansos e domingos efetivos.');
+    $('status').className='status'+(gaps.length||warnings.size?' warning':'');
+    $('status').textContent=(gaps.length?'Falta de cobertura em '+gaps.length+' dia(s): '+gaps.join(', ')+'.':'Mínimos atendidos em todas as faixas exigidas.')+' '+[...warnings].join(' ')+' A distribuição é uma sugestão e pode haver outra escala com melhor cobertura.';
+
+
+
+
+
+
+
+
+
+
+
+
+
     $('error').textContent='';$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});
   });
   $('form').addEventListener('input',()=>{ $('result').hidden=true; });
