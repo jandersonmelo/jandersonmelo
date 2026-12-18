@@ -150,14 +150,15 @@
     .seal{display:inline-grid;place-items:center;background:#047857;color:white;border-radius:50%;width:56px;height:56px;font-size:30px;margin-bottom:12px}
     .bonuses{margin-top:20px}
     .bonuses p{margin-top:2px}
+    .shortcuts button{border:0;cursor:pointer;text-align:left;font-family:inherit}
     .shortcuts{grid-template-columns:repeat(4,1fr);margin-top:16px;gap:12px}
-    .shortcuts a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-radius:14px;padding:18px;background:linear-gradient(125deg,#ecfdf5,#e0f6ef);color:#064e3b;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
-    .shortcuts a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #064e3b18}
+    .shortcuts :is(a,button){position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-radius:14px;padding:18px;background:linear-gradient(125deg,#ecfdf5,#e0f6ef);color:#064e3b;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
+    .shortcuts :is(a,button):hover{transform:translateY(-3px);box-shadow:0 8px 20px #064e3b18}
     .shortcuts .icon{background:#047857;color:white;padding:9px;border-radius:12px;width:42px;height:42px}
     .shortcuts a:after{content:"↗";position:absolute;right:16px;top:12px;font-size:21px;color:#047857}
     @media(min-width:801px){.result-intro p{max-width:68%}}
     @media(max-width:800px){.dashboard,.shortcuts{grid-template-columns:1fr 1fr}.dashboard{grid-template-columns:1fr}.pulse{display:none}.results{padding-top:16px}.result-intro{padding:24px}.meter>svg{max-width:220px}}
-    @media(max-width:520px){.shortcuts{grid-template-columns:1fr}.shortcuts a{flex-direction:row;align-items:center;padding:12px 36px 12px 12px;font-size:14px}.shortcuts .icon{margin:0}.panel h3{font-size:18px}.task summary{font-size:14px}.panel{padding:16px}}
+    @media(max-width:520px){.shortcuts{grid-template-columns:1fr}.shortcuts :is(a,button){flex-direction:row;align-items:center;padding:12px 36px 12px 12px;font-size:14px}.shortcuts .icon{margin:0}.panel h3{font-size:18px}.task summary{font-size:14px}.panel{padding:16px}}
       /* Painel com rolagem independente das pendências */
     .results{display:grid;grid-template-columns:2fr 3fr;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;height:100dvh;min-height:640px;max-height:950px;padding:14px 0}
     .result-intro,.bonuses{grid-column:1/-1;margin:0}
@@ -195,12 +196,12 @@
     .bonuses{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 18px}
     .bonuses p{font-size:12px}
     .shortcuts{grid-column:1/-1;margin-top:8px;gap:8px}
-    .shortcuts a{flex-direction:row;align-items:center;gap:9px;padding:10px 22px 10px 10px;font-size:13px;line-height:1.35}
+    .shortcuts :is(a,button){flex-direction:row;align-items:center;gap:9px;padding:10px 22px 10px 10px;font-size:13px;line-height:1.35}
     .shortcuts a:after{font-size:15px;top:5px;right:7px}
     .shortcuts .icon{margin:0;width:34px;height:34px;padding:7px;border-radius:10px}
-    .shortcuts a:nth-child(2) .icon{background:#0e7490}
-    .shortcuts a:nth-child(3) .icon{background:#4f46a5}
-    .shortcuts a:nth-child(4) .icon{background:#a9560c}
+    .shortcuts :is(a,button):nth-child(2) .icon{background:#0e7490}
+    .shortcuts :is(a,button):nth-child(3) .icon{background:#4f46a5}
+    .shortcuts :is(a,button):nth-child(4) .icon{background:#a9560c}
     #restart{min-height:40px;padding:8px 14px;font-size:13px;min-width:0;background:#ecfdf5;color:#065f46;border-radius:12px}
     #restart:hover{background:#c9f8e5}
     #storage-warning{color:#fff3c4;font-size:12px;grid-column:1/-1}
@@ -211,8 +212,8 @@
     .dark .result-intro .eyebrow,.dark .result-intro p{color:var(--muted)}
     .dark #restart{background:#f1f1f1;color:#0f0f0f}
     .dark #restart:hover{background:#d9d9d9}
-    .dark #theme,.dark .shortcuts a,.dark .positive,.dark .task,.dark #remaining{background:var(--raised);color:var(--ink);border-color:var(--line)}
-    .dark .shortcuts a:hover,.dark #theme:hover{background:#414141}
+    .dark #theme,.dark .shortcuts :is(a,button),.dark .positive,.dark .task,.dark #remaining{background:var(--raised);color:var(--ink);border-color:var(--line)}
+    .dark .shortcuts :is(a,button):hover,.dark #theme:hover{background:#414141}
     .dark .meter g{fill:var(--ink)}
     .dark .panel .icon,.dark .status,.dark #chart-description{color:#d4d4d4}
     .dark .shortcuts .icon{color:white}
@@ -235,7 +236,7 @@
       .result-intro p,.pulse{display:none}
       .panel{padding:10px 12px}
       .result-intro{padding:10px 16px}
-      .shortcuts a{font-size:12px;padding:8px}
+      .shortcuts :is(a,button){font-size:12px;padding:8px}
       .shortcuts a:after{display:none}
     }
     @media(max-width:800px){
@@ -253,7 +254,7 @@
       .bonuses{grid-row:3}
       .shortcuts{grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
       .shortcuts .icon{width:27px;height:27px;padding:5px}
-      .shortcuts a{gap:6px;font-size:11px;line-height:1.25;padding:7px}
+      .shortcuts :is(a,button){gap:6px;font-size:11px;line-height:1.25;padding:7px}
       .panel h3{font-size:15px}
       .task summary{font-size:13px;gap:6px}
       .status,.bonuses p{font-size:11px}
@@ -269,6 +270,33 @@
       #theme,#restart{font-size:12px;padding:7px 9px;min-height:36px}
       .result-intro .eyebrow{display:none}
     }
+    .checklist{container-type:inline-size}
+    .guide-question{font-weight:600;font-size:14px;line-height:1.5;margin:4px 0 12px}
+    .guide-label{font-size:14px;margin:16px 0 8px}
+    .guide-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+    .guide-compare>div,.guide-examples li{padding:12px;background:#f4f7fa;border:1px solid var(--line);border-radius:12px;font-size:13px}
+    .guide-compare b{display:block;color:#047857;font-size:16px;margin-bottom:4px}
+    .guide-compare span{color:var(--muted)}
+    .guide-steps,.guide-examples{display:grid;gap:10px;margin:15px 0;padding:0;list-style:none;font-size:14px}
+    .guide-steps{counter-reset:step}
+    .guide-steps li,.guide-examples li{display:flex;align-items:flex-start;gap:10px}
+    .guide-steps li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#047857;color:white;font-size:12px;font-weight:700}
+    .guide-examples li:before{content:"";width:8px;height:8px;flex:none;margin-top:6px;border-radius:50%;background:#10b981}
+    .guide-tip{background:#fffaeb;color:#76430a;border-left:3px solid #e99a18;border-radius:6px 12px 12px 6px;padding:12px;font-size:13px}
+    .guide-links{display:flex;flex-wrap:wrap;align-items:center;margin:14px 0;gap:8px}
+    .guide-links a{padding:9px 12px;font-size:13px;font-weight:600;color:#047857;border:1px solid var(--line);border-radius:10px}
+    .guide-links a:first-child{background:#047857;color:white;border-color:#047857}
+    .guide-links a:hover{text-decoration:underline}
+    .dark .guide-compare>div,.dark .guide-examples li{background:#212121}
+    .dark .guide-links a:not(:first-child),.dark .guide-compare b{color:#86e5ae}
+    .dark .guide-tip{background:#413422;color:#ffda97}
+    @container (max-width:420px){.guide-compare{grid-template-columns:1fr}.guide-links a{width:100%;text-align:center}.task .finding{padding:0 10px 12px}}
+    #expand{display:block;margin:8px 0 0;border:1px solid var(--line);border-radius:9px;background:transparent;color:#047857;cursor:pointer;font-size:13px;padding:6px 10px}
+    .dark #expand{color:#86e5ae}
+    .results.reading{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);max-height:none;min-height:0}
+    .reading .meter,.reading .bonuses{display:none}
+    .reading .checklist{grid-row:2}
+    .reading .finding{max-width:800px;margin:auto}
   </style>
 </head>
 <body>
@@ -365,6 +393,7 @@
           <div class="progress" id="track"><div class="progress-fill" id="resolved"></div></div>
           
           <div id="tasks"></div>
+          <button type="button" id="expand" aria-controls="tasks" aria-pressed="false">Ampliar checklist</button>
           <div id="positive" class="positive" hidden>
             <span class="seal" aria-hidden="true">✓</span>
             <h3>Todos os 10 itens em dia</h3>
@@ -376,10 +405,10 @@
         <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20v5H2zM4 13v8h16v-8M12 8v13M12 8C0 8 6-4 12 8c12 0 6-12 0 0"/></svg>Seus bônus</h3>
         <p>Acesso rápido</p>
         <div class="shortcuts">
-          <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v6q0 4-7 4M4 11h4v6H4zM20 11h-4v6h4z"/></svg>Suporte com contador pelo WhatsApp</a>
-          <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/></svg>Raio-X automático de Saúde Financeira 2027</a>
+          <a href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson!%20Preciso%20de%20Ajuda%20com%20o%20Checklist%20da%20Reforma%20Tribut%C3%A1ria." target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v6q0 4-7 4M4 11h4v6H4zM20 11h-4v6h4z"/></svg>Suporte com contador pelo WhatsApp</a>
+          <a href="raio-x-fnc/index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-6 4 3 6-8m-6 0h6v6"/></svg>Raio-X automático de Saúde Financeira 2027</a>
           <a href="cclasstrib/index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3m-2 0h4M8 12v2m8-2v2m-6 3h4"/></svg>Assistente inteligente de cadastro cClassTrib</a>
-          <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg>Todas as atualizações futuras</a>
+          <button id="updates" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></svg>Todas as atualizações futuras</button>
         </div>
       </nav>
 
@@ -396,7 +425,10 @@
           title: "Regime de apuração de IBS e CBS",
           lead: "A empresa pode apurar ou recolher esses tributos pelo regime errado e ficar sujeita a cobrança e multa.",
           impacts: ["Regime tributário", "Apuração", "Cobranças e multas"],
-          paragraphs: []
+          compare: [["No DAS", "IBS e CBS seguem no Simples. A empresa não aproveita créditos próprios desses dois tributos."], ["Regime híbrido", "A empresa continua no Simples, mas apura IBS e CBS fora do DAS e pode aproveitar créditos permitidos."]],
+          steps: ["Separe as vendas, as compras e as despesas do mesmo período.", "Peça ao contador duas simulações. Compare o total a pagar, os créditos disponíveis, a margem e o efeito no caixa."],
+          tip: "Como funciona o crédito? Se uma compra gerar R$ 30 de crédito de CBS e suas vendas gerarem R$ 100 de débito de CBS, o saldo nesse exemplo será de R$ 70.",
+          source: "art41",
         },
         {
           action: "Verificar os campos de IBS e CBS no emissor de notas",
@@ -404,7 +436,9 @@
           title: "Campos de IBS e CBS nas notas",
           lead: "Notas em desacordo podem gerar rejeições, necessidade de correção e inconsistências perante o Fisco.",
           impacts: ["Emissão de notas", "Correções", "Obrigações fiscais"],
-          paragraphs: []
+          steps: ["Confirme com o contador quais campos de IBS e CBS sua operação exige, conforme o regime e o modelo de nota.", "Solicite ao fornecedor do sistema a atualização do emissor. Em ambiente de teste, simule uma venda real.", "Compare a base, as alíquotas e os valores de IBS e CBS no XML com o cálculo da contabilidade."],
+          tip: "Antes de liberar o emissor, confira também o total da nota. O cálculo por fora exige atenção à composição do preço.",
+          source: "art60",
         },
         {
           action: "Conferir CST e cClassTrib dos produtos e serviços",
@@ -412,7 +446,9 @@
           title: "Classificação tributária • CST e cClassTrib",
           lead: "A classificação incorreta pode resultar em tributação errada e questionamento fiscal.",
           impacts: ["CST", "cClassTrib", "Tributação"],
-          paragraphs: []
+          steps: ["Exporte os cadastros de produtos e serviços. Comece pelos itens mais vendidos.", "Para mercadorias, consulte o NCM no assistente. Para serviços, pesquise a descrição da atividade.", "Compare o CST e o cClassTrib sugeridos com a operação. Valide as exceções com o contador antes de atualizar o sistema."],
+          tip: "O mesmo produto pode ter tratamentos diferentes conforme a operação. Registre o motivo da escolha de cada código.",
+          tool: true,
         },
         {
           action: "Confirmar as alíquotas efetivas nas notas",
@@ -420,7 +456,11 @@
           title: "Alíquotas nas notas fiscais",
           lead: "O destaque incorreto pode gerar divergência entre os documentos fiscais e a apuração dos tributos.",
           impacts: ["Alíquotas", "Documentos fiscais", "Apuração"],
-          paragraphs: []
+          compare: [["10,4% de CBS", "Referência de 10,5% menos 0,1 ponto percentual."], ["0,1% de IBS", "0,05% estadual e 0,05% municipal."]],
+          graphicTitle: "Operação padrão no regime regular em 2027",
+          steps: ["No regime híbrido, confira se a operação segue as alíquotas padrão ou se há redução, imunidade ou regime específico.", "No Simples com IBS e CBS no DAS, use uma calculadora do Simples com o anexo e a receita acumulada corretos. Peça ao contador os percentuais de cada tributo para a nota."],
+          tip: "A partir de 1º de janeiro de 2027, valide o destaque exigido para cada operação. Evite aplicar automaticamente os percentuais acima a todas as notas.",
+          source: "art347",
         },
         {
           action: "Revisar o reconhecimento da receita em 2027",
@@ -428,7 +468,11 @@
           title: "Reconhecimento da receita",
           lead: "A apuração pode ficar incorreta, levando a diferenças de imposto e cobrança pelo Fisco.",
           impacts: ["Receitas", "Apuração", "Diferenças de imposto"],
-          paragraphs: []
+          graphicTitle: "Exemplo de venda a prazo no Simples em 2027",
+          compare: [["Janeiro · Venda", "Receita auferida em janeiro entra na apuração desse mês."], ["Março · Recebimento", "O cliente paga depois. O imposto pode vencer antes de o dinheiro entrar."]],
+          steps: ["A partir de 1º de janeiro de 2027, organize a apuração pelo regime de competência. Registre faturamento, fornecimento e recebimento separadamente.", "Peça ao contador para revisar as vendas parceladas e os valores de 2026 ainda a receber.", "Inclua os vencimentos dos tributos na previsão de caixa e reserve o valor necessário."],
+          tip: "Acompanhe a data em que a receita é reconhecida, mesmo quando o pagamento do cliente fica para outro mês.",
+          source: "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/agosto/regime-de-caixa-deixa-de-ser-utilizado-na-apuracao-do-simples-nacional",
         },
         {
           action: "Conferir a separação das receitas de órgãos públicos, se aplicável",
@@ -436,7 +480,9 @@
           title: "Receitas de órgãos públicos",
           lead: "A receita pode ser declarada incorretamente, com risco de divergências na destinação e cobrança de IBS/CBS.",
           impacts: ["Receitas públicas", "Declarações", "IBS e CBS"],
-          paragraphs: []
+          steps: ["Liste os contratos e licitações. Identifique o órgão contratante e a natureza de cada operação.", "Confirme com o contador quais campos de compra governamental preencher na nota e como separar as receitas nas declarações.", "Concilie contrato, nota fiscal e pagamento antes de enviar a declaração."],
+          tip: "Guarde o contrato e o comprovante de pagamento junto da nota. Se não atende órgãos públicos, registre essa conferência e marque o item como resolvido.",
+          source: "art472",
         },
         {
           action: "Verificar se há declarações específicas a entregar",
@@ -444,7 +490,11 @@
           title: "Declarações específicas • DeRE",
           lead: "A empresa pode deixar de entregar uma declaração obrigatória e ficar sujeita a penalidades.",
           impacts: ["DeRE", "Obrigações acessórias", "Prazos"],
-          paragraphs: []
+          graphicTitle: "Atividades que merecem conferência",
+          examples: ["Planos de assistência funerária", "Planos de saúde para animais domésticos", "Serviços financeiros específicos permitidos no Simples"],
+          steps: ["Confira se a atividade está entre os regimes que exigem a Declaração de Regimes Específicos (DeRE).", "No Simples, verifique se IBS e CBS são apurados fora do DAS por opção pelo regime regular ou por ultrapassar o sublimite aplicável.", "Se houver obrigação, defina com o contador quem envia a declaração e em qual prazo. Se houver dispensa, registre a confirmação."],
+          tip: "A lista traz exemplos. Confirme a atividade e o enquadramento antes de concluir que a empresa está dispensada.",
+          source: "https://www.gov.br/sped/pt-br/assuntos/documentos-fiscais/dere/manuais-e-documentos-tecnicos/versao-atual-1/01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf/%40%40display-file/file#page=12",
         },
         {
           action: "Definir uma rotina de conferência da apuração assistida",
@@ -452,7 +502,9 @@
           title: "Conferência da apuração assistida",
           lead: "Erros ou omissões podem permanecer na apuração e resultar em cobrança de diferenças e penalidades.",
           impacts: ["Apuração assistida", "Divergências", "Penalidades"],
-          paragraphs: []
+          steps: ["Combine com a contabilidade um dia de conferência antes de cada fechamento, quando a apuração assistida se aplicar.", "Compare as notas de entrada e saída, devoluções e cancelamentos com os débitos e créditos apresentados.", "Registre cada divergência, indique um responsável pela correção e confira o resultado após o ajuste."],
+          tip: "Para cada diferença, anote o número da nota, o valor esperado, o valor apurado e o prazo de correção.",
+          source: "art46",
         },
         {
           action: "Avaliar o impacto do regime nos créditos de IBS e CBS",
@@ -460,7 +512,10 @@
           title: "Créditos de IBS e CBS",
           lead: "A empresa pode conceder informações incorretas sobre créditos e enfrentar questionamentos fiscais ou comerciais.",
           impacts: ["Créditos tributários", "Clientes", "Fornecedores"],
-          paragraphs: []
+          compare: [["Nas compras", "Confira a nota do fornecedor e o crédito que está efetivamente disponível."], ["Nas vendas", "Simule com o contador quanto o cliente poderá aproveitar conforme os regimes envolvidos."]],
+          steps: ["Selecione uma compra e uma venda representativas. Compare os créditos nos dois cenários de recolhimento.", "Confira a documentação fiscal e a extinção dos débitos da operação. Investigue com o fornecedor e o contador qualquer diferença.", "Reavalie custo, margem e preço de venda antes de negociar contratos."],
+          tip: "Em regra, o crédito no regime regular depende da extinção do débito da operação. O pagamento direto pelo fornecedor é uma das formas previstas em lei.",
+          source: "art47",
         },
         {
           action: "Definir responsáveis pelas revisões e atualizações",
@@ -468,7 +523,10 @@
           title: "Responsáveis e acompanhamento",
           lead: "Falhas de parametrização ou de cumprimento podem se repetir e deixar a empresa exposta a autuações e multas.",
           impacts: ["Cadastros", "Revisão de notas", "Autuações e multas"],
-          paragraphs: []
+          graphicTitle: "Sugestão de divisão das tarefas",
+          examples: ["Cadastro ou compras — revisar códigos e dados dos itens.", "Faturamento — testar a emissão e conferir as notas.", "Contabilidade — acompanhar mudanças e validar as regras fiscais."],
+          steps: ["Defina uma pessoa e um substituto para cada tarefa antes de 1º de janeiro de 2027.", "Agende revisões periódicas e uma nova conferência sempre que mudar um produto, serviço ou regra.", "Registre a data, a alteração e quem aprovou cada ajuste no cadastro."],
+          tip: "Priorize os itens de maior volume. Um erro no cadastro pode se repetir em todas as notas seguintes.",
         }
       ];
       const $ = (id) => document.getElementById(id);
@@ -520,6 +578,12 @@
         showResults(panel.resolved);
       }
 
+      function setReading(active) {
+        $("results").classList.toggle("reading", active);
+        $("expand").setAttribute("aria-pressed", String(active));
+        $("expand").textContent = active ? "Voltar ao painel" : "Ampliar checklist";
+      }
+      $("expand").addEventListener("click", () => setReading(!$("results").classList.contains("reading")));
       function updateTasks() {
         const total = $("tasks").childElementCount;
         const pending = $("tasks").querySelectorAll("input:not(:checked)").length;
@@ -536,11 +600,8 @@
         updateTasks();
         savePanel(Array.from($("tasks").querySelectorAll("input"), box => box.checked));
       });
-      document.querySelectorAll(".shortcuts a:not([href])").forEach(link => {
-        const bonus = link.lastChild.textContent;
-        link.href = "https://wa.me/5591984938236?text=" + encodeURIComponent("Olá! Gostaria de acessar o bônus " + bonus + ".");
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+      $("updates").addEventListener("click", () => {
+        window.alert("Seu checklist está atualizado");
       });
       const video = $("video");
       function videoError() { $("video-error").hidden = false; }
@@ -668,20 +729,48 @@
         summary.append(symbol, item.title);
         const article = document.createElement("div");
         article.className = "finding";
-        const action = document.createElement("div");
-        action.className = "recommendation";
-        const caption = document.createElement("strong");
-        caption.textContent = "O que fazer";
-        action.append(caption, item.action);
-        const lead = document.createElement("p");
-        lead.className = "lead";
+        const add = (parent, tag, cls, text) => {
+          const element = document.createElement(tag);
+          if (cls) element.className = cls;
+          if (text) element.textContent = text;
+          parent.append(element);
+          return element;
+        };
+        const number = questions.indexOf(item) + 1;
+        add(article, "div", "guide-question", number + ". " + item.question);
+        const action = add(article, "div", "recommendation");
+        add(action, "strong", "", "O que fazer");
+        add(action, "b", "", item.action);
+        if (item.graphicTitle) add(article, "h4", "guide-label", item.graphicTitle);
+        if (item.compare) {
+          const cards = add(article, "div", "guide-compare");
+          for (const [title, explanation] of item.compare) {
+            const card = add(cards, "div", "");
+            add(card, "b", "", title);
+            add(card, "span", "", explanation);
+          }
+        }
+        if (item.examples) {
+          const examples = add(article, "ul", "guide-examples");
+          item.examples.forEach(text => add(examples, "li", "", text));
+        }
+        const steps = add(article, "ol", "guide-steps");
+        item.steps.forEach(text => add(steps, "li", "", text));
+        add(article, "aside", "guide-tip", item.tip);
+        const links = add(article, "div", "guide-links");
+        function shortcut(label, url) {
+          const a = add(links, "a", "", label);
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        if (item.tool) shortcut("Abrir assistente cClassTrib ↗", "cclasstrib/index.html");
+        shortcut("Suporte pelo WhatsApp ↗", "https://wa.me/5591984938236?text=" +
+          encodeURIComponent("Olá! Tenho uma dúvida sobre o item " + number + " do Raio-X. " + item.question));
+        if (item.source) shortcut("Fonte oficial ↗", item.source.startsWith("art")
+          ? "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm#" + item.source : item.source);
+        const lead = add(article, "p", "lead");
         highlightPainPoints(lead, item.lead);
-        article.append(action, lead);
-        item.paragraphs.forEach((text) => {
-          const paragraph = document.createElement("p");
-          highlightPainPoints(paragraph, text);
-          article.appendChild(paragraph);
-        });
         const impactMap = document.createElement("div");
         impactMap.className = "impact-map";
         const impactTitle = document.createElement("span");
@@ -731,6 +820,8 @@
         document.querySelector(".quiz-section").hidden = true;
         $("results-title").textContent = "Diagnóstico tributário";
         $("results-summary").textContent = name + ", veja o resultado das suas respostas e as próximas ações.";
+        setReading(false);
+        $("expand").hidden = !findings.length;
         $("task-note").hidden = !findings.length;
         $("tasks").replaceChildren(...findings.map(makeFinding));
         if (savedChecks) {
