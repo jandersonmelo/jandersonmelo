@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Calcule o limite proporcional de faturamento do MEI em 2026 conforme o mês de abertura do CNPJ. Veja quantos meses contam e o teto de receita bruta no ano.">
+  <meta name="description" content="Calcule o limite proporcional de faturamento do MEI conforme o ano e o mês de abertura do CNPJ. Veja quantos meses contam e o teto de receita bruta no ano.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Janderson Melo">
   <meta name="theme-color" content="#059669">
-  <title>Calculadora MEI Proporcional 2026 | Limite de Faturamento</title>
+  <title>Calculadora MEI Proporcional | Limite de Faturamento</title>
   <link rel="canonical" href="https://www.jandersonmelo.com.br/calculadora-mei-proporcional">
   <link rel="icon" type="image/webp" href="https://www.jandersonmelo.com.br/imgs/icon.webp">
   <link rel="preload" href="https://www.jandersonmelo.com.br/fonts/Stolzl-Regular-500.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Janderson Melo | Contador">
-  <meta property="og:title" content="Calculadora do limite proporcional do MEI 2026">
+  <meta property="og:title" content="Calculadora do limite proporcional do MEI">
   <meta property="og:description" content="Descubra o limite de faturamento do MEI no ano de abertura do CNPJ.">
   <meta property="og:url" content="https://www.jandersonmelo.com.br/calculadora-mei-proporcional">
   <meta property="og:image" content="https://www.jandersonmelo.com.br/imgs/share.webp">
   <meta property="og:image:type" content="image/webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Calculadora MEI proporcional 2026">
+  <meta name="twitter:title" content="Calculadora MEI proporcional">
   <meta name="twitter:description" content="Calcule o limite de faturamento do MEI pelo mês de abertura.">
   <meta name="twitter:image" content="https://www.jandersonmelo.com.br/imgs/share.webp">
   <script type="text/javascript">
@@ -38,10 +38,10 @@
           "@type": "WebPage",
           "@id": "https://www.jandersonmelo.com.br/tools/calculadora-mei-proporcional#webpage",
           "url": "https://www.jandersonmelo.com.br/tools/calculadora-mei-proporcional",
-          "name": "Calculadora MEI Proporcional 2026 | Limite de Faturamento",
+          "name": "Calculadora MEI Proporcional | Limite de Faturamento",
           "description": "Ferramenta para calcular o limite proporcional de receita bruta do MEI em seu ano de abertura.",
           "inLanguage": "pt-BR",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-17",
           "isPartOf": {
             "@type": "WebSite",
             "name": "Janderson Melo | Contador",
@@ -55,10 +55,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Como calcular o limite proporcional do MEI em 2026?",
+              "name": "Como calcular o limite proporcional do MEI no ano de abertura?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Em 2026, o limite anual geral do MEI é de R$ 81.000,00. No ano de abertura, multiplica-se R$ 6.750,00 pela quantidade de meses entre o mês de abertura e dezembro, contando fração de mês como mês inteiro."
+                "text": "Conte os meses da abertura até dezembro, incluindo o mês de abertura. Multiplique por R$ 6.750,00 em 2026, R$ 9.166,67 em 2027 ou R$ 11.666,67 a partir de 2028. Para janeiro, use o teto anual."
               }
             },
             {
@@ -207,7 +207,11 @@
           <form class="form-card" id="mei-form" novalidate>
             <h2>Quando seu MEI foi aberto?</h2>
             <div class="field">
-              <label for="opening-month">Mês de abertura do CNPJ em 2026</label>
+              <label for="opening-year">Ano de abertura do CNPJ</label>
+              <select id="opening-year" name="opening-year"></select>
+            </div>
+            <div class="field">
+              <label for="opening-month">Mês de abertura do CNPJ</label>
               <select id="opening-month" name="opening-month" aria-describedby="month-help">
                 <option value="">Selecione o mês</option>
                 <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
@@ -219,7 +223,7 @@
             </div>
             <button class="button" type="submit">Calcular meu limite <span aria-hidden="true">→</span></button>
             <p class="error" id="form-error" role="alert"></p>
-            <p class="tool-note">Esta calculadora considera o limite geral do MEI em 2026: R$ 81.000,00 por ano.</p>
+            <p class="tool-note" id="annual-note"></p>
           </form>
 
           <section class="result-card" aria-live="polite" aria-atomic="true">
@@ -228,13 +232,13 @@
               <p>Selecione o mês de abertura para descobrir o limite proporcional do seu MEI.</p>
             </div>
             <div class="result-content" id="result-content" hidden>
-              <p class="result-label">Limite de faturamento em 2026</p>
+              <p class="result-label">Limite de faturamento em <span id="result-year"></span></p>
               <p class="limit-value" id="limit-value">R$ 0,00</p>
               <p id="result-summary"></p>
               <div class="result-details">
                 <div class="detail"><span>Meses considerados</span><strong id="months-value">0</strong></div>
-                <div class="detail"><span>Limite por mês</span><strong>R$ 6.750,00</strong></div>
-                <div class="detail"><span>Limite anual geral</span><strong>R$ 81.000,00</strong></div>
+                <div class="detail"><span>Base mensal</span><strong id="monthly-value"></strong></div>
+                <div class="detail"><span>Limite anual geral</span><strong id="annual-value"></strong></div>
               </div>
               <p class="result-formula"><strong>Cálculo aplicado</strong><span id="formula-value"></span></p>
               <p class="legal-note">O resultado é uma referência para o ano de abertura. Outros requisitos do MEI e situações específicas também precisam ser observados.</p>
@@ -249,15 +253,16 @@
         <div class="section-heading">
           <h2>Por que o limite do MEI é <strong>proporcional?</strong></h2>
           <p>O teto anual não é liberado integralmente para quem começa a atividade depois de janeiro.</p>
-          <p class="source-note">Fontes: <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_DESENQUADRAMENTO_SIMEI.pdf" target="_blank" rel="noopener noreferrer">Manual de Desenquadramento do SIMEI — Receita Federal</a> e <a href="https://www.gov.br/memp/pt-br/teto-do-mei/" target="_blank" rel="noopener noreferrer">Teto do MEI — Governo Federal</a>. Atualizado em <time datetime="2026-11-14">14 de novembro de 2026</time>.</p>
+          <p class="source-note">Fontes: <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/MANUAL_DESENQUADRAMENTO_SIMEI.pdf" target="_blank" rel="noopener noreferrer">Manual de Desenquadramento do SIMEI — Receita Federal</a> e <a href="https://www.gov.br/memp/pt-br/prospera-mei/teto-do-mei" target="_blank" rel="noopener noreferrer">Teto do MEI — Governo Federal</a>. Atualizado em <time datetime="2026-12-17">17 de dezembro de 2026</time>.</p>
         </div>
         <div class="content-copy">
-          <p>Em 2026, o limite geral de receita bruta para o MEI é de <strong>R$ 81.000,00 por ano</strong>. Quando a empresa inicia suas atividades durante o ano, a legislação reduz esse teto de acordo com os meses em que ela esteve em funcionamento.</p>
+          <p>O limite anual do MEI comum é de <strong>R$ 81.000,00 em 2026</strong>, passa para <strong>R$ 110.000,00 em 2027</strong> e chega a <strong>R$ 140.000,00 a partir de 2028</strong>.</p>
+          <p>A <a href="https://planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm">Lei Complementar 238/2026</a> condiciona os aumentos à previsão da renúncia de receita nas leis orçamentárias de 2027 a 2029. A simulação pressupõe o cumprimento dessa condição.</p>
           <div class="formula-panel">
             <small>Fórmula do limite proporcional</small>
-            <code>R$ 6.750,00 × meses entre a abertura e dezembro</code>
+            <code>Base mensal do ano escolhido × meses entre a abertura e dezembro</code>
           </div>
-          <p>A fração de mês conta como mês completo. Por exemplo: um MEI aberto em julho tem seis meses considerados no ano (julho a dezembro), resultando em um limite proporcional de R$ 40.500,00.</p>
+          <p>A fração de mês conta como mês completo. Por exemplo: um MEI aberto em julho de 2027 tem seis meses considerados no ano (julho a dezembro), resultando em um limite proporcional de R$ 55.000,02.</p>
           <p class="notice"><strong>Importante:</strong> a calculadora é destinada ao MEI comum. O transportador autônomo de cargas enquadrado na Tabela B do Anexo XI possui limite próprio. O valor analisado é a receita bruta, não o lucro após despesas.</p>
         </div>
       </div>
@@ -271,8 +276,8 @@
         </div>
         <div class="faq-list">
           <details>
-            <summary>Como calcular o limite proporcional do MEI em 2026?</summary>
-            <div class="faq-answer">Multiplique R$ 6.750,00 pela quantidade de meses entre a abertura do CNPJ e dezembro. O resultado é o limite de receita bruta do MEI comum no ano de abertura.</div>
+            <summary>Como calcular o limite proporcional do MEI no ano de abertura?</summary>
+            <div class="faq-answer">Conte os meses da abertura até dezembro, incluindo o mês de abertura. Multiplique por R$ 6.750,00 em 2026, R$ 9.166,67 em 2027 ou R$ 11.666,67 a partir de 2028. Para janeiro, use o teto anual.</div>
           </details>
           <details>
             <summary>Se eu abrir o MEI no fim do mês, ele conta?</summary>
@@ -317,7 +322,17 @@
   </footer>
   <script>
     (() => {
-      const monthlyLimit = 6750;
+      const yearInput = document.querySelector("#opening-year");
+      const currentYear = new Date().getFullYear();
+      for (let year = 2026; year <= Math.max(2028, currentYear + 2); year++) {
+        yearInput.add(new Option(String(year), String(year), false, year === currentYear));
+      }
+
+      function limitsFor(year) {
+        if (year >= 2028) return { annual: 140000, monthlyCents: 1166667 };
+        if (year === 2027) return { annual: 110000, monthlyCents: 916667 };
+        return { annual: 81000, monthlyCents: 675000 };
+      }
       const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
       const form = document.querySelector("#mei-form");
       const monthInput = document.querySelector("#opening-month");
@@ -325,23 +340,47 @@
       const empty = document.querySelector("#result-empty");
       const content = document.querySelector("#result-content");
       const currency = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
+      function update(showError = false) {
+        const year = Number(yearInput.value);
+        const { annual, monthlyCents } = limitsFor(year);
+        document.querySelector("#annual-note").textContent =
+          "Limite anual do MEI comum em " + year + " de " + currency.format(annual) + ".";
+        error.textContent = "";
+        if (!monthInput.value) {
+          empty.hidden = false;
+          content.hidden = true;
+          if (!showError) return;
+        }
+
         const openedMonth = Number(monthInput.value);
         if (!openedMonth) {
           error.textContent = "Selecione o mês de abertura do CNPJ para calcular o limite.";
           return;
         }
         const months = 13 - openedMonth;
-        const limit = monthlyLimit * months;
+        const limit = months === 12 ? annual : monthlyCents * months / 100;
+        document.querySelector("#result-year").textContent = year;
+        document.querySelector("#annual-value").textContent = currency.format(annual);
+        document.querySelector("#monthly-value").textContent = currency.format(monthlyCents / 100);
         error.textContent = "";
         empty.hidden = true;
         content.hidden = false;
         document.querySelector("#limit-value").textContent = currency.format(limit);
         document.querySelector("#months-value").textContent = months + (months === 1 ? " mês" : " meses");
-        document.querySelector("#result-summary").textContent = "Para uma abertura em " + monthNames[openedMonth - 1] + ", são considerados " + months + (months === 1 ? " mês" : " meses") + " de atividade até dezembro.";
-        document.querySelector("#formula-value").textContent = currency.format(monthlyLimit) + " × " + months + (months === 1 ? " mês" : " meses") + " = " + currency.format(limit) + ".";
+        document.querySelector("#result-summary").textContent =
+          "Abertura em " + monthNames[openedMonth - 1].toLowerCase() + " de " + year +
+          " • " + months + (months === 1 ? " mês" : " meses") + " de atividade até dezembro.";
+        document.querySelector("#formula-value").textContent = months === 12
+          ? "De janeiro a dezembro, aplica-se o teto anual de " + currency.format(annual) + "."
+          : currency.format(monthlyCents / 100) + " × " + months + " = " + currency.format(limit) + ".";
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        update(true);
       });
+      form.addEventListener("change", () => update());
+      update();
     })();
   </script>
 <style>.jm-notification-dot{position:absolute;top:0;right:0;width:15px;height:15px;background:#ef4444;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0004}.jm-floating-help__icon,.whatsapp-icon{position:relative}.jm-notification-dot[hidden],.jm-floating-help__label[hidden],.whatsapp-label[hidden]{display:none!important}</style><a class="jm-floating-help" href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson!%20Preciso%20de%20ajuda%20com%20o%20(a)%20Calculadora%20MEI%20Proporcional" target="_blank" rel="noopener noreferrer" aria-label="Precisa de ajuda? Falar no WhatsApp"><span class="jm-floating-help__label" hidden>Precisa de ajuda? Clique aqui</span><span class="jm-floating-help__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.54 2 2.07 6.46 2.06 11.95c0 1.75.46 3.46 1.33 4.97L2 22l5.2-1.36a9.95 9.95 0 0 0 4.84 1.23h.01c5.5 0 9.97-4.46 9.98-9.95C22.03 6.45 17.55 2 12.04 2Zm0 18.19h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.09.81.83-3.01-.2-.31a8.28 8.28 0 1 1 6.97 3.84Zm4.54-6.19c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.23a7.49 7.49 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.51.12-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.43-.56-.44h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.59c.12.17 1.75 2.68 4.25 3.75.6.26 1.07.42 1.43.54.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.17-.48-.29Z"/></svg><span class="jm-notification-dot" hidden></span></span></a><script>(()=>{const link=document.querySelector(".jm-floating-help, .whatsapp-help");if(!link)return;const label=link.querySelector(".jm-floating-help__label, .whatsapp-label"),dot=link.querySelector(".jm-notification-dot");let activated=false,context=null;function activate(event){if(activated||!event.isTrusted)return;activated=true;document.removeEventListener("pointerdown",activate);document.removeEventListener("keydown",activate);try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){context=new Audio();if(context.state==="suspended")context.resume().catch(()=>{});}}catch(error){context=null;}window.setTimeout(()=>{label.hidden=false;dot.hidden=false;if(!context)return;try{if(context.state!=="running")return;const now=context.currentTime,osc=context.createOscillator(),gain=context.createGain();osc.type="sine";osc.frequency.setValueAtTime(740,now);osc.frequency.setValueAtTime(988,now+.11);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.09,now+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+.3);osc.connect(gain);gain.connect(context.destination);osc.onended=()=>context.close().catch(()=>{});osc.start(now);osc.stop(now+.31);}catch(error){try{context.close().catch(()=>{});}catch(ignored){}}},5000);}document.addEventListener("pointerdown",activate,{passive:true});document.addEventListener("keydown",activate);})();</script></body>
