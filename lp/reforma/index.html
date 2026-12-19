@@ -88,12 +88,12 @@
         <div class="carousel" id="carousel">
           <div class="carousel-track" id="carousel-track">
             <div class="carousel-slide"><img src="imgs/carrossel-1.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">100% Guiado</span></div>
-            <div class="carousel-slide"><img src="imgs/carrossel-2.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Vídeo explicativo</span></div>
+            <div class="carousel-slide"><img src="imgs/carrossel-2.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">100% automático</span></div>
             <div class="carousel-slide"><img src="imgs/carrossel-3.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Painel visual</span></div>
             <div class="carousel-slide"><img src="imgs/carrossel-4.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Indicador</span></div>
             <div class="carousel-slide"><img src="imgs/carrossel-5.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Checklist interativo</span></div>
             <div class="carousel-slide"><img src="imgs/carrossel-6.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Painel interativo</span></div>
-            <div class="carousel-slide"><img src="imgs/carrossel-7.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Guiado</span></div>
+            <div class="carousel-slide"><img src="imgs/carrossel-7.webp" alt="Demonstração do Checklist da Reforma 2027" loading="lazy"><span class="carousel-label">Buscador inteligente</span></div>
           </div>
         </div>
         <div class="container" style="padding-top:0">
@@ -194,6 +194,7 @@
               const button = document.querySelector('.video-sound');
               const icon = button.querySelector('.sound-state');
               const replay = document.querySelector('.video-replay');
+              const frame = document.getElementById('demo-video');
               let preview = true;
               new YT.Player('demo-video', {
                 events: {
@@ -207,6 +208,7 @@
                       player.seekTo(0, true);
                       player.playVideo();
                     } else {
+                      frame.style.visibility = 'hidden';
                       button.hidden = true;
                       replay.hidden = false;
                     }
@@ -216,6 +218,7 @@
                     player.playVideo();
                     button.disabled = false;
                     replay.addEventListener('click', () => {
+                      frame.style.visibility = 'visible';
                       replay.hidden = true;
                       button.hidden = false;
                       player.seekTo(0, true);
