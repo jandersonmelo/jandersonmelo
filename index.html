@@ -613,11 +613,11 @@
     }
 
     .profile {
+      position: relative;
+      overflow: hidden;
       display: grid;
       min-height: 390px;
-      place-content: center;
-      gap: 20px;
-      padding: 36px;
+      align-content: end;
       border-radius: 20px;
       background: var(--ink);
       color: var(--white);
@@ -625,18 +625,19 @@
     }
 
     .profile-image {
+      position: absolute;
+      inset: 0;
       display: block;
-      width: 156px;
-      height: 156px;
-      margin: 0 auto;
-      border: 3px solid rgba(255,255,255,.22);
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center;
     }
 
     .profile-caption {
-      padding: 0;
+      position: relative;
+      padding: 68px 24px 22px;
+      background: linear-gradient(transparent, rgba(15,23,42,.82) 45%, #0f172af5);
     }
 
     .profile p { font-size: 19px; }
@@ -851,8 +852,9 @@
       .split, .faq-layout { gap: 46px; }
       .reviews-heading { display: block; margin-bottom: 38px; }
       .reviews-heading .actions { justify-content: flex-start; }
-      .profile { min-height: 320px; }
-      .profile-image { width: 132px; height: 132px; }
+      .profile { display: block; min-height: 0; }
+      .profile-image { position: static; height: auto; }
+      .profile-caption { position: absolute; inset: auto 0 0; }
       .check-list { grid-template-columns: 1fr; }
       .actions { margin-top: 32px; }
       .button { width: 100%; }
