@@ -831,10 +831,61 @@
     .cta p { max-width: 650px; margin: 24px auto 0; color: #cbd5e1; font-size: 20px; }
     .cta .actions { justify-content: center; }
 
-    footer { padding: 32px 0; border-top: 1px solid var(--line); background: var(--white); }
-    footer p { color: var(--muted); font-size: 15px; text-align: center; }
-    footer a { display: inline-block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
-    footer a:hover, footer a:focus-visible { color: var(--ink); }
+    footer {
+      --accent: #1cde80;
+      background: #06111f;
+      border-top: 1px solid #068c68;
+      color: #d7e3ef;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .footer-grid, .footer-meta { width: min(1244px, 93.5%); margin: auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4.5%;
+      padding: 54px 0;
+    }
+    .footer-brand { display: block; color: white; font-size: 29px; font-weight: 700; line-height: 1; letter-spacing: -.035em; }
+    .footer-brand span { display: block; color: var(--accent); }
+    .footer-brand small { display: block; margin: 7px 0 18px; font-size: 12px; letter-spacing: .08em; }
+    .footer-intro { font-size: 16px; line-height: 1.7; }
+    .footer-muted, .footer-meta { color: #96adc3; }
+    .footer-muted { margin-top: 13px; }
+    .footer-location { display: flex; gap: 7px; margin: 15px 0 22px; max-width: 240px; }
+    footer svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-location svg { color: var(--accent); margin-top: 3px; }
+    .footer-grid h3 { color: white; font-size: 14px; letter-spacing: .13em; text-transform: uppercase; }
+    .footer-grid h3::after { content: ""; display: block; width: 32px; height: 2px; margin: 11px 0 18px; background: var(--accent); }
+    .footer-grid ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .footer-grid li { position: relative; padding-left: 10px; }
+    .footer-grid li::before { content: "•"; position: absolute; left: 0; color: #435060; }
+    .footer-question { margin-bottom: 18px; font-size: 20px; line-height: 1.55; font-weight: 700; color: white; letter-spacing: -.025em; }
+    footer a:hover, footer a:focus-visible { color: var(--accent); }
+    footer .footer-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #06111f;
+      border-radius: 9px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    footer .footer-action:is(:hover, :focus-visible) { background: #65edaa; color: #06111f; }
+    .footer-bottom { border-top: 1px solid #1e2b39; }
+    .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 23px 0 16px; font-size: 13px; }
+    .footer-meta nav { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 1100px) {
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; }
+      .footer-meta { flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .footer-grid, .footer-meta { width: calc(100% - 40px); }
+      .footer-grid { grid-template-columns: 1fr; padding: 40px 0; gap: 32px; }
+      .footer-meta { padding: 22px 0; }
+    }
 
     @media (max-width: 800px) {
       body { font-size: 17px; }
@@ -1369,10 +1420,56 @@
   </main>
 
   <footer>
-    <div class="container">
-      <p>© Blacknous Contabilidade · Santarém Novo/PA</p>
-      <p>Responsável: Janderson Melo · CRC/PA 023305</p>
-      <p><a href="politicas.html">Política de privacidade · Termos de uso</a></p>
+    <div class="footer-grid">
+      <div>
+        <strong class="footer-brand">JANDERSON <span>MELO</span> <small>CONTABILIDADE</small></strong>
+        <p class="footer-intro">Contabilidade para MEI, ME e EPP pronta pra Reforma de 2027.</p>
+        <p class="footer-muted footer-location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Santarém Novo/PA, com atendimento online pelo WhatsApp.
+        </p>
+        <a class="footer-action" href="https://wa.me/5591984938236" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <nav aria-label="Serviços contábeis">
+        <h3>Serviços</h3>
+        <ul>
+          <li><a href="#planos">Contabilidade para MEI</a></li>
+          <li><a href="#planos">Contabilidade para ME e EPP</a></li>
+          <li><a href="politicas.html#assessoria-contabil">Abertura e legalização de empresa</a></li>
+          <li><a href="politicas.html#assessoria-contabil">Folha de pagamento</a></li>
+          <li><a href="#servicos">CNPJ com dívida e parcelamento</a></li>
+          <li><a href="#como-funciona">Raio-X Tributário gratuito</a></li>
+          <li><a href="#reform-title">Preparação pra Reforma 2027</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Atendimento</h3>
+        <p>Atendo empresas de Santarém Novo, São João de Pirabas, Salinópolis, Capanema, Castanhal, Quatipuru, Primavera e online em todo o Brasil.</p>
+        <p class="footer-muted">MEI, ME e EPP do Simples Nacional.</p>
+      </div>
+      <div>
+        <h3>Comece por aqui</h3>
+        <p class="footer-question">Não sabe se está pagando imposto a mais?</p>
+        <a class="footer-action" href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson%21%20Quero%20fazer%20o%20Raio-X%20gratuito." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/><circle cx="11" cy="11" r="3"/><path d="m13 13 3 3"/></svg>
+          Fazer Raio-X gratuito
+        </a>
+        <p class="footer-muted">Atendimento pelo WhatsApp, sem compromisso.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-meta">
+        <p>© 2026 Janderson Melo Contabilidade · Santarém Novo/PA</p>
+        <p>Responsável: Janderson Melo · CRC/PA 023305</p>
+        <nav aria-label="Informações legais">
+          <a href="politicas.html#privacidade" target="_blank" rel="noopener">Política de Privacidade <span aria-hidden="true">↗</span></a>
+          <span aria-hidden="true">·</span>
+          <a href="politicas.html" target="_blank" rel="noopener">Termos de Uso <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
     </div>
   </footer>
 </body>
