@@ -874,6 +874,11 @@
       line-height: 1.45;
     }
     footer .footer-action:is(:hover, :focus-visible) { background: #65edaa; color: #06111f; }
+    .footer-social { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 18px; }
+    .footer-social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffffff0d; }
+    .footer-social a:is(:hover, :focus-visible) { background: #1cde8026; }
+    .footer-social svg { width: 19px; height: 19px; stroke: none; fill: currentColor; }
+    .footer-social .instagram { stroke: currentColor; fill: none; }
     .footer-bottom { border-top: 1px solid #1e2b39; }
     .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 23px 0 16px; font-size: 13px; }
     .footer-meta nav { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1458,6 +1463,26 @@
           Fazer Raio-X gratuito
         </a>
         <p class="footer-muted">Atendimento pelo WhatsApp, sem compromisso.</p>
+        <nav class="footer-social" aria-label="Redes sociais e Google">
+          <a href="https://www.instagram.com/jandersonmeloc" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg class="instagram" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".4"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@jandersonmeloc" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8 0 12 0 12s0 4 .5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 16 24 12 24 12s0-4-.5-5.8ZM9.6 8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://x.com/jandersonmeloc" aria-label="X" title="X" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.4l5 6.7L19.2 2h2.3l-7 8.1L22.8 22h-6.4l-5.7-7.8L4 22H1.6l8-9.2ZM5.3 3.7l12 16.6h2.2L7.5 3.7Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@jandersonmeloc" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M13 2h3.6a5.4 5.4 0 0 0 5.3 5.4V11a9 9 0 0 1-5.3-1.7v6.6A7 7 0 1 1 10.8 9v3.7a3.4 3.4 0 1 0 2.2 3.2Z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/jandersonmeloc/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23 12A11 11 0 1 0 10.3 22.87v-7.7H7.5V12h2.8V9.6c0-2.8 1.65-4.3 4.15-4.3 1.2 0 2.45.22 2.45.22v2.7h-1.38c-1.37 0-1.82.86-1.82 1.73V12h3.08l-.5 3.17H13.7v7.7A11 11 0 0 0 23 12Z"/></svg>
+          </a>
+          <a href="https://www.google.com/search?q=janderson+melo+contador" aria-label="Google" title="Google" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 533.5 544.3" focusable="false"><path fill="#4285f4" d="M533.5 278.4c0-17.4-1.6-34.1-4.7-50.2H272.1v95h146.9c-6.3 34-25.2 62.8-53.7 82v68.1h86.7c50.7-46.7 81.5-115.5 81.5-194.9z"/><path fill="#34a853" d="M272.1 544.3c72.4 0 133.3-23.9 177.8-65l-86.7-68.1c-23.9 16-54.5 25.2-91.1 25.2-70 0-129.3-47.3-150.5-110.9H32.2v70.2c44.3 88 135.3 148.6 239.9 148.6z"/><path fill="#fbbc04" d="M121.6 325.5c-10.6-31.6-10.6-65.7 0-97.3V158H32.2c-42.9 85.4-42.9 184.9 0 270.3l89.4-70.2z"/><path fill="#ea4335" d="M272.1 107.7c39.4-.6 77.4 14.2 106 41.3l79-79C401.3 17.7 337.8-5.2 272.1 0 167.5 0 76.5 60.6 32.2 148.6l89.4 70.2c21.2-63.6 80.5-111.1 150.5-111.1z"/></svg>
+          </a>
+        </nav>
       </div>
     </div>
     <div class="footer-bottom">
