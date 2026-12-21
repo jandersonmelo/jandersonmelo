@@ -60,7 +60,7 @@
         "description": "Contador com atendimento para MEI, ME e EPP, especializado em Simples Nacional.",
         "url": "https://www.jandersonmelo.com.br/",
         "image": "https://www.jandersonmelo.com.br/imgs/perfil.webp",
-        "knowsAbout": ["Simples Nacional", "Contabilidade para MEI", "Contabilidade para ME e EPP", "Regularização de CNPJ", "Reforma Tributária 2027", "Simples Híbrido", "Split Payment", "Classificação tributária"]
+        "knowsAbout": ["Simples Nacional", "Contabilidade para MEI", "Contabilidade para MEI, ME e EPP", "Regularização de CNPJ", "Reforma Tributária 2027", "Simples Híbrido", "Split Payment", "Classificação tributária"]
       },
       {
         "@type": "Service",
@@ -194,6 +194,9 @@
     }
 
     h1 strong { color: var(--green-dark); font-weight: inherit; }
+    .headline-stack { display: grid; }
+    .headline-stack > span { grid-area: 1 / 1; }
+    .headline-measure { visibility: hidden; }
     .headline-ending { white-space: nowrap; }
     .headline-cursor::after {
       content: "";
@@ -308,6 +311,10 @@
       gap: 14px;
       margin-top: 38px;
     }
+
+    .button-group { text-align: center; }
+    .response-time { display: block; margin-top: 8px; text-align: center; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .cta .response-time { color: #94a3b8; }
 
     .button {
       display: inline-flex;
@@ -474,6 +481,7 @@
 
     .plan-badge::before { content: "★"; color: #fef3c7; font-size: 14px; }
     .plan h3 { font-size: 25px; letter-spacing: -.035em; }
+    .plan-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
     .plan-price { margin-top: 18px; color: var(--green-dark); font-size: 27px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
     .plan-price small { display: block; margin-top: 5px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: 0; }
     .plan-list { display: grid; gap: 13px; margin: 30px 0 32px; padding: 0; list-style: none; color: var(--muted); font-size: 16px; }
@@ -857,7 +865,9 @@
       .profile-caption { position: absolute; inset: auto 0 0; }
       .check-list { grid-template-columns: 1fr; }
       .actions { margin-top: 32px; }
-      .button { width: 100%; }
+      .button-group { text-align: center; }
+
+    .button { width: 100%; }
     }
   </style>
 </head>
@@ -865,21 +875,21 @@
   <main>
     <section class="hero">
       <div class="container hero-content">
-        <h1 aria-label="Contabilidade para ME e EPP e o contador não desaparece.">Contabilidade para ME e EPP e <strong>o contador <span aria-hidden="true"><span id="headline-typing">não </span><span class="headline-ending"><span id="headline-last-word">desaparece</span><span class="headline-cursor"></span><span class="headline-period">.</span></span></span></strong></h1>
+        <h1 aria-label="Contabilidade para MEI, ME e EPP pronta pra Reforma de 2027.">Contabilidade para MEI, ME e EPP <strong aria-hidden="true"><span id="headline-typing">pronta pra Reforma de </span><span class="headline-ending"><span id="headline-last-word">2027</span><span class="headline-cursor"></span><span class="headline-period"></span></span></strong></h1>
         <script>
           (() => {
             const text = document.getElementById("headline-typing");
             const lastWord = document.getElementById("headline-last-word");
             const phrases = [
-              "te faz pagar menos impostos",
-              "da Reforma de 2027",
-              "não te deixa quebrar"
+              "pra pagar menos imposto",
+              "pra não quebrar em 2027",
+              "pronta pra Reforma de 2027"
             ];
 
             let phraseIndex = 0;
             let currentText = "";
-            text.closest("h1").setAttribute("aria-label", "Contabilidade para ME e EPP e o contador não te deixa quebrar.");
             function render() {
+              lastWord.parentElement.style.visibility = currentText ? "visible" : "hidden";
               const lastSpace = currentText.lastIndexOf(" ");
               text.textContent = currentText.slice(0, lastSpace + 1);
               lastWord.textContent = currentText.slice(lastSpace + 1);
@@ -889,11 +899,29 @@
               render();
               return;
             }
+            // Reserve the tallest wrapping at the current width, including the cursor.
+            const title = text.closest("h1");
+            const visible = document.createElement("span");
+            visible.append(...title.childNodes);
+            title.classList.add("headline-stack");
+            title.append(visible);
+            for (const phrase of phrases) {
+              const measure = visible.cloneNode(true);
+              measure.className = "headline-measure";
+              measure.setAttribute("aria-hidden", "true");
+              const [prefix, ending] = measure.querySelectorAll("[id]");
+              prefix.removeAttribute("id");
+              ending.removeAttribute("id");
+              const split = phrase.lastIndexOf(" ") + 1;
+              prefix.textContent = phrase.slice(0, split);
+              ending.textContent = phrase.slice(split);
+              title.append(measure);
+            }
             function erase() {
               if (currentText.length) {
                 currentText = currentText.slice(0, -1);
                 render();
-                window.setTimeout(erase, 45);
+                window.setTimeout(erase, 15);
               } else {
                 window.setTimeout(type, 200);
               }
@@ -903,18 +931,17 @@
               if (currentText.length < phrase.length) {
                 currentText = phrase.slice(0, currentText.length + 1);
                 render();
-                window.setTimeout(type, 70);
-              } else if (phraseIndex < phrases.length - 1) {
+                if (currentText.length < phrase.length) {
+                  window.setTimeout(type, 35);
+                  return;
+                }
+              }
+              if (phraseIndex < phrases.length - 1) {
                 phraseIndex += 1;
-                window.setTimeout(erase, 3000);
+                window.setTimeout(erase, 2000);
               }
             }
-            render();
-            if (document.readyState === "complete") {
-              window.setTimeout(type, 2000);
-            } else {
-              window.addEventListener("load", () => window.setTimeout(type, 2000), { once: true });
-            }
+            type();
           })();
         </script>
         <div class="hero-visual">
@@ -925,15 +952,18 @@
           </div>
           <figure class="hero-review" aria-label="Avaliação de José Roberto no Google">
             <span class="stars" aria-label="5 de 5 estrelas">★★★★★</span>
-            <p>"Sem dúvidas o melhor. Sempre atencioso com seus clientes, nas explicações e direções a seres tomadas."</p>
+            <p>"Sem dúvidas o melhor. Sempre atencioso com seus clientes, nas explicações e direções a serem tomadas."</p>
             <cite>Vicente Dias</cite>
           </figure>
         </div>
-        <p>Esqueça o contador que abandona e aparece 1 vez no mês para cobrar mensalidade. Contabilidade para ME e EPP: você entende o que está pagando e recebe tudo pronto no WhatsApp. 
+        <p>Esqueça o contador que some e só aparece pra cobrar. Comigo você fala direto no WhatsApp e sabe, em linguagem simples, quanto paga, por que paga e o que fazer pra pagar menos. 
           
         </p>
         <div class="actions">
-          <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X agora</a>
+          <div class="button-group">
+            <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X grátis</a>
+            <strong class="response-time">Retorno em até 24h úteis</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -942,7 +972,7 @@
       <div class="container">
         <ul class="proof-list">
           <li class="proof-item">
-            <strong>+400</strong>
+            <strong>+100</strong>
             <span>Clientes atendidos</span>
           </li>
           <li class="proof-item">
@@ -964,23 +994,24 @@
     <section class="reform" aria-labelledby="reform-title">
       <div class="container">
         <div class="section-heading">
-          <h2 id="reform-title">O que muda pra sua empresa em 2027 com a Reforma Tributária?</h2>
+          <h2 id="reform-title">Reforma Tributária 2027: o que pode tirar dinheiro do seu bolso.</h2>
+          <p>Não é nome difícil. É caixa, cliente e nota.</p>
         </div>
         <div class="reform-grid">
           <article class="card">
-            <h3>Split Payment</h3>
-            <p>O imposto poderá ser separado no pagamento da venda, conforme as regras e o cronograma de implementação.</p>
+            <h3>Dinheiro sai antes</h3>
+            <p>Vendeu no cartão? Parte do imposto pode sair antes de cair na sua conta.</p>
           </article>
           <article class="card">
-            <h3>Simples Híbrido</h3>
-            <p>Sua empresa poderá avaliar se compensa recolher IBS e CBS fora do Simples Nacional.</p>
+            <h3>Cliente pode ir embora</h3>
+            <p>Sua nota pode valer menos pro cliente que a do concorrente.</p>
           </article>
           <article class="card">
-            <h3>C-ClassTrib</h3>
-            <p>Seu sistema de emissão de notas precisa estar preparado para a classificação tributária e os prazos aplicáveis.</p>
+            <h3>Nota pode travar</h3>
+            <p> Cadastro errado em janeiro pode travar sua venda e seu pagamento.</p>
           </article>
         </div>
-        <p class="reform-note">Nossos planos já incluem adequação pra Reforma 2027.</p>
+        <p class="reform-note">Você não precisa entender a Reforma. Nos planos, eu deixo sua empresa pronta.</p>
       </div>
     </section>
 
@@ -992,20 +1023,20 @@
         </div>
         <div class="card-grid">
           <article class="card">
-            <h3>Simples Nacional sem erro</h3>
-            <p>Revisamos a classificação, Salário dos Sócios, Impostos para que tudo seja calculado corretamente.</p>
+            <h3>Imposto calculado certo</h3>
+            <p>Eu confiro como sua empresa está cadastrada e o salário dos sócios pra você não pagar a mais sem perceber.</p>
           </article>
           <article class="card">
-            <h3>Relatórios claros</h3>
-            <p>Você recebe uma visão simples do que faturou, gastou, sobrou e pagou de imposto.</p>
+            <h3>Números que você entende</h3>
+            <p>Todo mês você vê quanto faturou, quanto gastou, quanto sobrou e quanto foi imposto.</p>
           </article>
           <article class="card">
-            <h3>Financeiro organizado</h3>
-            <p>Contas a pagar e receber, conciliação e previsão de caixa sem planilhas confusas.</p>
+            <h3>Prazo sem multa</h3>
+            <p>Você é avisado antes de vencer imposto e certidão, e antes de estourar o limite.</p>
           </article>
           <article class="card">
-            <h3>Regularização do CNPJ</h3>
-            <p>Levantamos débitos, organizamos parcelamentos e deixamos as certidões em dia.</p>
+            <h3>CNPJ com dívida? Eu organizo</h3>
+            <p>Levanto o que está atrasado e monto o parcelamento com você.</p>
           </article>
         </div>
       </div>
@@ -1014,60 +1045,62 @@
     <section id="planos" class="plans">
       <div class="container">
         <div class="section-heading">
-          <h2>Planos simples para a sua empresa.</h2>
-          <p>Escolha o acompanhamento que faz sentido para o momento do seu negócio.</p>
+          <h2>Quanto custa ter um contador que não some?</h2>
+          <p>Preço claro, sem fidelidade e com a Reforma incluída nos três.</p>
         </div>
         <div class="plans-grid">
           <article class="plan">
-            <h3>Plano MEI</h3>
-            <p class="plan-price">R$ 197,00 <small>por mês</small></p>
+            <h3>MEI em crescimento</h3>
+            <p class="plan-subtitle">Pra quem fatura perto do limite e não quer estourar sem perceber.</p>
+            <p class="plan-price">R$ 247 <small>por mês</small></p>
             <ul class="plan-list">
-              <li>Abertura Gratuita do MEI</li>
-              <li>Adequação à Reforma Tributária</li>
-              <li>Acompanhamento mensal</li>
-              <li>Declaração anual</li>
-              <li>Envio de imposto mensal</li>
+              <li>Controle do seu limite todo mês</li>
+              <li>Aviso antes de estourar</li>
+              <li>Imposto do mês e declaração anual</li>
+              <li>1 funcionário incluso</li>
+              <li>Plano pra virar ME na hora certa, sem multa</li>
               <li>Suporte pelo WhatsApp</li>
             </ul>
-            <p class="plan-note"><strong>Observação:</strong> adicional de R$ 50,00 por funcionário na Folha de Pagamento.</p>
             <a class="button button--ghost" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20no%20Plano%20MEI%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer">Raio-X no Plano MEI</a>
+            <strong class="response-time">Retorno em até 24h úteis</strong>
           </article>
 
           <article class="plan plan--emphasis">
             <span class="plan-badge">Mais escolhido</span>
-            <h3>Plano Básico ME/EPP</h3>
-            <p class="plan-price">R$ 397,00 <small>por mês</small></p>
+            <h3>Básico ME/EPP</h3>
+            <p class="plan-subtitle">Pra ME/EPP que fatura até R$ 50 mil por mês e quer tudo em dia sem dor de cabeça.</p>
+            <p class="plan-price">R$ 497 <small>por mês</small></p>
             <ul class="plan-list">
-              <li>Adequação à Reforma Tributária</li>
-              <li>Faturamento até R$ 35.000/mês</li>
-              <li>Acompanhamento mensal</li>
-              <li>Todas as declarações mensais</li>
+              <li>Imposto calculado todo mês</li>
+              <li>Papelada do mês toda feita</li>
               <li>Folha de pagamento</li>
-              <li>Suporte direto com contador no WhatsApp</li>
-              <li>Relatórios e demonstrações contábeis</li>
+              <li>Relatório simples: faturou, pagou, sobrou</li>
+              <li>Suporte direto comigo no WhatsApp</li>
+              <li>Empresa pronta pra Reforma 2027</li>
             </ul>
-            <p class="plan-note"><strong>Observação:</strong> adicional de R$ 50,00 por funcionário na Folha de Pagamento.</p>
+            <p class="plan-note"><strong>Observação:</strong> adicional de R$ 50 por funcionário na Folha de Pagamento.</p>
             <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20no%20Plano%20B%C3%A1sico%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer">Raio-X no Plano Básico</a>
+            <strong class="response-time">Retorno em até 24h úteis</strong>
           </article>
 
           <article class="plan">
             <h3>Plano Avançado</h3>
-            <p class="plan-price">Preço sob medida <small>para a necessidade da sua empresa</small></p>
+            <p class="plan-subtitle">Pra quem fatura mais e quer decidir com número, não no achismo.</p>
+            <p class="plan-price">A partir de R$ 997<small>por mês</small></p>
             <ul class="plan-list">
-              <li>Adequação à Reforma Tributária</li>
-              <li>Faturamento acima de R$ 35.000/mês</li>
-              <li>Acompanhamento mensal</li>
-              <li>Todas as declarações mensais</li>
-              <li>Folha de pagamento</li>
-              <li>Suporte direto com contador no WhatsApp</li>
-              <li>Relatórios e demonstrações contábeis</li>
-              <li>1 hora de Consultoria Financeira</li>
-              <li>1 hora de Consultoria Empresarial</li>
+              <li>Tudo do Básico</li>
+              <li>1h por mês comigo</li>
+              <li>Eu olho caixa, preço e lucro</li>
+              <li>Plano pra pagar menos imposto</li>
+              <li>Suporte direto comigo no WhatsApp</li>
+              <li>Empresa pronta pra Reforma 2027</li>
             </ul>
+            <p class="plan-note"><strong>Observação:</strong> Fechado depois do Raio-X, sem surpresa</p>
             <a class="button button--ghost" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20no%20Plano%20Personalizado%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer">Raio-X Personalizado</a>
+            <strong class="response-time">Retorno em até 24h úteis</strong>
           </article>
         </div>
-        <p class="plan-guarantee">Troca feita por nós, sem você precisar falar com seu ex-contador. Sem fidelidade de 12 meses. Atendemos todo o Brasil.</p>
+        <p class="plan-guarantee">Troca feita por mim, sem você precisar falar com seu ex-contador.</p>
       </div>
     </section>
 
@@ -1080,19 +1113,25 @@
         <div class="steps">
           <article class="step">
             <span class="step-label">Passo 1 · Raio-X</span>
-            <h3>Você me manda algumas informações básicas</h3>
-            <p>Envie seu CNPJ e conte, pelo WhatsApp, como está a rotina da sua empresa.</p>
+            <h3>Você me manda seu CNPJ</h3>
+            <p>E me conta, pelo WhatsApp, como sua empresa funciona hoje. Sem formulário gigante.</p>
           </article>
           <article class="step">
             <span class="step-label">Passo 2 · Plano de ação</span>
-            <h3>Eu te mando em 24h o que está errado e quanto custa corrigir no seu CNPJ</h3>
-            <p>Você recebe um diagnóstico claro, com os próximos passos e valores sem surpresa.</p>
+            <h3>Em até 24h úteis, você sabe se paga a mais</h3>
+            <p>Você recebe o diagnóstico em linguagem simples, com os próximos passos e valores sem surpresa.</p>
           </article>
           <article class="step">
-            <span class="step-label">Passo 3 · Tudo resolvido</span>
-            <h3>Se você aprovar, eu cuido da troca de contador e você não fala com seu ex-contador</h3>
-            <p>Assumimos o processo e você acompanha tudo de forma simples, pelo WhatsApp.</p>
+            <span class="step-label">Passo 3 · Eu cuido</span>
+            <h3>Aprovou? Eu cuido da troca</h3>
+            <p>Você não fala com seu ex-contador. Eu assumo o processo e te aviso de cada passo pelo WhatsApp.</p>
           </article>
+        </div>
+        <div class="actions" style="justify-content:center">
+          <div class="button-group">
+            <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X grátis</a>
+            <strong class="response-time">Sem compromisso</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -1105,16 +1144,16 @@
         </div>
         <div class="difference-grid">
           <article class="difference-item">
-            <h3>Especialista em Simples, ME e EPP</h3>
-            <p>Atendimento focado em ME e EPP para cuidar do que realmente importa para o seu negócio.</p>
+            <h3>Especialista em MEI, ME e EPP</h3>
+            <p>Atendimento focado em empresa pequena, pra cuidar do que importa pro seu bolso.</p>
           </article>
           <article class="difference-item">
             <h3>WhatsApp sem robô</h3>
-            <p>Você conversa diretamente com uma equipe que entende a rotina da sua empresa.</p>
+            <p>Você fala direto comigo, não com atendente que não conhece sua empresa.</p>
           </article>
           <article class="difference-item">
             <h3>Mensalidade previsível</h3>
-            <p>O valor é combinado desde o começo, sem cobranças inesperadas para o básico.</p>
+            <p>Preço combinado antes, sem cobrança surpresa no fim do mês.</p>
           </article>
           <article class="difference-item">
             <h3>Informação simples</h3>
@@ -1130,21 +1169,24 @@
           <img class="profile-image" src="imgs/perfil.webp" alt="Janderson Melo, contador">
           <div class="profile-caption">
             <p>Janderson Melo</p>
-            <small>Contador · Especialista em Simples Nacional, ME e EPP</small>
+            <small>Especialista em MEI, ME e EPP</small>
           </div>
         </aside>
         <div class="split-copy">
           <h2>Um contador que atende você.</h2>
-          <p>Sou Janderson Melo, contador há 4 anos. Comecei atendendo pequenas empresas e vi o mesmo problema se repetir: impostos errados, multas por detalhes e relatórios que ninguém entende. Contador abandonando cliente e aparecendo só para cobrar o valor mensal.</p>
-          <p>Por isso, escolhi atender ME e EPP do Simples Nacional. A ideia é simples: deixar seu CNPJ em dia para você focar em vender.</p>
+          <p>Sou Janderson Melo, contador há 4 anos, de Santarém Novo/PA. Comecei atendendo empresa pequena e vi sempre o mesmo: imposto errado, multa por detalhe e relatório que ninguém entende. Contador que some e só aparece pra cobrar.</p>
+          <p>Por isso atendo MEI, ME e EPP de perto, pelo WhatsApp e em linguagem simples. Você sabe quanto paga, por que paga e o que fazer pra pagar menos.</p>
           <ul class="check-list">
             <li>Resposta pelo WhatsApp</li>
             <li>Reunião por vídeo quando precisar</li>
-            <li>Sem fidelidade abusiva</li>
-            <li>Atendende em todo Brasil</li>
+            <li>Sem fidelidade</li>
+            <li>De Santarém Novo/PA pro Brasil todo</li>
           </ul>
           <div class="actions" style="justify-content:flex-start">
-            <a class="button" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X agora!</a>
+            <div class="button-group">
+              <a class="button" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X grátis</a>
+              <strong class="response-time">Sem compromisso</strong>
+            </div>
           </div>
         </div>
       </div>
@@ -1155,17 +1197,19 @@
         <div class="reviews-heading">
           <div class="section-heading">
             <h2>Quem confia, recomenda.</h2>
-            <p>Experiências compartilhadas por nossos clientes.</p>
+            <p>O que meus clientes falam no Google.</p>
             <div class="google-summary" aria-label="Nota máxima em seis avaliações no Google">
               <span class="google-mark" aria-hidden="true"><svg viewBox="0 0 533.5 544.3" focusable="false"><path fill="#4285f4" d="M533.5 278.4c0-17.4-1.6-34.1-4.7-50.2H272.1v95h146.9c-6.3 34-25.2 62.8-53.7 82v68.1h86.7c50.7-46.7 81.5-115.5 81.5-194.9z"/><path fill="#34a853" d="M272.1 544.3c72.4 0 133.3-23.9 177.8-65l-86.7-68.1c-23.9 16-54.5 25.2-91.1 25.2-70 0-129.3-47.3-150.5-110.9H32.2v70.2c44.3 88 135.3 148.6 239.9 148.6z"/><path fill="#fbbc04" d="M121.6 325.5c-10.6-31.6-10.6-65.7 0-97.3V158H32.2c-42.9 85.4-42.9 184.9 0 270.3l89.4-70.2z"/><path fill="#ea4335" d="M272.1 107.7c39.4-.6 77.4 14.2 106 41.3l79-79C401.3 17.7 337.8-5.2 272.1 0 167.5 0 76.5 60.6 32.2 148.6l89.4 70.2c21.2-63.6 80.5-111.1 150.5-111.1z"/></svg></span>
               <span>
                 <span class="stars" aria-hidden="true">★★★★★</span><br>
-                5,0 · 6 avaliações no Google
+                5,0 · 10 avaliações no Google
               </span>
             </div>
           </div>
           <div class="actions">
-            <a class="button button--ghost" href="https://share.google/BtsFk0sHQyECihKAo" target="_blank" rel="noopener noreferrer">Ver todas as avaliações ↗</a>
+            <div class="button-group">
+              <a class="button button--ghost" href="https://share.google/BtsFk0sHQyECihKAo" target="_blank" rel="noopener noreferrer">Ver todas as avaliações ↗</a>
+            </div>
           </div>
         </div>
 
@@ -1219,46 +1263,46 @@
           <details>
             <summary>Trocar dá trabalho e meu contador vai me enrolar?</summary>
             <div class="faq-answer">
-              <p class="faq-answer__lead">Não. A troca é 100% com a gente.</p>
-              <p>Você não precisa ligar nem pedir favor pro contador antigo. É seu direito por lei. A gente faz assim:</p>
+              <p class="faq-answer__lead">Não. Eu cuido de tudo.</p>
+              <p>Você não precisa ligar pro contador antigo nem pedir favor. Trocar é direito seu.</p>
               <ol>
-                <li>Você assina a procuração eletrônica e o contrato.</li>
-                <li>A gente solicita toda a documentação e faz a comunicação no CRC.</li>
+                <li>Você assina o contrato e a autorização pra eu acessar sua empresa.</li>
+                <li>Eu peço os documentos e faço a troca.</li>
               </ol>
-              <p>Se o antigo enrolar para entregar algo, a gente notifica formalmente e já te deixa operando com o que tem na Receita. Você não fica sem contabilidade nem um dia.</p>
+              <p>Se ele enrolar pra entregar, eu te deixo funcionando com o que já está na Receita enquanto resolvo o resto. Você não fica parado.</p>
             </div>
           </details>
           <details>
-            <summary>E se vocês sumirem igual o outro?</summary>
+            <summary>E se você sumir igual ao outro?</summary>
             <div class="faq-answer">
-              <p class="faq-answer__lead">Aqui você fala com gente, no WhatsApp, no mesmo dia.</p>
-              <p>Nada de robô, ticket ou “abra um chamado”. Nosso combinado é simples:</p>
+              <p class="faq-answer__lead">Aqui você fala comigo, no WhatsApp, no mesmo dia.</p>
+              <p>Nada de robô, ticket ou “abra um chamado”.</p>
               <ul>
-                <li>Atendimento no WhatsApp em horário comercial com resposta no mesmo dia.</li>
-                <li>Contato com a equipe contábil, não só com um vendedor.</li>
+                <li>Mensagem em horário comercial, resposta no mesmo dia.</li>
+                <li>Você fala comigo, não com vendedor nem atendente que não conhece sua empresa.</li>
                 <li>Se precisar, reunião por vídeo sem custo extra.</li>
               </ul>
-              <p>E sem fidelidade abusiva de 12 meses. Você fica porque está sendo atendido, não porque está preso em contrato.</p>
+              <p>E sem fidelidade. Você fica porque está sendo atendido, não porque está preso em contrato.</p>
             </div>
           </details>
           <details>
             <summary>E se eu tiver dívida escondida?</summary>
             <div class="faq-answer">
-              <p class="faq-answer__lead">É exatamente por isso que a gente começa com um Raio-X gratuito.</p>
-              <p>A gente puxa tudo que a Receita vê: débitos de Simples, INSS, FGTS, falta de entrega de declaração e certidões. Sem julgamento.</p>
-              <p>Em até 24h você recebe um relatório simples falando:</p>
+              <p class="faq-answer__lead">É exatamente pra isso que serve o Raio-X grátis.</p>
+              <p>Eu puxo o que aparece no seu CNPJ: imposto atrasado, declaração faltando e certidão travada. Sem julgamento.</p>
+              <p>Em até 24h úteis você recebe, em linguagem simples:</p>
               <ol>
-                <li>O que tem de dívida hoje.</li>
-                <li>Quanto disso dá pra parcelar.</li>
-                <li>Quanto custa pra deixar tudo em dia.</li>
+                <li>O que está atrasado hoje.</li>
+                <li>O que dá pra parcelar.</li>
+                <li>Quanto custa deixar tudo em dia.</li>
               </ol>
-              <p>Você só decide se quer regularizar depois de ver os números claros no WhatsApp.</p>
+              <p>Você só decide depois de ver os números no WhatsApp.</p>
             </div>
           </details>
           <details>
-            <summary>E a Reforma Tributária, vocês já estão preparados?</summary>
+            <summary>E a Reforma Tributária, você já está preparado?</summary>
             <div class="faq-answer">
-              <p>Sim. Todo cliente ME/EPP já recebe o Raio-X de quanto vai pagar em 2027 e a adequação do sistema pra emitir nota.</p>
+              <p>Sim. E você não precisa entender a lei. No Raio-X eu já te mostro o que muda no seu bolso em 2027: imposto, preço, cliente e nota. Nos planos, eu deixo sua empresa pronta.</p>
             </div>
           </details>
         </div>
@@ -1268,9 +1312,12 @@
     <section class="cta">
       <div class="container">
         <h2>Pronto para ter um contador que não desaparece?</h2>
-        <p>Em até 24 horas, você entende o que precisa ajustar para deixar o CNPJ em dia.</p>
+        <p>Em até 24h úteis, você descobre se está pagando a mais e o que ajustar pra 2027.</p>
         <div class="actions">
-          <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X agora</a>
+          <div class="button-group">
+            <a class="button button--green" href="http://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.29-.15-1.72-.85-1.99-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.35.22-.64.07-.29-.15-1.23-.45-2.35-1.43-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.57-.09 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.57-.35M12.04 2C6.51 2 2.03 6.48 2.03 12c0 1.77.46 3.43 1.27 4.87L2 22l5.25-1.23A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10S17.56 2 12.04 2m0 18.17c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.12.73.76-3.04-.2-.31a8.1 8.1 0 0 1-1.23-4.27c0-4.53 3.68-8.21 8.21-8.21 4.52 0 8.2 3.68 8.2 8.21 0 4.52-3.68 8.17-8.2 8.17"/></svg>Quero meu Raio-X grátis</a>
+            <strong class="response-time">Sem compromisso</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -1278,9 +1325,9 @@
 
   <footer>
     <div class="container">
-      <p>© Janderson Melo | Contador</p>
-      <p>CRC/PA 023305</p>
-      <p><a href="politicas.html">Políticas de privacidade e reembolso</a></p>
+      <p>© Blacknous Contabilidade · Santarém Novo/PA</p>
+      <p>Responsável: Janderson Melo · CRC/PA 023305</p>
+      <p><a href="politicas.html">Política de privacidade · Termos de uso</a></p>
     </div>
   </footer>
 </body>
