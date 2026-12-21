@@ -424,6 +424,22 @@
       background: var(--white);
     }
 
+    .card-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      padding: 10px;
+      margin-bottom: 18px;
+      border-radius: 13px;
+      color: #047857;
+      background: #dcfce7;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .difference-item .card-icon { color: #6ee7b7; background: rgba(16,185,129,.14); }
     .card h3 { font-size: 23px; line-height: 1.15; letter-spacing: -0.025em; }
 
     .card p { margin-top: 14px; color: var(--muted); font-size: 17px; }
@@ -482,8 +498,26 @@
     .plan-badge::before { content: "★"; color: #fef3c7; font-size: 14px; }
     .plan h3 { font-size: 25px; letter-spacing: -.035em; }
     .plan-subtitle { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
-    .plan-price { margin-top: 18px; color: var(--green-dark); font-size: 27px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+    .plan-price {
+      margin-top: 24px;
+      color: #047857;
+      font-size: clamp(42px, 4.3vw, 54px);
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: 1.05;
+    }
+    .plan-price .currency { font-size: .52em; vertical-align: .55em; letter-spacing: -.03em; }
     .plan-price small { display: block; margin-top: 5px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: 0; }
+    .plan-price .price-from { margin: 0 0 5px; font-size: 13px; }
+    @media (min-width: 801px) {
+      @supports (grid-template-rows: subgrid) {
+        .plan { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+        .plan-price { place-self: end start; }
+        .plan-list { align-content: start; }
+        .plan .button { grid-row: 6; }
+        .plan .response-time { grid-row: 7; }
+      }
+    }
     .plan-list { display: grid; gap: 13px; margin: 30px 0 32px; padding: 0; list-style: none; color: var(--muted); font-size: 16px; }
     .plan-list li { display: flex; gap: 10px; align-items: flex-start; }
     .plan-list li::before { flex: 0 0 auto; color: var(--green-dark); content: "✓"; font-weight: 700; }
@@ -999,14 +1033,17 @@
         </div>
         <div class="reform-grid">
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v7H3V6h8M3 6l10-3M20 13h-6v3h6M15 9l6-6m-6 0h6v6"/></svg>
             <h3>Dinheiro sai antes</h3>
             <p>Vendeu no cartão? Parte do imposto pode sair antes de cair na sua conta.</p>
           </article>
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M17 11h5"/></svg>
             <h3>Cliente pode ir embora</h3>
             <p>Sua nota pode valer menos pro cliente que a do concorrente.</p>
           </article>
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21H5V3h10l4 4v5M14 3v5h5M9 12h3m-3 4h2M16 15l6 6m0-6-6 6"/></svg>
             <h3>Nota pode travar</h3>
             <p> Cadastro errado em janeiro pode travar sua venda e seu pagamento.</p>
           </article>
@@ -1023,18 +1060,22 @@
         </div>
         <div class="card-grid">
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8v2H8zM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1"/></svg>
             <h3>Imposto calculado certo</h3>
             <p>Eu confiro como sua empresa está cadastrada e o salário dos sócios pra você não pagar a mais sem perceber.</p>
           </article>
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>
             <h3>Números que você entende</h3>
             <p>Todo mês você vê quanto faturou, quanto gastou, quanto sobrou e quanto foi imposto.</p>
           </article>
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></svg>
             <h3>Prazo sem multa</h3>
             <p>Você é avisado antes de vencer imposto e certidão, e antes de estourar o limite.</p>
           </article>
           <article class="card">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4h7l3 3h8v13zM3 10h18M9 15l2 2 4-4"/></svg>
             <h3>CNPJ com dívida? Eu organizo</h3>
             <p>Levanto o que está atrasado e monto o parcelamento com você.</p>
           </article>
@@ -1052,7 +1093,7 @@
           <article class="plan">
             <h3>MEI em crescimento</h3>
             <p class="plan-subtitle">Pra quem fatura perto do limite e não quer estourar sem perceber.</p>
-            <p class="plan-price">R$ 247 <small>por mês</small></p>
+            <p class="plan-price"><span class="currency">R$</span> 247 <small>por mês</small></p>
             <ul class="plan-list">
               <li>Controle do seu limite todo mês</li>
               <li>Aviso antes de estourar</li>
@@ -1069,7 +1110,7 @@
             <span class="plan-badge">Mais escolhido</span>
             <h3>Básico ME/EPP</h3>
             <p class="plan-subtitle">Pra ME/EPP que fatura até R$ 50 mil por mês e quer tudo em dia sem dor de cabeça.</p>
-            <p class="plan-price">R$ 497 <small>por mês</small></p>
+            <p class="plan-price"><span class="currency">R$</span> 497 <small>por mês</small></p>
             <ul class="plan-list">
               <li>Imposto calculado todo mês</li>
               <li>Papelada do mês toda feita</li>
@@ -1086,7 +1127,7 @@
           <article class="plan">
             <h3>Plano Avançado</h3>
             <p class="plan-subtitle">Pra quem fatura mais e quer decidir com número, não no achismo.</p>
-            <p class="plan-price">A partir de R$ 997<small>por mês</small></p>
+            <p class="plan-price"><small class="price-from">A partir de</small><span class="currency">R$</span> 997 <small>por mês</small></p>
             <ul class="plan-list">
               <li>Tudo do Básico</li>
               <li>1h por mês comigo</li>
@@ -1144,18 +1185,22 @@
         </div>
         <div class="difference-grid">
           <article class="difference-item">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>
             <h3>Especialista em MEI, ME e EPP</h3>
             <p>Atendimento focado em empresa pequena, pra cuidar do que importa pro seu bolso.</p>
           </article>
           <article class="difference-item">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11M8 11h.1m4 0h.1m4 0h.1"/></svg>
             <h3>WhatsApp sem robô</h3>
             <p>Você fala direto comigo, não com atendente que não conhece sua empresa.</p>
           </article>
           <article class="difference-item">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h4"/></svg>
             <h3>Mensalidade previsível</h3>
             <p>Preço combinado antes, sem cobrança surpresa no fim do mês.</p>
           </article>
           <article class="difference-item">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg>
             <h3>Informação simples</h3>
             <p>Você sabe o que aconteceu no mês sem ter que decifrar relatórios longos.</p>
           </article>
