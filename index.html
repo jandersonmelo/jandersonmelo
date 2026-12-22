@@ -394,6 +394,7 @@
     .section-heading { max-width: 720px; margin-bottom: 56px; }
 
     .section-heading h2,
+    .rx-intro h2,
     .split-copy h2,
     .cta h2 {
       font-size: clamp(35px, 4.1vw, 56px);
@@ -403,6 +404,7 @@
     }
 
     .section-heading p,
+    .rx-intro > p:last-child,
     .split-copy p {
       margin-top: 20px;
       color: var(--muted);
@@ -450,6 +452,112 @@
     .reform .card h3 { color: var(--green-dark); }
     .reform-note { margin-top: 28px; padding: 20px 24px; border-radius: 14px; background: #effaf6; color: #064e3b; font-weight: 600; }
     @media (max-width: 900px) { .reform-grid { grid-template-columns: 1fr; } }
+
+    /* Raio-X Tributário */
+    .rx {
+      background: var(--ink);
+      color: var(--white);
+      overflow: hidden;
+    }
+    .rx-layout { display: grid; grid-template-columns: 1fr 1.02fr; gap: 36px 56px; align-items: center; }
+    .rx-intro { align-self: end; }
+    .rx-kicker { color: #6ee7b7; font-size: 12px; font-weight: 700; letter-spacing: .2em; }
+    .rx-kicker::before { content: ""; display: inline-block; width: 32px; height: 1px; margin-right: 10px; background: var(--green); vertical-align: middle; }
+    .rx h2 { margin-top: 20px; }
+    .rx h2 span { color: #6ee7b7; }
+    .rx-intro > p:last-child { color: #cbd5e1; }
+    .rx-details { align-self: start; }
+    .rx ul, .rx ol { list-style: none; padding: 0; margin: 0; }
+    .rx-details li { display: flex; gap: 12px; font-size: 16px; margin-bottom: 14px; }
+    .rx-details li::before { content: "✓"; flex: 0 0 24px; height: 24px; border-radius: 50%; background: #10b98129; color: #6ee7b7; text-align: center; box-shadow: inset 0 0 0 1px #10b98180; }
+    .rx button { font-family: inherit; cursor: pointer; font-weight: 700; }
+    .rx button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .rx svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .rx .response-time { color: #94a3b8; }
+    .rx-caption { font-size: 13px; color: #b0bfd0; }
+    .rx-report { grid-area: 1 / 2 / 3; width: 100%; max-width: 532px; margin: auto; min-width: 0; position: relative; isolation: isolate; }
+    .rx-tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 448px; margin: auto; padding: 6px; border: 1px solid #10b98155; background: #06111f; border-radius: 40px; }
+    .rx-tabs::before {
+      content: "";
+      position: absolute;
+      inset: 6px auto 6px 6px;
+      width: calc((100% - 12px) / 3);
+      border-radius: 32px;
+      background: var(--green);
+      box-shadow: 0 6px 18px -6px #10b98199;
+      transform: translateX(var(--rx-offset, 0%));
+      pointer-events: none;
+    }
+    .rx-tabs button { position: relative; font-size: 13px; border: none; background: transparent; padding: 12px 2px; border-radius: 32px; color: #cbd5e1; }
+    .rx-tabs button:hover { color: white; background: #ffffff12; }
+    .rx-tabs button[aria-selected="true"] { color: var(--ink); background: transparent; }
+    .rx-stack { position: relative; margin: 42px 28px 36px; }
+    .rx-stack::before, .rx-stack::after { content: ""; position: absolute; inset: 6px 0 0; border-radius: 16px; background: #e2e8f0; transform: rotate(4.5deg); z-index: -2; box-shadow: 0 24px 44px -15px #0008; }
+    .rx-stack::after { transform: rotate(-3.5deg); background: var(--soft); z-index: -1; }
+    .rx-pages { display: grid; border-radius: 16px; box-shadow: 0 36px 64px -20px #000a; transition: box-shadow .4s; }
+    .rx-page { grid-area: 1 / 1; border-radius: 16px; overflow: hidden; background: white; color: var(--ink); font-size: 14px; line-height: 1.45; }
+    .rx-page[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+    .rx-page[aria-hidden="false"] { z-index: 1; }
+    .rx-head { display: flex; justify-content: space-between; align-items: start; gap: 6px; background: linear-gradient(110deg, #06111f, #065f46); color: white; padding: 16px 22px 24px; font-size: 16px; font-weight: 700; }
+    .rx-head small { display: block; font-size: 12px; color: #a7f3d0; }
+    .rx-head b { font-size: 10px; letter-spacing: .12em; border-radius: 24px; background: #fff7e6; color: #92400e; padding: 4px 9px; }
+    .rx-body { padding: 26px 22px 30px; }
+    .rx-body h3 { font-size: 20px; letter-spacing: -.03em; }
+    .rx-body h3 + p, .rx-row small { color: var(--muted); font-size: 13px; display: block; }
+    .rx-company, .rx-next, .rx-alert { display: flex; align-items: center; gap: 8px; }
+    .rx-company { flex-wrap: wrap; font-weight: 700; }
+    .rx-company svg { color: var(--green-dark); }
+    .rx-blur { display: inline-block; filter: blur(5px); font-weight: 700; user-select: none; white-space: nowrap; }
+    .rx dl { margin: 12px 0 18px; }
+    .rx dl div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; }
+    .rx dl div + div { border-top: 1px dashed #d6dee7; }
+    .rx dt { color: var(--muted); }
+    .rx dd { margin: 0; }
+    .rx dd b { color: #065f46; background: #d1fae5; padding: 5px 9px; font-size: 12px; border-radius: 20px; white-space: nowrap; }
+    .rx-label { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .rx-chart, .rx-months { display: grid; grid-template-columns: repeat(6, 1fr); justify-items: center; }
+    .rx-chart { height: 112px; align-items: end; border-bottom: 2px solid var(--line); }
+    .rx-chart span { width: 68%; max-width: 36px; border-radius: 6px 6px 0 0; background: #a7f3d0; transform-origin: bottom; }
+    .rx-chart span:last-child { background: linear-gradient(#34d399, var(--green-dark)); }
+    .rx-months { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .rx-note, .rx-next { margin-top: 20px; padding: 14px 16px; border-radius: 12px; font-size: 13px; }
+    .rx-note { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .rx-note p { margin-top: 4px; }
+    .rx-note p::after { content: ""; display: block; height: 8px; width: 85%; background: #ceddd9; border-radius: 8px; margin: 10px 0 16px; box-shadow: -32px 15px #ceddd9; clip-path: inset(0 0 -16px 0); }
+    .rx-alert { align-items: start; color: #92400e; background: #fffbeb; border-color: #fde68a; }
+    .rx-alert p::after { background: #f3e2b3; box-shadow: none; margin-bottom: 0; }
+    .rx-row { display: flex; gap: 12px; align-items: center; padding: 15px 12px; margin-top: 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+    .rx-row .rx-blur, .rx-next .rx-blur { margin-left: auto; }
+    .rx-dot { flex: none; width: 16px; height: 16px; border-radius: 50%; margin: 9px; background: currentColor; box-shadow: 0 0 0 9px color-mix(in srgb, currentColor 15%, white); }
+    .rx-step::before { content: ""; flex: 0 0 24px; height: 24px; border: 2px solid #cbd5e1; border-radius: 6px; }
+    .rx-step:first-child::before { content: "✓"; font-weight: bold; text-align: center; background: var(--green-dark); border-color: var(--green-dark); color: white; }
+    .rx-step:first-child b { color: var(--muted); text-decoration: line-through 2px var(--green); }
+    .rx-next { background: linear-gradient(110deg, #065f46, var(--green-dark)); color: white; font-weight: 700; }
+    .rx-report .rx-caption { text-align: center; }
+    @keyframes rx-enter { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rx-grow { from { transform: scaleY(.15); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .rx-tabs::before { transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
+      .rx-tabs button { transition: color .3s ease, background .3s ease; }
+      .rx-page[aria-hidden="true"] { transition: visibility 0s .55s; }
+      .rx-page[aria-hidden="false"] { animation: rx-enter .55s ease-in-out; }
+      .rx-page[aria-hidden="false"] .rx-chart span { animation: rx-grow .7s ease-out both; }
+    }
+    @media (max-width: 980px) {
+      .rx-layout { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
+      .rx-report { grid-area: auto; }
+    }
+    @media (max-width: 560px) {
+      .rx-stack { margin: 36px 6px 32px; }
+      .rx-body { padding: 26px 14px; }
+      .rx-head { padding-inline: 14px; font-size: 15px; }
+      .rx-tabs button { font-size: clamp(10px, 2.8vw, 13px); }
+      .rx-row { gap: 8px; padding: 12px 8px; }
+      .rx-page, .rx-row small, .rx dd b { font-size: 12px; }
+    }
+    @media (max-width: 419px) {
+      .rx-row .rx-blur { font-size: 10px; }
+    }
 
     .plans { background: var(--white); }
 
@@ -863,15 +971,12 @@
     .footer-question { margin-bottom: 18px; font-size: 20px; line-height: 1.55; font-weight: 700; color: white; letter-spacing: -.025em; }
     footer a:hover, footer a:focus-visible { color: var(--accent); }
     footer .footer-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 18px;
+      max-width: 100%;
+      padding-inline: 16px;
+      text-align: center;
+      border-color: transparent;
       background: var(--accent);
       color: #06111f;
-      border-radius: 9px;
-      font-weight: 600;
-      line-height: 1.45;
     }
     footer .footer-action:is(:hover, :focus-visible) { background: #65edaa; color: #06111f; }
     .footer-social { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 18px; }
@@ -925,8 +1030,9 @@
       .proof-item:nth-child(4) { border-top: 1px solid var(--line); }
       section { padding: 76px 0; }
       .section-heading { margin-bottom: 38px; }
-      .section-heading h2, .split-copy h2, .cta h2 { font-size: 37px; }
-      .section-heading p, .split-copy p, .cta p { font-size: 18px; }
+      .section-heading h2, .rx-intro h2, .split-copy h2, .cta h2 { font-size: 37px; }
+      .section-heading p, .rx-intro > p:last-child, .split-copy p, .cta p { font-size: 18px; }
+      .rx .button-group { width: 100%; }
       .card-grid, .plans-grid, .steps, .difference-grid, .split, .reviews-list, .faq-layout { grid-template-columns: 1fr; }
       .steps { gap: 18px; }
       .steps::before { top: 40px; right: auto; bottom: 40px; left: 51px; width: 2px; height: auto; background: linear-gradient(var(--ink), var(--green)); }
@@ -1138,6 +1244,137 @@
           </article>
         </div>
       </div>
+    </section>
+
+    <section class="rx" id="raio-x" aria-labelledby="rx-title">
+      <div class="container rx-layout">
+        <div class="rx-intro">
+          <p class="rx-kicker">RAIO-X TRIBUTÁRIO</p>
+          <h2 id="rx-title">Você não recebe uma opinião. <span>Recebe isso aqui.</span></h2>
+          <p>Um relatório visual da sua empresa, em linguagem simples, mostrando onde você está hoje e o que precisa ajustar antes de 2027.</p>
+        </div>
+        <div class="rx-report">
+          <div class="rx-tabs" role="tablist" aria-label="Páginas do relatório">
+            <button type="button" role="tab" id="rx-tab-diagnostico" aria-controls="rx-diagnostico" aria-selected="true" tabindex="0">Diagnóstico</button>
+            <button type="button" role="tab" id="rx-tab-risco" aria-controls="rx-risco" aria-selected="false" tabindex="-1">Risco 2027</button>
+            <button type="button" role="tab" id="rx-tab-plano" aria-controls="rx-plano" aria-selected="false" tabindex="-1">Plano de ação</button>
+          </div>
+          <div class="rx-stack">
+            <div class="rx-pages">
+              <article class="rx-page" id="rx-diagnostico" role="tabpanel" aria-labelledby="rx-tab-diagnostico" aria-hidden="false" tabindex="0">
+                <div class="rx-head"><div>Raio-X Tributário<small>Diagnóstico atual</small></div><b>EXEMPLO</b></div>
+                <div class="rx-body">
+                    <p class="rx-company"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v18M15 9h5v12H2M8 7h3m-3 4h3m-3 4h3"/></svg> Empresa: <span class="rx-blur" aria-hidden="true">Comércio Exemplo LTDA</span></p>
+                    <dl>
+                      <div><dt>Regime tributário</dt><dd><b>Simples Nacional</b></dd></div>
+                      <div><dt>Faturamento (12 meses)</dt><dd><span class="rx-blur" aria-hidden="true">R$ 1.248.900</span></dd></div>
+                      <div><dt>Imposto pago no período</dt><dd><span class="rx-blur" aria-hidden="true">R$ 96.430</span></dd></div>
+                    </dl>
+                    <p class="rx-label">Imposto por mês</p>
+                    <div class="rx-chart" aria-hidden="true">
+                      <span style="height:42%;animation-delay:0ms"></span>
+                      <span style="height:55%;animation-delay:70ms"></span>
+                      <span style="height:48%;animation-delay:140ms"></span>
+                      <span style="height:68%;animation-delay:210ms"></span>
+                      <span style="height:60%;animation-delay:280ms"></span>
+                      <span style="height:82%;animation-delay:350ms"></span>
+                    </div>
+                    <div class="rx-months"><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span></div>
+                    <div class="rx-note"><b>Observação</b><p>Ponto de atenção identificado na sua apuração atual.</p></div>
+                </div>
+              </article>
+              <article class="rx-page" id="rx-risco" role="tabpanel" aria-labelledby="rx-tab-risco" aria-hidden="true" tabindex="0">
+                <div class="rx-head"><div>Raio-X Tributário<small>Reforma Tributária</small></div><b>EXEMPLO</b></div>
+                <div class="rx-body">
+                    <h3>O que muda em 2027</h3>
+                    <p>Como a Reforma atinge a sua empresa, ponto a ponto.</p>
+                    <ul>
+                      <li class="rx-row"><span class="rx-dot" style="color:var(--green)"></span><span><b>Nota fiscal</b><small>Emissão já compatível com o novo modelo</small></span><span class="rx-blur" aria-hidden="true">OK 100%</span></li>
+                      <li class="rx-row"><span class="rx-dot" style="color:#f59e0b"></span><span><b>Crédito de imposto</b><small>Aproveitamento parcial dos créditos</small></span><span class="rx-blur" aria-hidden="true">R$ 4.820</span></li>
+                      <li class="rx-row"><span class="rx-dot" style="color:#ef4444"></span><span><b>Preço de venda</b><small>Margem sob pressão com a nova carga</small></span><span class="rx-blur" aria-hidden="true">- 6,4%</span></li>
+                    </ul>
+                    <div class="rx-note rx-alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></svg><div><b>Alerta</b><p>Sem ajuste, o custo tributário tende a subir a partir de 2027.</p></div></div>
+                </div>
+              </article>
+              <article class="rx-page" id="rx-plano" role="tabpanel" aria-labelledby="rx-tab-plano" aria-hidden="true" tabindex="0">
+                <div class="rx-head"><div>Raio-X Tributário<small>Próximos passos</small></div><b>EXEMPLO</b></div>
+                <div class="rx-body">
+                    <h3>Plano de ação</h3>
+                    <p>O que fazer, na ordem certa, sem virar sua rotina de cabeça para baixo.</p>
+                    <ol>
+                      <li class="rx-row rx-step"><span>1.</span><b>Revisar o enquadramento no Simples</b></li>
+                      <li class="rx-row rx-step"><span>2.</span><b>Corrigir a emissão das notas fiscais</b></li>
+                      <li class="rx-row rx-step"><span>3.</span><b>Recalcular preços com a nova carga</b></li>
+                      <li class="rx-row rx-step"><span>4.</span><b>Acompanhar o resultado mês a mês</b></li>
+                    </ol>
+                    <div class="rx-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 4-5m3 4h9M3 16l2 2 4-5m3 4h9"/></svg> Primeiro passo esta semana <span class="rx-blur" aria-hidden="true">seg, 9h</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <p class="rx-caption">Exemplo ilustrativo. No seu Raio-X, os dados são os da sua empresa.</p>
+        </div>
+        <div class="rx-details">
+          <ul>
+            <li>Quanto sua empresa paga de imposto hoje</li>
+            <li>Se existe imposto pago a mais no seu caso</li>
+            <li>O que muda pra você com a Reforma de 2027</li>
+            <li>Os próximos passos, em ordem de prioridade</li>
+          </ul>
+          <div class="actions">
+            <div class="button-group">
+              <a class="button button--green" href="https://wa.me/5591984938236?text=Ol%C3%A1,%20Janderson%20Melo,%20quero%20passar%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel,%20quero%20meu%20Raio-X%20e%20ter%20a%20melhor%20empresa%20poss%C3%ADvel." target="_blank" rel="noopener noreferrer">Quero meu Raio-X Grátis</a>
+              <p class="response-time">Retorno em até 24h úteis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        (() => {
+          const root = document.getElementById("raio-x");
+          const tabs = [...root.querySelectorAll('[role="tab"]')];
+          const pages = root.querySelectorAll(".rx-page");
+          const report = root.querySelector(".rx-report");
+          const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+          let current = 0;
+          let visible = false;
+          let timer;
+          function scheduleRotation() {
+            clearTimeout(timer);
+            if (!visible || document.hidden || motion.matches || report.matches(":focus-within")) return;
+            timer = setTimeout(() => selectPage((current + 1) % tabs.length), 3000);
+          }
+          new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            scheduleRotation();
+          }).observe(report);
+          document.addEventListener("visibilitychange", scheduleRotation);
+          motion.addEventListener("change", scheduleRotation);
+          report.addEventListener("focusin", () => clearTimeout(timer));
+          report.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
+          function selectPage(index) {
+            current = index;
+            report.style.setProperty("--rx-offset", index * 100 + "%");
+            tabs.forEach((tab, i) => {
+              const active = i === index;
+              tab.setAttribute("aria-selected", active);
+              tab.tabIndex = active ? 0 : -1;
+              pages[i].setAttribute("aria-hidden", !active);
+            });
+            scheduleRotation();
+          }
+          tabs.forEach((tab, i) => {
+            tab.addEventListener("click", () => selectPage(i));
+            tab.addEventListener("keydown", event => {
+              const keys = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+              if (!Object.hasOwn(keys, event.key)) return;
+              event.preventDefault();
+              selectPage(keys[event.key]);
+              tabs[keys[event.key]].focus();
+            });
+          });
+        })();
+      </script>
     </section>
 
     <section id="planos" class="plans">
@@ -1434,7 +1671,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Santarém Novo/PA, com atendimento online pelo WhatsApp.
         </p>
-        <a class="footer-action" href="https://wa.me/5591984938236" target="_blank" rel="noopener noreferrer">
+        <a class="button footer-action" href="https://wa.me/5591984938236" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/></svg>
           Falar no WhatsApp
         </a>
@@ -1447,7 +1684,7 @@
           <li><a href="politicas.html#assessoria-contabil">Abertura e legalização de empresa</a></li>
           <li><a href="politicas.html#assessoria-contabil">Folha de pagamento</a></li>
           <li><a href="#servicos">CNPJ com dívida e parcelamento</a></li>
-          <li><a href="#como-funciona">Raio-X Tributário gratuito</a></li>
+          <li><a href="#como-funciona">Raio-X Tributário Grátis</a></li>
           <li><a href="#reform-title">Preparação pra Reforma 2027</a></li>
         </ul>
       </nav>
@@ -1459,9 +1696,9 @@
       <div>
         <h3>Comece por aqui</h3>
         <p class="footer-question">Não sabe se está pagando imposto a mais?</p>
-        <a class="footer-action" href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson%21%20Quero%20fazer%20o%20Raio-X%20gratuito." target="_blank" rel="noopener noreferrer">
+        <a class="button footer-action" href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson%21%20Quero%20fazer%20o%20Raio-X%20Grátis." target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/><circle cx="11" cy="11" r="3"/><path d="m13 13 3 3"/></svg>
-          Fazer Raio-X gratuito
+          Fazer Raio-X Grátis
         </a>
         <p class="footer-muted">Atendimento pelo WhatsApp, sem compromisso.</p>
         <nav class="footer-social" aria-label="Redes sociais e Google">
