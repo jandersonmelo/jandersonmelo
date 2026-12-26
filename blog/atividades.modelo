@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Como abrir MEI em {{city}} por atividade e CNAE | Janderson Melo</title>
+  <meta name="description" content="Encontre sua ocupação entre {{count}} guias de MEI em {{city}} (PA). Confira o CNAE e os documentos para abrir seu CNPJ com orientações de Janderson Melo.">
+  <link rel="canonical" href="https://www.jandersonmelo.com.br/blog/atividades-mei-{{id}}.html">
+  <link rel="stylesheet" href="blog.css">
+  <link rel="icon" href="../imgs/icon.webp">
+  <meta property="og:title" content="MEI por atividade em {{city}} | Janderson Melo">
+  <meta property="og:url" content="https://www.jandersonmelo.com.br/blog/atividades-mei-{{id}}.html">
+  <meta property="og:image" content="https://www.jandersonmelo.com.br/blog/como-abrir-um-cnpj-em-{{id}}/capa.webp">
+  <meta property="og:type" content="website">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Principal">
+  <a class="brand" href="./"><strong>Janderson <span>Melo</span></strong><b>Blog</b></a>
+  <a class="contact" href="./#{{id}}">Outros guias ↗</a>
+</nav></header>
+<main class="wrap" id="guias">
+  <p class="tag">Janderson Melo · Contador</p>
+  <h1>Como abrir MEI em <span>{{city}}</span></h1>
+  <p class="summary">Encontre sua atividade e veja o que separar para abrir seu CNPJ. Se o mesmo CNAE aparecer mais de uma vez, escolha a ocupação que descreve o que você faz.</p>
+  <p class="by"><a href="como-abrir-um-mei-em-{{id}}/">Ler o guia geral de abertura do MEI →</a></p>
+  <div class="filters" hidden>
+    <input id="busca" type="search" aria-label="Ocupação ou CNAE" placeholder="Ex.: cabeleireiro, manicure, 9602-5/01…">
+    <button type="button" id="limpar">Limpar</button>
+  </div>
+  <p class="results" role="status">{{count}} ocupações</p>
+  <div class="guide-list">
+{{links}}
+  </div>
+  <a class="back" href="#guias">Voltar ao início ↑</a>
+</main>
+<footer><div class="wrap"><span>© Janderson Melo | Contador · CRC/PA 023305</span><a href="../politicas.html">Privacidade, uso e reembolso</a></div></footer>
+<script>
+  const input = document.querySelector('#busca');
+  const clean = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/(\d)[/-](?=\d)/g,'$1');
+  const links = Array.from(document.querySelectorAll('.guide-list a'), link => [link, clean(link.innerText)]);
+  function filter() {
+    const words = clean(input.value.trim()).split(/\s+/);
+    let total = 0;
+    for (const [link,text] of links) {
+      link.hidden = !words.every(word => text.includes(word));
+      if (!link.hidden) total++;
+    }
+    document.querySelector('.results').textContent = total === 0 ? 'Tente outra palavra ou o código CNAE.' : total + (total === 1 ? ' ocupação' : ' ocupações');
+  }
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  input.addEventListener('input',filter);
+  document.querySelector('#limpar').onclick = () => {input.value = ''; filter(); input.focus()};
+  document.querySelector('.filters').hidden = false;
+  filter();
+</script>
+</body>
+</html>

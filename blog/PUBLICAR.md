@@ -1,5 +1,7 @@
 # Como publicar um artigo
 
+Para os guias por ocupação, mantenha `MEI por atividade` em `articleSection` e o formato `Cabeleireiro · CNAE 9602-5/01` em `data-resumo`. Inclua a ocupação nas cinco cidades. O script usa `atividades.modelo` para recriar as páginas de consulta por cidade e inserir os artigos diretamente na capa. Publique essas páginas e o índice junto com os artigos e o sitemap.
+
 1. Dentro de blog, copie o index.html de um artigo da mesma cidade para uma pasta nova. Use letras minúsculas, sem acentos e com hífens. Termine o nome com o município, como em `assessoria-contabil-em-castanhal-pa`.
 2. A capa e a miniatura de cada cidade ficam na pasta do guia de abertura de CNPJ. Os demais artigos usam esses mesmos arquivos. Preserve as referências e os créditos ou substitua por imagens próprias ou com permissão de uso. Os nomes das imagens são capa.webp (1200 × 750) e thumb.webp (640 × 400).
 3. Atualize título, descrição, texto, resumo, data, links, contato e dados de compartilhamento. No JSON-LD, confira também headline, articleSection, contentLocation, image, datePublished, dateModified e BreadcrumbList. O índice usa o assunto de articleSection e o texto de p.summary. A URL da pasta deve terminar em barra e ser a mesma na página, no link canônico e nos metadados.
