@@ -301,7 +301,6 @@
             <td><strong id="print-responsible-name"></strong><span>Responsável pela declaração</span><span id="print-responsible-cpf"></span></td>
             <td><strong id="print-accountant-name"></strong><span>Contador(a)</span><span id="print-accountant-crc"></span></td>
           </tr></tbody></table>
-          <p class="report-note">Este demonstrativo foi gerado a partir das informações preenchidas pelo usuário e serve como documento de apoio. Confirme os dados, a finalidade e os requisitos da instituição solicitante antes de assinar ou apresentar a declaração.</p>
           <div class="report-actions"><button id="print-report-button" class="button" type="button">Imprimir relação de faturamento</button></div>
         </article>
       </div>
@@ -553,7 +552,7 @@
         const estimate = isEstimate();
         $("#print-report").classList.toggle("estimated", estimate);
         $(".report-head h2").textContent = estimate ? "Estimativa de faturamento" : "Relação de faturamento";
-        $(".report-head p").textContent = estimate ? "Simulação por médias mensais" : "Demonstrativo de receitas do período";
+        $(".report-head p").textContent = estimate ? "" : "Demonstrativo de receitas do período";
         $(".declaration-text p").textContent = estimate ? "Os valores mensais foram simulados a partir das médias informadas. Este documento não comprova receitas efetivamente recebidas." : declaration;
         $("#print-accountant-name").closest("td").hidden = !accountantName;
         $(".signature-table").classList.toggle("solo", !accountantName);
