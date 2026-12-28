@@ -58,7 +58,7 @@
         "@type":"FAQPage",
         "mainEntity":[
           {"@type":"Question","name":"O que é uma relação de faturamento?","acceptedAnswer":{"@type":"Answer","text":"É um documento que organiza as receitas da empresa por competência, separando os valores recebidos à vista e a prazo e apresentando os totais do período."}},
-          {"@type":"Question","name":"Quais meses entram na relação de faturamento?","acceptedAnswer":{"@type":"Answer","text":"Esta ferramenta considera os doze meses completos imediatamente anteriores ao mês atual. Por exemplo, em novembro, a relação vai de novembro do ano anterior a outubro do ano atual."}},
+          {"@type":"Question","name":"Posso escolher o período da relação de faturamento?","acceptedAnswer":{"@type":"Answer","text":"Sim. Escolha os últimos 12 meses completos, sem incluir o mês atual, ou selecione Ano anterior e digite o ano desejado. Nesse caso, a relação inclui janeiro a dezembro do ano informado."}},
           {"@type":"Question","name":"Posso usar a relação de faturamento para MEI e Simples Nacional?","acceptedAnswer":{"@type":"Answer","text":"Sim. A ferramenta permite identificar o enquadramento como MEI ou Simples Nacional. A relação é um demonstrativo de apoio e não substitui obrigações fiscais, livros, notas fiscais, extratos ou a escrituração contábil exigida para cada empresa."}}
         ]
       }
@@ -101,7 +101,39 @@
     @media(max-width:900px){.footer-hero-grid{grid-template-columns:1fr;gap:12px;text-align:center}.footer-hero-copy h2{margin:0 auto}.footer-hero-visual{min-height:auto;margin-top:18px}.footer-mockup{width:min(100%,520px)}.footer-credential{right:4%;bottom:10%;padding:12px 15px;text-align:left}.footer-credential strong{font-size:15px}.footer-credential span{font-size:12px}.footer-review{bottom:7%;left:1%;width:min(180px,48%);padding:9px 10px;text-align:left}}
     @media(max-width:600px){.main-hero-footer{padding:64px 0 48px}footer .container{align-items:center;flex-direction:column;text-align:center}}
     /* Na impressão, somente a relação é exibida e ocupa uma página A4. */
+    #revenue-form [hidden],.field[hidden],.company-grid[hidden],.report[hidden]{display:none!important}
+    .identity-choice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+    .identity-choice label{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #cad6de;border-radius:24px;cursor:pointer;font-size:14px}
+    .identity-choice label:has(:checked){background:#ecfdf5;border-color:#059669;color:#065f46}
+    .identity-choice input{width:16px;height:16px;accent-color:#047857;margin:0}
+    .report{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+    .report .report-head{text-align:left;border-bottom:3px solid #059669}
+    .report .report-head h2{text-transform:none}
+    .metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;margin:10px 0 18px}
+    .metrics div{padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px}
+    .metrics div:first-child{background:#ecfdf5;border-color:#059669;color:#065f46}
+    .metrics strong{display:block;font-size:1.45em;margin-top:5px}
+    .report .print-table th,.report .print-table td{border:0;border-bottom:1px solid #cbd5e1}
+    .report .print-table th:first-child{text-align:left}
+    .print-table tbody tr:nth-child(even){background:#f4f7fa}
+    .print-table tbody td:last-child{font-weight:bold}
+    .month-bar{display:block;margin-top:3px;width:var(--share);border-top:3px solid #059669}
+    @media screen and (max-width:680px){
+      .metrics{grid-template-columns:1fr 1fr}.metrics div:first-child{grid-column:1/-1}
+      .table-scroll{overflow-x:auto}.print-table{min-width:540px}
+    }
+    .signature-table td[hidden],#averages[hidden]{display:none!important}
+    .report .signature-table.solo{width:60%;margin:0 auto;border-spacing:0}
+    #averages{padding:18px;background:#effaf6;border-radius:14px;margin:14px 0}
+    #averages .button{margin-top:12px}
+    #averages .hint{color:#145340}
+    .report.estimated .report-head p{color:#92400e;font-weight:bold}
     @media print{
+      .report{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .jm-floating-help{display:none!important}
+      .report .report-head h2{font-size:24px}
+      .report .report-company{font-size:12px;gap:6px 20px}
+      .report .print-table td,.report .print-table th{padding:6px 9px;font-size:12px}
       @page{size:A4 portrait;margin:8mm 10mm}
       html,body{width:100%;height:auto;background:#fff!important}
       body{font-family:Arial,sans-serif;font-size:11px;line-height:1.28}
@@ -125,9 +157,9 @@
     <section class="hero">
       <div class="container">
         <div class="hero-copy">
-          <span class="eyebrow">Documento empresarial</span>
+          <span class="eyebrow">Pessoa física ou jurídica</span>
           <h1>Relação de <strong>faturamento</strong> simples e pronta para imprimir.</h1>
-          <p>Organize as receitas à vista e a prazo dos últimos 12 meses, visualize os totais e gere sua declaração para assinatura.</p>
+          <p>Organize as receitas à vista e a prazo do ano anterior ou dos últimos 12 meses e imprima o demonstrativo.</p>
         </div>
       </div>
     </section>
@@ -139,12 +171,20 @@
             <div class="tool-icon" aria-hidden="true">▤</div>
             <div>
               <h2 id="tool-heading">Preencha a relação de faturamento</h2>
-              <p>Os meses são definidos automaticamente a partir do mês anterior ao atual. Valores não informados serão considerados como R$ 0,00.</p>
+              <p>Escolha o período e informe as receitas de cada mês ou simule os valores com base nas médias mensais.</p>
             </div>
           </div>
 
-          <p class="section-label">Identificação da empresa</p>
-          <div class="company-grid">
+          <p class="section-label">Identificação</p>
+          <div class="identity-choice" role="radiogroup" aria-label="Tipo de identificação">
+            <label><input type="radio" name="identity" value="cnpj" checked> Pessoa jurídica (CNPJ)</label>
+            <label><input type="radio" name="identity" value="cpf" id="personal"> Pessoa física (CPF)</label>
+          </div>
+          <div class="company-grid" id="personal-fields" hidden>
+            <div class="field"><label for="holder-cpf">CPF</label><input id="holder-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required disabled></div>
+            <div class="field"><label for="holder-name">Nome completo</label><input id="holder-name" autocomplete="name" placeholder="Nome do titular" required disabled></div>
+          </div>
+          <div class="company-grid" id="business-fields">
             <div class="field">
               <label for="cnpj">CNPJ</label>
               <input id="cnpj" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" required>
@@ -159,7 +199,27 @@
             </div>
           </div>
 
-          <p class="section-label">Receitas dos últimos 12 meses</p>
+          <p class="section-label">Período e receitas</p>
+          <div class="signature-grid">
+            <div class="field"><label for="period-mode">Período</label>
+              <select id="period-mode"><option value="rolling">Últimos 12 meses completos</option><option value="previous">Ano anterior (janeiro a dezembro)</option></select>
+            </div>
+            <div class="field" id="year-field" hidden>
+              <label for="report-year">Ano do faturamento</label>
+              <input id="report-year" type="text" inputmode="numeric" maxlength="4" placeholder="Digite o ano com 4 dígitos" required disabled>
+            </div>
+            <div class="field"><label for="entry-mode">Preenchimento</label>
+              <select id="entry-mode"><option value="manual">Informar mês a mês</option><option value="estimate">Estimar pelas médias mensais</option></select>
+            </div>
+          </div>
+          <div id="averages" hidden>
+            <div class="signature-grid">
+              <div class="field"><label for="avg-cash">Média mensal à vista</label><input id="avg-cash" inputmode="numeric" placeholder="R$ 0,00" maxlength="19"></div>
+              <div class="field"><label for="avg-term">Média mensal a prazo</label><input id="avg-term" inputmode="numeric" placeholder="R$ 0,00" maxlength="19"></div>
+            </div>
+            <p class="hint">Os valores variam entre os meses e preservam cada média. Campos vazios valem zero. O relatório será identificado como estimativa.</p>
+            <button class="button secondary" type="button" id="redistribute">Gerar outra distribuição</button>
+          </div>
           <div class="revenue-wrap">
             <table class="revenue-table" aria-label="Faturamento mensal">
               <thead><tr><th>Competência</th><th>Faturamento à vista</th><th>Faturamento a prazo</th><th>Total mensal</th></tr></thead>
@@ -170,7 +230,7 @@
           <div class="period-note"><span aria-hidden="true">◷</span><span id="period-description">Carregando competências...</span></div>
           <div>
             <p class="section-label">Receitas a prazo</p>
-            <p class="hint">Selecione todos os meios de recebimento a prazo utilizados pela empresa, quando aplicável.</p>
+            <p class="hint">Selecione os meios de recebimento a prazo utilizados, quando aplicável.</p>
             <div class="payment-options" role="group" aria-label="Meios de recebimento a prazo">
               <label class="payment-option"><input class="payment-method" type="checkbox" value="Cartão"> Cartão</label>
               <label class="payment-option"><input class="payment-method" type="checkbox" value="Crediário"> Crediário</label>
@@ -213,22 +273,28 @@
             <p>Demonstrativo de receitas dos últimos 12 meses</p>
           </header>
           <div class="report-company">
-            <p><strong>Razão social:</strong> <span id="print-company-name"></span></p>
-            <p><strong>CNPJ:</strong> <span id="print-cnpj"></span></p>
+            <p><strong id="name-label">Razão social:</strong> <span id="print-company-name"></span></p>
+            <p><strong id="doc-label">CNPJ:</strong> <span id="print-cnpj"></span></p>
             <p><strong>Enquadramento:</strong> <span id="print-tax-regime"></span></p>
             <p><strong>Período:</strong> <span id="print-period"></span></p>
             <p><strong>Emissão:</strong> <span id="print-emission"></span></p>
           </div>
-          <h3>Receita bruta informada</h3>
+          <div class="metrics">
+            <div>Faturamento total<strong id="print-total-highlight"></strong></div>
+            <div>Média mensal<strong id="monthly-average"></strong></div>
+            <div>Maior receita mensal<strong id="peak-value"></strong></div>
+          </div>
+          <h3>Receita bruta por mês</h3>
+          <div class="table-scroll">
           <table class="print-table">
             <thead><tr><th>Competência</th><th>À vista</th><th>A prazo</th><th>Total</th></tr></thead>
             <tbody id="print-revenue-rows"></tbody>
             <tfoot><tr><td>Total geral</td><td id="print-cash-total"></td><td id="print-term-total"></td><td id="print-grand-total"></td></tr></tfoot>
           </table>
-          <div class="report-total"><span>Faturamento total do período</span><strong id="print-total-highlight"></strong></div>
+          </div>
           <p id="print-payment-methods" class="hint"></p>
           <div class="declaration-text">
-            <p>Declaro, para os devidos fins, que os valores acima representam a relação de faturamento informada pela empresa no período descrito, separados entre recebimentos à vista e a prazo.</p>
+            <p>Declaro, para os devidos fins, que os valores acima correspondem ao faturamento do período indicado, discriminado entre receitas à vista e a prazo.</p>
           </div>
           <p id="print-declaration-date" class="report-date"></p>
           <table class="signature-table" role="presentation"><tbody><tr>
@@ -265,7 +331,7 @@
       <div class="container">
         <h2>Perguntas frequentes</h2>
         <div class="faq-list">
-          <details><summary>Quais meses a ferramenta inclui?</summary><div class="faq-answer">São incluídos os doze meses completos imediatamente anteriores ao mês atual. Assim, se a declaração for gerada em novembro, o período vai de novembro do ano anterior até outubro do ano corrente.</div></details>
+          <details><summary>Posso escolher o período da relação de faturamento?</summary><div class="faq-answer">Sim. Escolha os <strong>últimos 12 meses completos</strong>, sem incluir o mês atual, ou selecione <strong>Ano anterior</strong> e digite o ano desejado. Nesse caso, a relação inclui janeiro a dezembro do ano informado.</div></details>
           <details><summary>Posso deixar um mês sem faturamento?</summary><div class="faq-answer">Sim. Deixe os campos daquele mês vazios ou preencha R$ 0,00. O total será calculado normalmente.</div></details>
           <details><summary>Posso usar a relação para MEI e Simples Nacional?</summary><div class="faq-answer">Sim. Selecione o enquadramento correspondente à empresa. A relação é um demonstrativo de apoio e não substitui obrigações fiscais, livros, notas fiscais, extratos ou a escrituração contábil aplicável.</div></details>
           <details><summary>O contador precisa assinar?</summary><div class="faq-answer">O campo de contador e CRC é opcional nesta ferramenta. A necessidade de assinatura profissional depende da finalidade do documento e de quem o solicitou.</div></details>
@@ -319,7 +385,9 @@
       }
       function getLastTwelveMonths() {
         const now = new Date();
-        const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        const lastMonth = $("#period-mode").value === "previous"
+          ? new Date(Number($("#report-year").value), 11, 1)
+          : new Date(now.getFullYear(), now.getMonth(), 0);
         const list = [];
         for (let index = 11; index >= 0; index--) {
           const date = new Date(lastMonth.getFullYear(), lastMonth.getMonth() - index, 1);
@@ -335,13 +403,78 @@
           <td><input class="money term" data-index="${index}" inputmode="numeric" aria-label="Faturamento a prazo em ${item.label}" placeholder="R$ 0,00"></td>
           <td class="month-total" id="month-total-${index}">R$ 0,00</td>
         </tr>`).join("");
-        $("#period-description").textContent = "Período automático: de " + state.months[0].label + " a " + state.months[state.months.length - 1].label + ".";
-        document.querySelectorAll(".money").forEach((input) => input.addEventListener("input", () => {
+        $("#period-description").textContent = "De " + state.months[0].label + " a " + state.months[state.months.length - 1].label + ".";
+        rows.querySelectorAll(".money").forEach((input) => input.addEventListener("input", () => {
           input.value = moneyInput(input.value);
+          manualValues.set(state.months[input.dataset.index].label + input.className, input.value);
           updateTotals();
         }));
-        updateTotals();
+        applyMode();
       }
+      const manualValues = new Map();
+      const isEstimate = () => $("#entry-mode").value === "estimate";
+      function distribute(field, selector) {
+        const cents = Number(field.value.replace(/\D/g, ""));
+        const amounts = [];
+        // Pares com desvios opostos preservam o total em centavos.
+        for (let i = 0; i < 6; i++) {
+          const delta = Math.round(cents * (.04 + Math.random() * .16));
+          amounts.push(cents + delta, cents - delta);
+        }
+        for (let i = amounts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [amounts[i], amounts[j]] = [amounts[j], amounts[i]];
+        }
+        rows.querySelectorAll(selector).forEach((input,i) => input.value = currency.format(amounts[i] / 100));
+      }
+      function simulate() {
+        distribute($("#avg-cash"), ".cash");
+        distribute($("#avg-term"), ".term");
+        updateTotals();
+        $("#print-report").hidden = true;
+      }
+      function applyMode() {
+        const estimate = isEstimate();
+        $("#averages").hidden = !estimate;
+        rows.querySelectorAll(".money").forEach(input => {
+          input.readOnly = estimate;
+          if (!estimate) input.value = manualValues.get(state.months[input.dataset.index].label + input.className) || "";
+        });
+        $("#print-report").hidden = true;
+        if (estimate) simulate();
+        else updateTotals();
+      }
+      const yearInput = $("#report-year");
+      function syncPeriod() {
+        const annual = $("#period-mode").value === "previous";
+        $("#year-field").hidden = yearInput.disabled = !annual;
+        const invalid = annual && (!/^[1-9]\d{3}$/.test(yearInput.value) || Number(yearInput.value) >= new Date().getFullYear());
+        const message = "Digite um ano anterior ao atual com quatro dígitos.";
+        yearInput.setCustomValidity(invalid ? message : "");
+        $("#print-report").hidden = true;
+        rows.closest(".revenue-wrap").hidden = invalid;
+        if (invalid) {
+          $("#period-description").textContent = message;
+          return;
+        }
+        buildRows();
+      }
+      $("#period-mode").addEventListener("change", syncPeriod);
+      yearInput.addEventListener("input", () => {
+        yearInput.value = yearInput.value.replace(/\D/g, "");
+        syncPeriod();
+      });
+      $("#entry-mode").addEventListener("change", applyMode);
+      $("#redistribute").addEventListener("click", simulate);
+      for (const [id,selector] of [["#avg-cash",".cash"],["#avg-term",".term"]]) {
+        $(id).addEventListener("input", event => {
+          event.target.value = moneyInput(event.target.value);
+          distribute(event.target, selector);
+          updateTotals();
+        });
+      }
+      form.addEventListener("input", () => $("#print-report").hidden = true);
+      const declaration = $(".declaration-text p").textContent;
       function collectRevenue() {
         return state.months.map((item, index) => {
           const cash = numberValue(document.querySelector('.cash[data-index="' + index + '"]').value);
@@ -370,23 +503,30 @@
         return dateFormat.format(new Date(year, month - 1, Number(day)));
       }
       function showReport() {
+        if (!yearInput.reportValidity()) return false;
         const error = $("#form-error");
+        const personal = $("#personal").checked;
+        const name = $(personal ? "#holder-name" : "#company-name").value.trim();
+        const responsible = personal ? name : $("#responsible-name").value.trim();
+        const cpf = $(personal ? "#holder-cpf" : "#responsible-cpf").value;
         const cnpj = $("#cnpj").value;
-        const cpf = $("#responsible-cpf").value;
-        if (!$("#company-name").value.trim() || !$("#city").value.trim() || !$("#state").value.trim() || !$("#responsible-name").value.trim() || !$("#declaration-day").value || !$("#declaration-month").value) {
+        if (!name || !$("#city").value.trim() || !$("#state").value.trim() || !responsible || !$("#declaration-day").value || !$("#declaration-month").value) {
           error.textContent = "Preencha os campos obrigatórios para gerar a relação.";
           return false;
         }
-        if (!validDocumentLength(cnpj, 14)) { error.textContent = "Informe um CNPJ com 14 dígitos."; return false; }
+        if (!personal && !validDocumentLength(cnpj, 14)) { error.textContent = "Informe um CNPJ com 14 dígitos."; return false; }
         if (!validDocumentLength(cpf, 11)) { error.textContent = "Informe um CPF com 11 dígitos."; return false; }
         const day = Number($("#declaration-day").value);
         if (day < 1 || day > 31) { error.textContent = "Informe um dia válido para a declaração."; return false; }
         error.textContent = "";
         const totals = updateTotals();
         const period = state.months[0].label.charAt(0).toUpperCase() + state.months[0].label.slice(1) + " a " + state.months[11].label;
-        $("#print-company-name").textContent = $("#company-name").value.trim();
-        $("#print-cnpj").textContent = cnpj;
-        $("#print-tax-regime").textContent = $("#tax-regime").value;
+        $("#name-label").textContent = personal ? "Nome:" : "Razão social:";
+        $("#doc-label").textContent = personal ? "CPF:" : "CNPJ:";
+        $("#print-company-name").textContent = name;
+        $("#print-cnpj").textContent = personal ? cpf : cnpj;
+        $("#print-tax-regime").parentElement.hidden = personal;
+        $("#print-tax-regime").textContent = personal ? "" : $("#tax-regime").value;
         $("#print-period").textContent = period;
         $("#print-emission").textContent = declarationDate();
         $("#print-revenue-rows").innerHTML = totals.values.map((item) => `<tr><td>${item.label.charAt(0).toUpperCase() + item.label.slice(1)}</td><td>${currency.format(item.cash)}</td><td>${currency.format(item.term)}</td><td>${currency.format(item.total)}</td></tr>`).join("");
@@ -394,14 +534,30 @@
         $("#print-term-total").textContent = currency.format(totals.termTotal);
         $("#print-grand-total").textContent = currency.format(totals.grandTotal);
         $("#print-total-highlight").textContent = currency.format(totals.grandTotal);
+        const peak = Math.max(...totals.values.map(item => item.total));
+        $("#monthly-average").textContent = currency.format(totals.grandTotal / totals.values.length);
+        $("#peak-value").textContent = currency.format(peak);
+        totals.values.forEach((item,index) => {
+          const bar = document.createElement("span");
+          bar.className = "month-bar";
+          bar.style.setProperty("--share", (peak ? item.total / peak * 100 : 0) + "%");
+          $("#print-revenue-rows").rows[index].cells[0].append(bar);
+        });
         const paymentMethods = Array.from(document.querySelectorAll(".payment-method:checked")).map((input) => input.value);
         $("#print-payment-methods").textContent = "Receitas a prazo: " + (paymentMethods.length ? paymentMethods.join(", ") + "." : "meio de recebimento não informado.");
         $("#print-declaration-date").textContent = $("#city").value.trim() + " - " + $("#state").value.trim().toUpperCase() + ", " + declarationDate() + ".";
-        $("#print-responsible-name").textContent = $("#responsible-name").value.trim();
+        $("#print-responsible-name").textContent = responsible;
         $("#print-responsible-cpf").textContent = "CPF: " + cpf;
         const accountantName = $("#accountant-name").value.trim();
         const accountantCrc = $("#accountant-crc").value.trim();
-        $("#print-accountant-name").textContent = accountantName || " ";
+        const estimate = isEstimate();
+        $("#print-report").classList.toggle("estimated", estimate);
+        $(".report-head h2").textContent = estimate ? "Estimativa de faturamento" : "Relação de faturamento";
+        $(".report-head p").textContent = estimate ? "Simulação por médias mensais" : "Demonstrativo de receitas do período";
+        $(".declaration-text p").textContent = estimate ? "Os valores mensais foram simulados a partir das médias informadas. Este documento não comprova receitas efetivamente recebidas." : declaration;
+        $("#print-accountant-name").closest("td").hidden = !accountantName;
+        $(".signature-table").classList.toggle("solo", !accountantName);
+        $("#print-accountant-name").textContent = accountantName;
         $("#print-accountant-crc").textContent = accountantCrc ? "CRC: " + accountantCrc : " ";
         $("#print-report").hidden = false;
         $("#print-report").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -411,6 +567,20 @@
         const now = new Date();
         return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
       }
+      function syncIdentity() {
+        const personal = $("#personal").checked;
+        $("#personal-fields").hidden = !personal;
+        $("#business-fields").hidden = personal;
+        form.querySelectorAll("#personal-fields input").forEach(field => field.disabled = !personal);
+        form.querySelectorAll("#business-fields input, #business-fields select, #responsible-name, #responsible-cpf").forEach(field => field.disabled = personal);
+        $("#responsible-name").parentElement.hidden = personal;
+        $("#responsible-cpf").parentElement.hidden = personal;
+        $("#form-error").textContent = "";
+        $("#print-report").hidden = true;
+      }
+      form.querySelectorAll('[name="identity"]').forEach(field => field.addEventListener("change", syncIdentity));
+      syncIdentity();
+      $("#holder-cpf").addEventListener("input", event => maskDocument(event.target, "cpf"));
       $("#cnpj").addEventListener("input", (event) => maskDocument(event.target, "cnpj"));
       $("#responsible-cpf").addEventListener("input", (event) => maskDocument(event.target, "cpf"));
       $("#state").addEventListener("input", (event) => { event.target.value = event.target.value.replace(/[^a-z]/gi, "").slice(0, 2).toUpperCase(); });
@@ -418,10 +588,10 @@
       form.addEventListener("submit", (event) => { event.preventDefault(); showReport(); });
       function printReport() { if (showReport()) window.print(); }
       $("#print-button").addEventListener("click", printReport);
-      $("#print-report-button").addEventListener("click", () => window.print());
+      $("#print-report-button").addEventListener("click", printReport);
       $("#declaration-month").value = currentMonthValue();
       $("#declaration-day").value = String(new Date().getDate()).padStart(2, "0");
-      buildRows();
+      syncPeriod();
     })();
   </script>
 <style>.jm-notification-dot{position:absolute;top:0;right:0;width:15px;height:15px;background:#ef4444;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0004}.jm-floating-help__icon,.whatsapp-icon{position:relative}.jm-notification-dot[hidden],.jm-floating-help__label[hidden],.whatsapp-label[hidden]{display:none!important}</style><a class="jm-floating-help" href="https://wa.me/5591984938236?text=Ol%C3%A1%2C%20Janderson!%20Preciso%20de%20ajuda%20com%20o%20(a)%20Rela%C3%A7%C3%A3o%20de%20Faturamento" target="_blank" rel="noopener noreferrer" aria-label="Precisa de ajuda? Falar no WhatsApp"><span class="jm-floating-help__label" hidden>Precisa de ajuda? Clique aqui</span><span class="jm-floating-help__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.54 2 2.07 6.46 2.06 11.95c0 1.75.46 3.46 1.33 4.97L2 22l5.2-1.36a9.95 9.95 0 0 0 4.84 1.23h.01c5.5 0 9.97-4.46 9.98-9.95C22.03 6.45 17.55 2 12.04 2Zm0 18.19h-.01a8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.09.81.83-3.01-.2-.31a8.28 8.28 0 1 1 6.97 3.84Zm4.54-6.19c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.23a7.49 7.49 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.51.12-.11.25-.29.37-.43.13-.15.17-.25.25-.42.09-.17.04-.32-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.43-.56-.44h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.59c.12.17 1.75 2.68 4.25 3.75.6.26 1.07.42 1.43.54.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.17-.48-.29Z"/></svg><span class="jm-notification-dot" hidden></span></span></a><script>(()=>{const link=document.querySelector(".jm-floating-help, .whatsapp-help");if(!link)return;const label=link.querySelector(".jm-floating-help__label, .whatsapp-label"),dot=link.querySelector(".jm-notification-dot");let activated=false,context=null;function activate(event){if(activated||!event.isTrusted)return;activated=true;document.removeEventListener("pointerdown",activate);document.removeEventListener("keydown",activate);try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){context=new Audio();if(context.state==="suspended")context.resume().catch(()=>{});}}catch(error){context=null;}window.setTimeout(()=>{label.hidden=false;dot.hidden=false;if(!context)return;try{if(context.state!=="running")return;const now=context.currentTime,osc=context.createOscillator(),gain=context.createGain();osc.type="sine";osc.frequency.setValueAtTime(740,now);osc.frequency.setValueAtTime(988,now+.11);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.09,now+.02);gain.gain.exponentialRampToValueAtTime(.0001,now+.3);osc.connect(gain);gain.connect(context.destination);osc.onended=()=>context.close().catch(()=>{});osc.start(now);osc.stop(now+.31);}catch(error){try{context.close().catch(()=>{});}catch(ignored){}}},5000);}document.addEventListener("pointerdown",activate,{passive:true});document.addEventListener("keydown",activate);})();</script></body>
