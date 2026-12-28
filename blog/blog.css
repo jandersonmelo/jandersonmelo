@@ -1,6 +1,14 @@
 @font-face{font-family:Stolzl;src:url(../fonts/Stolzl-Book-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Stolzl;src:url(../fonts/Stolzl-Bold-700.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
+.share-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:-12px 0 24px;color:var(--gray);font-size:14px}
+.share-bar span{margin-right:6px}
+.share-bar :is(a,button){display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;color:var(--ink);background:white;cursor:pointer}
+.share-bar :is(a,button):is(:hover,:focus-visible){background:var(--ink);color:var(--mint)}
+.share-bar small{color:var(--green)}
+.share-bar small:empty{display:none}
+@media(max-width:560px){.share-bar span{flex-basis:100%}.share-bar{gap:5px}.share-bar :is(a,button){width:min(40px,10.5vw);height:min(40px,10.5vw)}}
+@media print{.share-bar{display:none}}
 article,.guide-list h3{overflow-wrap:anywhere}
 article h1,.guide-list h3{hyphens:auto}
 .mei-directory h3{color:var(--green)}
