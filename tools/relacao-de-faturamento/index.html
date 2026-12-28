@@ -553,7 +553,7 @@
         $("#print-report").classList.toggle("estimated", estimate);
         $(".report-head h2").textContent = estimate ? "Estimativa de faturamento" : "Relação de faturamento";
         $(".report-head p").textContent = estimate ? "" : "Demonstrativo de receitas do período";
-        $(".declaration-text p").textContent = estimate ? "Os valores mensais foram simulados a partir das médias informadas. Este documento não comprova receitas efetivamente recebidas." : declaration;
+        $(".declaration-text p").textContent = estimate ? "" : declaration;
         $("#print-accountant-name").closest("td").hidden = !accountantName;
         $(".signature-table").classList.toggle("solo", !accountantName);
         $("#print-accountant-name").textContent = accountantName;
