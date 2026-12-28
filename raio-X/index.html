@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Raio-X grátis | Janderson Melo</title>
+  <noscript><meta http-equiv="refresh" content="0;url=https://api.whatsapp.com/send?phone=5591984938236&amp;text=Ol%C3%A1%2C%20Janderson!%20Vim%20do%20Instagram%20e%20quero%20o%20Raio-X%20gr%C3%A1tis%20da%20minha%20empresa."></noscript>
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #0f172a; color: white; font: 1rem system-ui, sans-serif; text-align: center }
+    main { padding: 24px }
+    a { display: inline-block; padding: 14px 22px; border-radius: 28px; background: #34e49e; color: #0f172a; font-weight: 700; text-decoration: none }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Se a conversa não abrir automaticamente, toque abaixo.</p>
+    <a id="contato" href="https://api.whatsapp.com/send?phone=5591984938236&amp;text=Ol%C3%A1%2C%20Janderson!%20Vim%20do%20Instagram%20e%20quero%20o%20Raio-X%20gr%C3%A1tis%20da%20minha%20empresa.">Abrir conversa no WhatsApp</a>
+  </main>
+  <script>
+    const contato = document.getElementById('contato');
+    const destino = new URL(contato.href);
+    contato.href = 'whatsapp://send' + destino.search;
+    window.location.replace(destino.href);
+  </script>
+</body>
+</html>
