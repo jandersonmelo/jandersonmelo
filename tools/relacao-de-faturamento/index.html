@@ -213,11 +213,15 @@
             </div>
           </div>
           <div id="averages" hidden>
+            <div class="identity-choice" role="radiogroup" aria-label="Distribuição das médias mensais">
+              <label><input type="radio" name="distribution" value="fixed" id="fixed-average"> Média fixa</label>
+              <label><input type="radio" name="distribution" value="variable" checked> Média variável</label>
+            </div>
             <div class="signature-grid">
               <div class="field"><label for="avg-cash">Média mensal à vista</label><input id="avg-cash" inputmode="numeric" placeholder="R$ 0,00" maxlength="19"></div>
               <div class="field"><label for="avg-term">Média mensal a prazo</label><input id="avg-term" inputmode="numeric" placeholder="R$ 0,00" maxlength="19"></div>
             </div>
-            <p class="hint">Os valores variam entre os meses e preservam cada média. Campos vazios valem zero. O relatório será identificado como estimativa.</p>
+            <p class="hint" id="distribution-hint" aria-live="polite"></p>
             <button class="button secondary" type="button" id="redistribute">Gerar outra distribuição</button>
           </div>
           <div class="revenue-wrap">
@@ -269,7 +273,7 @@
       <div class="container">
         <article id="print-report" class="report" hidden>
           <header class="report-head">
-            <h2>Relação de faturamento</h2>
+            <h2>Relação de Faturamento</h2>
             <p>Demonstrativo de receitas dos últimos 12 meses</p>
           </header>
           <div class="report-company">
@@ -413,6 +417,11 @@
       const manualValues = new Map();
       const isEstimate = () => $("#entry-mode").value === "estimate";
       function distribute(field, selector) {
+        if ($("#fixed-average").checked) {
+          const value = currency.format(numberValue(field.value));
+          rows.querySelectorAll(selector).forEach(input => input.value = value);
+          return;
+        }
         const cents = Number(field.value.replace(/\D/g, ""));
         const amounts = [];
         // Pares com desvios opostos preservam o total em centavos.
@@ -427,6 +436,11 @@
         rows.querySelectorAll(selector).forEach((input,i) => input.value = currency.format(amounts[i] / 100));
       }
       function simulate() {
+        const fixed = $("#fixed-average").checked;
+        $("#redistribute").hidden = fixed;
+        $("#distribution-hint").textContent = (fixed
+          ? "Os valores informados se repetem nos 12 meses."
+          : "Os valores variam entre os meses e preservam cada média.") + " Campos vazios valem zero.";
         distribute($("#avg-cash"), ".cash");
         distribute($("#avg-term"), ".term");
         updateTotals();
@@ -465,6 +479,7 @@
       });
       $("#entry-mode").addEventListener("change", applyMode);
       $("#redistribute").addEventListener("click", simulate);
+      form.querySelectorAll('[name="distribution"]').forEach(input => input.addEventListener("change", simulate));
       for (const [id,selector] of [["#avg-cash",".cash"],["#avg-term",".term"]]) {
         $(id).addEventListener("input", event => {
           event.target.value = moneyInput(event.target.value);
@@ -473,7 +488,6 @@
         });
       }
       form.addEventListener("input", () => $("#print-report").hidden = true);
-      const declaration = $(".declaration-text p").textContent;
       function collectRevenue() {
         return state.months.map((item, index) => {
           const cash = numberValue(document.querySelector('.cash[data-index="' + index + '"]').value);
@@ -551,9 +565,7 @@
         const accountantCrc = $("#accountant-crc").value.trim();
         const estimate = isEstimate();
         $("#print-report").classList.toggle("estimated", estimate);
-        $(".report-head h2").textContent = estimate ? "Estimativa de faturamento" : "Relação de faturamento";
-        $(".report-head p").textContent = estimate ? "" : "Demonstrativo de receitas do período";
-        $(".declaration-text p").textContent = estimate ? "" : declaration;
+        $(".report-head p").textContent = estimate ? "Valores mensais gerados a partir das médias informadas" : "Demonstrativo de receitas do período";
         $("#print-accountant-name").closest("td").hidden = !accountantName;
         $(".signature-table").classList.toggle("solo", !accountantName);
         $("#print-accountant-name").textContent = accountantName;
