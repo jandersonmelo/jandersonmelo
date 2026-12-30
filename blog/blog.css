@@ -193,7 +193,7 @@ article:has(.guide-body){max-width:1100px}
 .guide-body figcaption{line-height:1.6}
 @media(max-width:820px){
 .guide-body{display:flex;flex-direction:column;padding-top:24px}
-.guide-body figure{position:static;width:min(100%,460px);margin:auto}
+.guide-body figure{order:-1;position:static;width:min(100%,460px);margin:auto}
 .guide-body .prose{margin:auto}
 .prose .call{padding:20px}
 .prose .call a{padding:12px 16px}
